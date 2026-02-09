@@ -3,7 +3,7 @@ import "./App.css";
 import Navbar from "./components/navbar";
 import HomePage from "./pages/HomePage";
 import EventsPage from "./pages/EventsPage";
-import SponsorsPage from "./pages/SponsorsPage";
+import Sponsors from "./pages/Sponsors";
 import TeamPage from "./pages/TeamPage";
 import RegisterPage from "./pages/RegisterPage";
 import Footer from "./components/footer";
@@ -22,7 +22,7 @@ function App() {
             <Route path="/" element={<HomePage />} />
 
             <Route path="/events" element={<EventsPage />} />
-            <Route path="/sponsors" element={<SponsorsPage />} />
+            <Route path="/sponsors" element={<Sponsors />} />
             <Route path="/team" element={<TeamPage />} />
             <Route path="/register" element={<RegisterPage />} />
             <Route path="*" element={<NotFoundPage />} />

@@ -1,0 +1,239 @@
+import { useEffect, useRef, useState } from "react";
+import SponsorCard from "../components/SponsorCard";
+import swaglokLogo from "../assets/swaglok.webp";
+import ffeastskmLogo from "../assets/ffeastskm.webp";
+import skcabLogo from "../assets/skcab.webp";
+import bharatPetroleumLogo from "../assets/3_dsxjf3.webp";
+import cocaColaLogo from "../assets/coca_cola_sponsor_gprgws.png";
+import kraftonLogo from "../assets/krafton_sponsor_nxzhmv.webp";
+import FloatingLanterns from "../components/FloatingLanterns";
+import TwinklingStars from "../components/TwinklingStars";
+
+const sponsors = [
+  { id: 1, name: "Sponsor 1", logo: "/sponsors/1.png" },
+  { id: 2, name: "Sponsor 2", logo: "/sponsors/2.png" },
+  { id: 3, name: "Sponsor 3", logo: "/sponsors/3.png" },
+  { id: 4, name: "Sponsor 4", logo: "/sponsors/4.png" },
+  { id: 5, name: "Sponsor 5", logo: "/sponsors/5.png" },
+  { id: 6, name: "Sponsor 6", logo: "/sponsors/6.png" },
+];
+
+const previousSponsors = [
+  { id: 11, name: "Coca-Cola", logo: cocaColaLogo, link: "https://www.coca-cola.com/in/en" },
+  { id: 12, name: "KRAFTON India Esports", logo: kraftonLogo, link: "https://krafton.in/" },
+  { id: 10, name: "Bharat Petroleum", logo: bharatPetroleumLogo, link: "https://www.bharatpetroleum.in/index" },
+  { id: 9, name: "SK Cab", logo: skcabLogo, className: "scale-150", link: "https://cab.sntd.in/" },
+  { id: 8, name: "Fastest Fast Sikkim", logo: ffeastskmLogo, link: "https://www.facebook.com/Fastestfastsikkim/" },
+  { id: 7, name: "SwaGlok", logo: swaglokLogo, link: "" },
+];
+
+/**
+ * Sponsors page: hero with title + scroll hint, then parallax sponsor sections
+ * with smooth reveal on scroll.
+ */
+const Sponsors = () => {
+  const [scrollY, setScrollY] = useState(0);
+  const [firstVisible, setFirstVisible] = useState(false);
+  const [secondVisible, setSecondVisible] = useState(false);
+  const firstSectionRef = useRef<HTMLElement>(null);
+  const secondSectionRef = useRef<HTMLElement>(null);
+
+  // Start at top when opening Sponsors (e.g. from navbar)
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
+
+  // Smooth parallax: update scroll position with requestAnimationFrame
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          setScrollY(window.scrollY);
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Reveal sections when they enter viewport
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.target === firstSectionRef.current && entry.isIntersecting)
+            setFirstVisible(true);
+          if (entry.target === secondSectionRef.current && entry.isIntersecting)
+            setSecondVisible(true);
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -5% 0px" }
+    );
+    if (firstSectionRef.current) observer.observe(firstSectionRef.current);
+    if (secondSectionRef.current) observer.observe(secondSectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
+  // Disable right-click on the page
+  useEffect(() => {
+    const handleContextmenu = (e: MouseEvent) => {
+      e.preventDefault();
+    };
+    document.addEventListener("contextmenu", handleContextmenu);
+    return () => {
+      document.removeEventListener("contextmenu", handleContextmenu);
+    };
+  }, []);
+
+
+
+
+
+  return (
+    <div className="w-full relative overflow-hidden">
+      <TwinklingStars />
+      <FloatingLanterns />
+      {/* Hero: only title, paragraph, and scroll-down hint (first thing user sees) */}
+      <section
+        className="min-h-screen flex flex-col justify-center items-center px-4 pt-24 pb-16 transition-opacity duration-700"
+        aria-label="Sponsors introduction"
+      >
+        <div className="text-center max-w-2xl mx-auto">
+          <h1
+            className="text-3xl font-bold text-primaryText sm:text-4xl md:text-5xl tracking-tight will-change-transform"
+            style={{
+              transform: `translate3d(0, ${scrollY * 0.5}px, 0)`,
+              opacity: Math.max(0, 1 - scrollY / 400),
+              filter: `blur(${Math.min(10, scrollY * 0.02)}px)`,
+              // Glow starts at 0 and intensifies with scroll
+              textShadow: `0 0 20px rgba(255, 215, 0, ${Math.min(0.8, scrollY * 0.01)}), 0 0 40px rgba(255, 215, 0, ${Math.min(0.6, scrollY * 0.01)})`
+            }}
+          >
+            Our Present Sponsors
+          </h1>
+          <p
+            className="mt-4 text-secondaryText text-base sm:text-lg md:text-xl leading-relaxed will-change-transform"
+            style={{
+              transform: `translate3d(0, ${scrollY * 0.7}px, 0)`,
+              opacity: Math.max(0, 1 - scrollY / 300),
+              filter: `blur(${Math.min(10, scrollY * 0.04)}px)`
+            }}
+          >
+            We are grateful for the support of these organizations.
+          </p>
+          <p className="mt-12 sm:mt-16 text-secondaryText/90 text-sm sm:text-base tracking-wide">
+            Scroll down
+          </p>
+          <div
+            className="mt-2 flex justify-center animate-scroll-hint"
+            aria-hidden
+          >
+            <svg
+              className="w-6 h-6 text-primaryText/80"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M19 14l-7 7m0 0l-7-7m7 7V3"
+              />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      {/* Our Sponsors grid – parallax wrapper + reveal on scroll */}
+      <section
+        ref={firstSectionRef}
+        className="mx-auto max-w-5xl px-4 py-12 sm:py-16"
+        aria-label="Sponsor logos"
+      >
+        <div
+          className={`transition-all duration-700 ease-out ${firstVisible
+            ? "translate-y-0 opacity-100"
+            : "translate-y-8 opacity-0"
+            }`}
+        >
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+            {sponsors.map((sponsor, index) => {
+              // Calculate column index (0, 1, or 2) for lg screens
+              const colIndex = index % 3;
+              // Parallax offset: different speed per column
+              // col 0: slower, col 1: medium, col 2: faster
+              const parallaxOffset = -scrollY * (0.05 + colIndex * 0.03);
+
+              return (
+                <div
+                  key={sponsor.id}
+                  style={{ transform: `translate3d(0, ${parallaxOffset}px, 0)` }}
+                  className="will-change-transform"
+                >
+                  <SponsorCard
+                    name={sponsor.name}
+                    logo={sponsor.logo}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Our Previous Sponsors – parallax wrapper + reveal on scroll */}
+      <section
+        ref={secondSectionRef}
+        className="mx-auto max-w-5xl px-4 pt-6 pb-20 sm:pt-10 sm:pb-24 relative z-10"
+        aria-label="Previous sponsor logos"
+      >
+        <div
+          className={`transition-all duration-700 ease-out delay-150 ${secondVisible
+            ? "translate-y-0 opacity-100"
+            : "translate-y-8 opacity-0"
+            }`}
+        >
+          <h2
+            className="text-2xl font-bold text-primaryText sm:text-3xl text-center mb-28 sm:mb-40 will-change-transform"
+            style={{
+              transform: `translate3d(0, ${(scrollY - 1100) * 0.15}px, 0)`,
+            }}
+          >
+            Our Previous Sponsors
+          </h2>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
+            {previousSponsors.map((sponsor, index) => {
+              const colIndex = index % 3;
+              // Reduced speed and added positive 'offset' to prevent overlap with header
+              // Since scrollY is large here, we need to compensate.
+              const parallaxOffset = -scrollY * (0.04 + colIndex * 0.02) + 120;
+
+              return (
+                <div
+                  key={sponsor.id}
+                  style={{ transform: `translate3d(0, ${parallaxOffset}px, 0)` }}
+                  className="will-change-transform"
+                >
+                  <SponsorCard
+                    name={sponsor.name}
+                    logo={sponsor.logo}
+                    // @ts-ignore
+                    className={sponsor.className}
+                    // @ts-ignore
+                    link={sponsor.link}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+};
+
+export default Sponsors;
