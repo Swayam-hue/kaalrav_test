@@ -3,8 +3,8 @@
 
 @layer base {
   :root {
-    --background: #12110f;
-    --foreground: #1e1c19;
+    --foreground: #12110f;
+    --background: #1e1c19;
     --primaryText: #efebdd;
     --secondaryText: #b8b3a5;
   }

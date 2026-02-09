@@ -1,0 +1,41 @@
+type EventCardProps = {
+  eventName: string;
+  miniInfo: string;
+  date: string;
+  time: string;
+};
+
+const EventCard = ({ eventName, miniInfo, date, time }: EventCardProps) => {
+  return (
+    <div className="rounded-lg mb-10">
+      {/* image of the event */}
+      <img
+        src=""
+        alt="image"
+        className="h-69 w-full bg-secondaryText rounded-lg"
+      />
+
+      {/* text cont */}
+      <div className="px-5 py-3">
+        <p className="text-primaryText text-xl font-bold tracking-tight">
+          {eventName}
+        </p>
+        <p className="text-sm text-secondaryText">{miniInfo}</p>
+
+        <div className="text-primaryText opacity-50 flex items-center justify-between">
+          <p>{date}</p>
+          <p>{time}</p>
+        </div>
+
+        {/* redirect wala button */}
+        <div className="w-full flex justify-end">
+          <button className=" bg-secondaryText px-4 py-1 text-primaryText rounded-full mt-3 text-sm ">
+            Learn More
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default EventCard;
