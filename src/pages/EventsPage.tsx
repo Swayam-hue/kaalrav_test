@@ -1,4 +1,5 @@
 import EventCard from "../components/EventCard";
+import { apiBaseUrl } from "../config/config";
 
 const EventsPage = () => {
   const eventData = [
@@ -33,6 +34,16 @@ const EventsPage = () => {
     },
   ];
 
+    const callapi = async () => {
+      fetch(`${apiBaseUrl}/home`)
+        .then((response) => response.json())
+        .then((data) => {
+          console.log("API Response:", data);
+        })
+        .catch((error) => {
+          console.error("Error fetching events:", error);
+        });
+    };
   return (
     <div className="min-h-screen flex items-center flex-col py-[10%]">
       <img
@@ -47,7 +58,11 @@ const EventsPage = () => {
         <p className="text-secondaryText">
           Join us for an unforgetable experience
         </p>
-        <button className="bg-secondaryText px-8 py-2 rounded-full mt-3 font-bold">
+        <button
+          className="bg-secondaryText px-8 py-2 rounded-full mt-3 font-bold"
+          onClick={() => { callapi();
+          }}
+        >
           Browse Now
         </button>
       </div>
