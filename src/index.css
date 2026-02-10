@@ -31,7 +31,6 @@
 
 /* Scroll-down hint animation for Sponsors page */
 @keyframes scroll-hint {
-
   0%,
   100% {
     transform: translateY(0);
@@ -50,7 +49,6 @@
 
 /* Floating animation for lanterns (independent of scroll) */
 @keyframes float-slow {
-
   0%,
   100% {
     transform: translateY(0);
@@ -67,7 +65,6 @@
 
 /* Subtle floating animation for sponsor cards */
 @keyframes float-subtle {
-
   0%,
   100% {
     transform: translateY(0);
@@ -84,7 +81,6 @@
 
 /* Twinkle animation for stars */
 @keyframes twinkle {
-
   0%,
   100% {
     opacity: 0.2;
