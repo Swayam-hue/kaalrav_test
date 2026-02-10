@@ -125,7 +125,7 @@ const Sponsors = () => {
             We are grateful for the support of these organizations.
           </p>
           <p className="mt-12 sm:mt-16 text-secondaryText/90 text-sm sm:text-base tracking-wide">
-            Scroll down
+            Explore Sponsors
           </p>
           <div
             className="mt-2 flex justify-center animate-scroll-hint"
