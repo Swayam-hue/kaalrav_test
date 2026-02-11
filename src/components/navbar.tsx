@@ -1,7 +1,7 @@
 "use client";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
-import logo from "../assets/final_kaalrav_logo colored.png";
+import logo from "../assets/final_kaalrav_logo colored-Photoroom.png";
 
 const navItems = [
   { label: "Home", path: "/" },
@@ -31,7 +31,7 @@ const Navbar = () => {
           flex items-center
           justify-between
           px-10
-          backdrop-blur-[25px]
+          backdrop-blur-25px
           backdrop-saturate-107%
           bg-[rgba(9,10,17,0.63)]
           border border-white/10
@@ -41,11 +41,10 @@ const Navbar = () => {
           transition-all duration-300 ease-in-out
           
           ${compressed 
-            ? "h-14 w-[70%] max-w-5xl mt-3" 
+            ? "h-14 w-[60%] max-w-5xl mt-3" 
             : "h-20 w-[95%] max-w-7xl mt-6"}
         `}
       >
-        {/* LEFT: Logo */}
         <div className="flex items-center">
           <img
             src={logo}
@@ -56,7 +55,6 @@ const Navbar = () => {
           />
         </div>
 
-        {/* RIGHT: Nav Links */}
         <ul
           className={`
             flex gap-8 tracking-wide text-white
