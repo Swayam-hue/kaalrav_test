@@ -1,14 +1,13 @@
 "use client";
 import { Link, useLocation } from "react-router-dom";
 import { useEffect, useState, useRef, useCallback } from "react";
-import logo from "../assets/final_kaalrav_logo colored-Photoroom.png";
 
 const navItems = [
-  { label: "Home", path: "/" },
-  { label: "Events", path: "/events" },
   { label: "Sponsors", path: "/sponsors" },
-  { label: "Team", path: "/team" },
+  { label: "Events", path: "/events" },
+  { label: "Home", path: "/" },
   { label: "Register", path: "/register" },
+  { label: "Team", path: "/team" },
 ];
 
 // Interpolation helper for liquid-smooth cursor tracking
@@ -41,12 +40,15 @@ const Navbar = () => {
     desiredIndex.current = hoveredIndex !== null ? hoveredIndex : activeIndex;
   }, [hoveredIndex, activeIndex]);
 
+
+
   // rAF animation loop — reads live DOM positions each frame for zero-lag tracking
   const animate = useCallback(() => {
     const idx = desiredIndex.current;
     const container = navRef.current;
     const c = currentPill.current;
     const smoothing = 0.13;
+
 
     if (idx >= 0 && container) {
       const el = itemRefs.current[idx];
@@ -85,6 +87,7 @@ const Navbar = () => {
       pillEl.style.width = `${c.width}px`;
       pillEl.style.height = `${c.height}px`;
       pillEl.style.opacity = `${c.opacity}`;
+
     }
 
     animFrameId.current = requestAnimationFrame(animate);
@@ -148,14 +151,14 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 w-full z-50 flex justify-center transition-all duration-300">
       <div
-        className={`flex items-center justify-between px-10 border border-white/10 shadow-lg transition-all duration-500 ease-in-out ${compressed
-          ? "h-14 w-[60%] max-w-5xl mt-3"
-          : "h-20 w-[95%] max-w-7xl mt-6"
+        className={`flex items-center justify-center px-8 border border-white/10 shadow-lg transition-all duration-700 ${compressed
+          ? "h-14 w-auto mt-3"
+          : "h-20 w-[55%] max-w-3xl mt-6"
           }`}
         style={{
           backgroundColor: compressed
-            ? "rgba(9, 10, 17, 0.38)"
-            : "rgba(9, 10, 17, 0.30)",
+            ? "rgba(9, 10, 17, 0.25)"
+            : "rgba(9, 10, 17, 0.18)",
           borderRadius: compressed ? "24px" : "12px",
           backdropFilter: compressed
             ? "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)"
@@ -163,16 +166,9 @@ const Navbar = () => {
           WebkitBackdropFilter: compressed
             ? "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)"
             : "blur(25px) saturate(107%)",
+          transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
         }}
       >
-        <div className="flex items-center">
-          <img
-            src={logo}
-            alt="KAALRAV Logo"
-            className={`transition-all duration-300 object-contain ${compressed ? "h-8" : "h-12"
-              }`}
-          />
-        </div>
 
         <ul
           ref={navRef}
@@ -192,8 +188,8 @@ const Navbar = () => {
             style={{
               background:
                 "linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.06) 100%)",
-              borderRadius: compressed ? "20px" : "12px",
-              transition: "border-radius 0.5s ease-in-out",
+              borderRadius: "20px",
+              transition: "border-radius 0.15s ease-out",
               border: "1px solid rgba(255,255,255,0.2)",
               boxShadow: [
                 "0 8px 32px 0 rgba(0,0,0,0.22)",
