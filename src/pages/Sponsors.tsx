@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import SponsorCard from "../components/SponsorCard";
-import swaglokLogo from "../assets/swaglok.webp";
+import swaglokLogo from "../assets/swaglok.png";
 import ffeastskmLogo from "../assets/ffeastskm.webp";
-import skcabLogo from "../assets/skcab.webp";
+import skcabLogo from "../assets/sikkimCab.png";
 import bharatPetroleumLogo from "../assets/3_dsxjf3.webp";
 import cocaColaLogo from "../assets/coca_cola_sponsor_gprgws.png";
 import kraftonLogo from "../assets/krafton_sponsor_nxzhmv.webp";
@@ -22,7 +22,7 @@ const previousSponsors = [
   { id: 11, name: "Coca-Cola", logo: cocaColaLogo, link: "https://www.coca-cola.com/in/en" },
   { id: 12, name: "KRAFTON India Esports", logo: kraftonLogo, link: "https://krafton.in/" },
   { id: 10, name: "Bharat Petroleum", logo: bharatPetroleumLogo, link: "https://www.bharatpetroleum.in/index" },
-  { id: 9, name: "SK Cab", logo: skcabLogo, className: "scale-150", link: "https://cab.sntd.in/" },
+  { id: 9, name: "SK Cab", logo: skcabLogo, link: "https://cab.sntd.in/" },
   { id: 8, name: "Fastest Fast Sikkim", logo: ffeastskmLogo, link: "https://www.facebook.com/Fastestfastsikkim/" },
   { id: 7, name: "SwaGlok", logo: swaglokLogo, link: "" },
 ];
