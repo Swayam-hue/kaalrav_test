@@ -1,11 +1,26 @@
 type EventCardProps = {
   eventName: string;
   miniInfo: string;
+  description: string;
   date: string;
   time: string;
+  venue: string;
+  conductingBody: string;
+  contactEmail: string;
+  contactPhone: string;
+  price: number;
+  category: string;
+  capacity: number;
+  onOpen: () => void;
 };
 
-const EventCard = ({ eventName, miniInfo, date, time }: EventCardProps) => {
+const EventCard = ({
+  eventName,
+  miniInfo,
+  date,
+  time,
+  onOpen,
+}: EventCardProps) => {
   return (
     <div className="rounded-lg mb-10">
       {/* image of the event */}
@@ -29,7 +44,10 @@ const EventCard = ({ eventName, miniInfo, date, time }: EventCardProps) => {
 
         {/* redirect wala button */}
         <div className="w-full flex justify-end">
-          <button className=" bg-secondaryText px-4 py-1 text-background rounded-full mt-3 text-sm  font-bold">
+          <button
+            onClick={onOpen}
+            className=" bg-secondaryText px-4 py-1 text-background rounded-full mt-3 text-sm  font-bold"
+          >
             Learn More
           </button>
         </div>
