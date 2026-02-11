@@ -29,7 +29,7 @@ const EventCard = ({ eventName, miniInfo, date, time }: EventCardProps) => {
 
         {/* redirect wala button */}
         <div className="w-full flex justify-end">
-          <button className=" bg-secondaryText px-4 py-1 text-primaryText rounded-full mt-3 text-sm ">
+          <button className=" bg-secondaryText px-4 py-1 text-background rounded-full mt-3 text-sm  font-bold">
             Learn More
           </button>
         </div>
