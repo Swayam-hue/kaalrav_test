@@ -4,6 +4,12 @@ export default {
     "./index.html",
     "./src/**/*.{ts,tsx}",
   ],
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
   theme: {
     extend: {
       colors: {
