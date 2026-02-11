@@ -45,14 +45,14 @@ const EventsPage = () => {
         });
     };
   return (
-    <div className="min-h-screen flex items-center flex-col py-[10%]">
+    <div className="min-h-screen flex items-center flex-col py-30">
       <img
         src="/images/bgPattern.png"
         className="opacity-2 fixed top-0 left-0 z-1 "
       />
       {/*main text section goes here*/}
       <div className="text-center max-w-xl z-10 mb-20">
-        <h1 className="text-primaryText text-5xl font-semibold">
+        <h1 className="text-primaryText text-5xl font-semibold tracking-tighter">
           Events You Cant Miss
         </h1>
         <p className="text-secondaryText">
