@@ -1,0 +1,159 @@
+import React from 'react';
+import styled from 'styled-components';
+import LinkedinIcon from './linkedin-icon';
+import GmailIcon from './gmail-icon';
+
+interface CardProps {
+  title?: string;
+  description?: React.ReactNode;
+  image?: string;
+  width?: string;
+  height?: string;
+  className?: string;
+  titleColor?: string;
+  post?: string;
+  linkedinUrl?: string;
+  gmailEmail?: string;
+}
+
+const Card: React.FC<CardProps> = ({
+  title = "BACK",
+  description = "Leave Me",
+  image,
+  width = "300px",
+  height = "400px",
+  className,
+  titleColor = "#ffffff",
+  post,
+  linkedinUrl,
+  gmailEmail
+}) => {
+  return (
+    <StyledWrapper width={width} height={height} className={className} titleColor={titleColor}>
+      <div className="flip-card">
+        <div className="flip-card-inner">
+          <div className="flip-card-front" style={{ backgroundImage: image ? `url(${image})` : 'none', backgroundSize: 'cover', backgroundPosition: 'center' }}>
+            <div className="front-content">
+              <p className="title">{title}</p>
+              {post && <p className="post">{post}</p>}
+              {!image && <p>Hover Me</p>}
+            </div>
+          </div>
+          <div className="flip-card-back">
+            <div className="back-content">
+              <p className="description">{description}</p>
+              {(linkedinUrl || gmailEmail) && (
+                <div className="linkedin-icon-wrapper">
+                  {linkedinUrl && <LinkedinIcon url={linkedinUrl} color="#ffffff" size={28} />}
+                  {gmailEmail && <GmailIcon email={gmailEmail} color="#ffffff" size={28} />}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </StyledWrapper>
+  );
+}
+
+const StyledWrapper = styled.div<{ width: string; height: string; titleColor: string }>`
+  .flip-card {
+    background-color: transparent;
+    width: ${props => props.width};
+    height: ${props => props.height};
+    perspective: 1000px;
+    font-family: sans-serif;
+  }
+
+  .title {
+    font-size: 1.5em;
+    font-weight: 900;
+    margin-bottom: 0.2rem;
+    color: ${props => props.titleColor};
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* Add shadow for better visibility on images */
+  }
+  
+  .post {
+    font-size: 1em;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    color: ${props => props.titleColor};
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+    opacity: 0.9;
+  }
+  
+  .description {
+    font-size: 1em;
+    line-height: 1.4;
+    text-align: justify;
+    white-space: pre-wrap;
+  }
+
+  .flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transition-timing-function: cubic-bezier(0.61, 0.98, 0.48, 1.01);
+    transform-style: preserve-3d;
+  }
+
+  .flip-card:hover .flip-card-inner {
+    transform: rotate(180deg) rotateX(180deg);
+  }
+
+  .flip-card-front,
+  .flip-card-back {
+    box-shadow: 0 8px 14px 0 rgba(0, 0, 0, 0.2);
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 1rem;
+  }
+
+  .flip-card-front {
+    background: #fff;
+    color: #000;
+    align-items: flex-start; /* Align content to the left */
+    justify-content: flex-end; /* Align content to the bottom */
+    padding: 1rem; /* Add padding */
+  }
+  
+  .front-content {
+    text-align: left;
+    width: 100%;
+  }
+
+  .flip-card-back {
+    background: #000;
+    color: #fff;
+    transform: rotateY(180deg);
+    align-items: flex-start;
+    padding: 20px;
+    text-align: left;
+  }
+  
+  .back-content {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .linkedin-icon-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-end;
+    margin-top: auto;
+    gap: 1rem;
+  }
+`;
+
+export default Card;

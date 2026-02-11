@@ -1,15 +1,120 @@
-import { CardHoverEffectDemo } from '../components/ui/CardHoverEffectDemo';
+
+import aursh from '../assets/aursh.jpeg';
+import Card from '../components/ui/cardFlip';
 
 const TeamPage = () => {
   return (
-    <div style={{ paddingTop: '100px', paddingLeft: '20px' }}>
-      <h1 style={{ textAlign: 'center', fontSize: '36px', fontWeight: 'bold' , color: '#ffffff'}}>
-        Team
+    <div style={{ paddingTop: '100px', paddingBottom: '50px', paddingLeft: '200px', paddingRight: '200px' }}>
+      <h1 style={{ textAlign: 'center', fontSize: '46px', fontWeight: 'bold', color: '#ffffff' }}>
+        Our Team
       </h1>
-      <p style={{ textAlign: 'center', fontSize: '18px', fontWeight: 'normal' , color: '#ffffff'}}>
-        This is the Team page.
-      </p>
-      <CardHoverEffectDemo />
+      <div style={{ padding: '10px' }}>
+        <p style={{ textAlign: 'center', fontSize: '15px', fontWeight: 'normal', color: '#ffffff', maxWidth: '600px', margin: '0 auto' }}>
+          Meet the brilliant minds behind our success. A diverse group of innovators, creators, and problem-solvers.
+        </p>
+      </div>
+      <div style={{ marginTop: '4rem' }}>
+        <h2 style={{ textAlign: 'center', fontSize: '26px', fontWeight: 'bold', color: '#ffffff', marginBottom: '2rem' }}>
+          Chief Executive
+        </h2>
+        <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Card
+            title="Aursh Sinha"
+            description={<>Hello. <br />Aursh is here.</>}
+            image={aursh}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="Web Designer"
+            linkedinUrl="https://www.linkedin.com/in/aursh24/"
+            gmailEmail="aursh.sinha@example.com"
+          />
+        </div>
+      </div>
+
+      <div style={{ marginTop: '4rem' }}>
+        <h2 style={{ textAlign: 'center', fontSize: '26px', fontWeight: 'bold', color: '#ffffff', marginBottom: '2rem' }}>
+          Web Developers
+        </h2>
+        <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Card
+            title="Aursh Sinha"
+            description={<>Hello. <br />Aursh is here.</>}
+            image={aursh}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="Web Designer"
+          />
+
+          <Card
+            title="Aursh Sinha"
+            description={<>Hello. <br />Aursh is here.</>}
+            image={aursh}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="Web Designer"
+          />
+
+          <Card
+            title="Aursh Sinha"
+            description={<>Hello. <br />Aursh is here.</>}
+            image={aursh}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="Web Designer"
+          />
+
+          <Card
+            title="Aursh Sinha"
+            description={<>Hello. <br />Aursh is here.</>}
+            image={aursh}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="Web Designer"
+          />
+
+          <Card
+            title="Aursh Sinha"
+            description={<>Hello. <br />Aursh is here.</>}
+            image={aursh}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="Web Designer"
+          />
+        </div>
+      </div>
+
+      <div style={{ marginTop: '4rem' }}>
+        <h2 style={{ textAlign: 'center', fontSize: '26px', fontWeight: 'bold', color: '#ffffff', marginBottom: '2rem' }}>
+          Travel and Liaisoning
+        </h2>
+        <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', flexWrap: 'wrap' }}>
+          <Card
+            title="Aursh Sinha"
+            description={<>Hello. <br />Aursh is here.</>}
+            image={aursh}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="Web Designer"
+          />
+
+          <Card
+            title="Aursh Sinha"
+            description={<>Hello. <br />Aursh is here.</>}
+            image={aursh}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="Web Designer"
+          />
+        </div>
+      </div>
     </div>
   );
 };
