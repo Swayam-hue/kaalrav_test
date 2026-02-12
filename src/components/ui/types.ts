@@ -7,6 +7,8 @@ export interface AnimatedIconProps {
   strokeWidth?: number;
   /** Additional CSS classes */
   className?: string;
+  /** Optional link URL */
+  link?: string;
 }
 
 export interface AnimatedIconHandle {
