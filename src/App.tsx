@@ -18,6 +18,10 @@ function App() {
 
         {/*all the main pages section*/}
         <div className="min-h-screen bg-background">
+          <img
+            src="/images/bgPattern.png"
+            className="opacity-2 fixed top-0 left-0 z-1 "
+          />
           <Routes>
             <Route path="/" element={<HomePage />} />
 
