@@ -151,9 +151,9 @@ const Navbar = () => {
   return (
     <nav className="fixed top-0 left-0 w-full z-50 flex justify-center transition-all duration-300">
       <div
-        className={`flex items-center justify-center px-8 border border-white/10 shadow-lg transition-all duration-700 ${compressed
+        className={`flex items-center justify-center px-8 border border-white/10 shadow-lg transition-all duration-800 ${compressed
           ? "h-14 w-auto mt-3"
-          : "h-20 w-[38.5%] max-w-2xl mt-6"
+          : "h-16 w-[38.5%] max-w-2xl mt-6"
           }`}
         style={{
           backgroundColor: compressed
@@ -166,7 +166,8 @@ const Navbar = () => {
           WebkitBackdropFilter: compressed
             ? "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)"
             : "blur(25px) saturate(107%)",
-          transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+          transitionTimingFunction: "cubic-bezier(0.25, 0.8, 0.25, 1)",
+          willChange: "width, height, background-color, backdrop-filter, border-radius",
         }}
       >
 
@@ -174,9 +175,10 @@ const Navbar = () => {
           ref={navRef}
           className={`
             relative flex gap-8 tracking-wide text-white items-center
-            transition-all duration-300
+            transition-all duration-500
             ${compressed ? "text-sm" : "text-base"}
           `}
+          style={{ transitionTimingFunction: "cubic-bezier(0.25, 0.8, 0.25, 1)", willChange: "transform, font-size" }}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
         >
