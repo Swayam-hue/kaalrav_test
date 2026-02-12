@@ -6,7 +6,7 @@ import EventsPage from "./pages/EventsPage";
 import Sponsors from "./pages/Sponsors";
 import TeamPage from "./pages/TeamPage";
 import RegisterPage from "./pages/RegisterPage";
-import Footer from "./components/footer";
+import Footer from "./components/footer"
 import NotFoundPage from "./pages/NotFoundPage";
 
 function App() {
@@ -16,24 +16,26 @@ function App() {
         {/* navbar hai*/}
         <Navbar />
 
-        {/*all the main pages section*/}
-        <div className="min-h-screen bg-background">
+        {/*all the main pages section - relative + z-10 so it slides over the sticky footer*/}
+        <div className="relative z-10 min-h-screen bg-background">
           <img
             src="/images/bgPattern.png"
-            className="opacity-2 fixed top-0 left-0 z-1 "
+            className="opacity-2 fixed top-0 left-0 z-0 pointer-events-none"
           />
-          <Routes>
-            <Route path="/" element={<HomePage />} />
+          <div className="relative z-10">
+            <Routes>
+              <Route path="/" element={<HomePage />} />
 
-            <Route path="/events" element={<EventsPage />} />
-            <Route path="/sponsors" element={<Sponsors />} />
-            <Route path="/team" element={<TeamPage />} />
-            <Route path="/register" element={<RegisterPage />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
+              <Route path="/events" element={<EventsPage />} />
+              <Route path="/sponsors" element={<Sponsors />} />
+              <Route path="/team" element={<TeamPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </div>
         </div>
 
-        {/*contact us wala section*/}
+        {/*contact us wala section - sticky footer with z-0 sits behind main content*/}
         <Footer />
       </div>
     </>

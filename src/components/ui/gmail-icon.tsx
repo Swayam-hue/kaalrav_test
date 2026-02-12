@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle, useCallback } from "react";
+import { forwardRef, useImperativeHandle, useCallback, useState } from "react";
 import type { AnimatedIconHandle, AnimatedIconProps } from "./types";
 import { motion, useAnimate } from "motion/react";
 
@@ -8,6 +8,7 @@ const GmailIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps & { email?: s
     ref,
   ) => {
     const [scope, animate] = useAnimate();
+    const [showCopied, setShowCopied] = useState(false);
 
     const start = useCallback(async () => {
       animate(
@@ -39,8 +40,8 @@ const GmailIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps & { email?: s
       if (email) {
         try {
           await navigator.clipboard.writeText(email);
-          // Optional: You could add a toast notification here
-          console.log('Email copied to clipboard:', email);
+          setShowCopied(true);
+          setTimeout(() => setShowCopied(false), 2000);
         } catch (err) {
           console.error('Failed to copy email:', err);
         }
@@ -53,44 +54,51 @@ const GmailIcon = forwardRef<AnimatedIconHandle, AnimatedIconProps & { email?: s
     }));
 
     return (
-      <motion.svg
-        ref={scope}
-        xmlns="http://www.w3.org/2000/svg"
-        width={size}
-        height={size}
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke={color}
-        strokeWidth={strokeWidth}
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        className={`cursor-pointer ${className}`}
-        onHoverStart={start}
-        onHoverEnd={stop}
-        onClick={handleClick}
-      >
-        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-        <motion.path
-          className="sides"
-          style={{ transformOrigin: "center" }}
-          d="M16 20h3a1 1 0 0 0 1 -1v-14a1 1 0 0 0 -1 -1h-3v16z"
-        />
-        <motion.path
-          className="sides"
-          style={{ transformOrigin: "center" }}
-          d="M5 20h3v-16h-3a1 1 0 0 0 -1 1v14a1 1 0 0 0 1 1z"
-        />
-        <motion.path
-          className="envelope-top"
-          initial={{ pathLength: 1, opacity: 1 }}
-          d="M16 4l-4 4l-4 -4"
-        />
-        <motion.path
-          className="envelope-flap"
-          initial={{ pathLength: 1, opacity: 1 }}
-          d="M4 6.5l8 7.5l8 -7.5"
-        />
-      </motion.svg>
+      <div className="relative inline-flex">
+        <motion.svg
+          ref={scope}
+          xmlns="http://www.w3.org/2000/svg"
+          width={size}
+          height={size}
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke={color}
+          strokeWidth={strokeWidth}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className={`cursor-pointer ${className}`}
+          onHoverStart={start}
+          onHoverEnd={stop}
+          onClick={handleClick}
+        >
+          <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+          <motion.path
+            className="sides"
+            style={{ transformOrigin: "center" }}
+            d="M16 20h3a1 1 0 0 0 1 -1v-14a1 1 0 0 0 -1 -1h-3v16z"
+          />
+          <motion.path
+            className="sides"
+            style={{ transformOrigin: "center" }}
+            d="M5 20h3v-16h-3a1 1 0 0 0 -1 1v14a1 1 0 0 0 1 1z"
+          />
+          <motion.path
+            className="envelope-top"
+            initial={{ pathLength: 1, opacity: 1 }}
+            d="M16 4l-4 4l-4 -4"
+          />
+          <motion.path
+            className="envelope-flap"
+            initial={{ pathLength: 1, opacity: 1 }}
+            d="M4 6.5l8 7.5l8 -7.5"
+          />
+        </motion.svg>
+        {showCopied && (
+          <div className="absolute -bottom-8 right-0 bg-black/80 text-white text-xs px-2 py-1 rounded whitespace-nowrap z-50">
+            Copied to clipboard
+          </div>
+        )}
+      </div>
     );
   },
 );
