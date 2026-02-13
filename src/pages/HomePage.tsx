@@ -1,11 +1,29 @@
-import React from "react";
+import React, { useState } from "react";
 import logo from "../assets/final_kaalrav_logo colored-Photoroom.png";
 import ScrambleScroll from "@/components/ui/scramble-scroll"
 import { ParallaxScroll } from "@/components/ui/parallaxScroll";
 import GradientText from "../components/GradientText";
 import GradientText2 from "@/components/GradientText2";
+import footerBg from "../assets/footer_bg_3.jpeg";
+import Card from "@/components/ui/card";
+import { Button } from "@/components/ui/stateful_button";
 
 const Home: React.FC = () => {
+  const [pixelSize, setPixelSize] = useState(12);
+  const [isRevealed, setIsRevealed] = useState(false);
+  const [isRevealing, setIsRevealing] = useState(false);
+  const revealResolveRef = React.useRef<(() => void) | null>(null);
+
+  const handleReveal = async () => {
+    setIsRevealing(true);
+    setIsRevealed(true);
+    // Wait for card animation to signal completion via ref
+    await new Promise<void>((resolve) => {
+      revealResolveRef.current = resolve;
+    });
+    setIsRevealing(false);
+  };
+
   return (
     <>
       {/* Hero section with background video */}
@@ -16,7 +34,7 @@ const Home: React.FC = () => {
           loop
           muted
           playsInline
-          className="hero-video"
+          className="absolute top-0 left-0 w-full h-full object-cover z-0"
         >
           <source src="/videos/homepage_1.mp4" type="video/mp4" />
         </video>
@@ -24,7 +42,6 @@ const Home: React.FC = () => {
         {/* Dark overlay for readability */}
         <div className="hero-video-overlay" />
 
-        {/* Content on top of video */}
         <div className="absolute inset-0 z-10 flex flex-col items-center justify-center">
           <img
             src={logo}
@@ -76,7 +93,6 @@ const Home: React.FC = () => {
         <div className="stats-bottom-gradient" />
 
         {/* Stats content */}
-        <></>
         <div className="stats-content">
           <div className="stats-item">
             <span className="stats-number"><ScrambleScroll text="2500+" scrambleSpeed={150} maxIterations={20} sequential={true} revealDirection="start" useOriginalCharsOnly={false} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+" className="" scrambledClassName="" threshold={1.0} /></span>
@@ -92,12 +108,52 @@ const Home: React.FC = () => {
           </div>
         </div>
       </div>
+
+
       <div className="flex justify-center items-center pt-20 pb-0">
         <h2 className="text-4xl md:text-6xl font-bold text-white tracking-[0.2em] uppercase drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
           Gallery
         </h2>
       </div>
       <ParallaxScroll images={images} />
+
+      <div className="flex flex-col items-center justify-center pt-10 pb-12">
+        <h2 className="text-4xl md:text-6xl font-bold text-white tracking-[0.2em] uppercase drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+          Artist Reveal
+        </h2>
+      </div>
+
+      <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-8">
+        <div className="flex flex-row gap-14">
+          <Card
+            image={footerBg}
+            reveal={isRevealed}
+            onRevealComplete={() => {
+              if (revealResolveRef.current) revealResolveRef.current();
+            }}
+          />
+          <Card image={footerBg} reveal={isRevealed} />
+        </div>
+        <div className="cursor-pointer transition-transform hover:scale-105 flex items-center justify-center pt-8">
+          <Button onClick={handleReveal} disabled={isRevealed || isRevealing}>
+            {isRevealing ? "Revealing..." : isRevealed ? "Revealed" : "Reveal Artist"}
+          </Button>
+        </div>
+      </div>
+      {/* Pixelated Image Section */}
+      <div
+        className="relative w-full h-[50vh] flex items-center justify-center overflow-hidden mt-10 mb-5 cursor-crosshair group"
+        onMouseMove={(e) => {
+          const rect = e.currentTarget.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width; // 0 to 1
+          // React to mouse x position: Left = Clearer (4px), Right = Blocky (30px)
+          const newSize = 4 + Math.floor(x * 26);
+          setPixelSize(newSize);
+        }}
+        onMouseLeave={() => setPixelSize(12)}
+      >
+
+      </div>
     </>
   );
 };
