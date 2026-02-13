@@ -46,16 +46,16 @@ const Home: React.FC = () => {
 
             <div className="flex-1 text-gray-300 text-sm leading-relaxed space-y-4 text-justify">
               <p>
-                <b style={{ color: "#ED6A01" }}>Kaalrav</b> is the annual cultural fest of <b style={{ color: "#ED6A01" }}>Sikkim Manipal Institute of Technology (SMIT)</b> and one of the most awaited college festivals in Northeast India. A vibrant celebration of creativity and talent, it provides a stage for students to showcase their skills across cultural, artistic, and technical domains.
+                <b style={{ fontSize: "1.1rem", color: "#ec812aff" }}>Kaalrav</b> is the <b style={{ color: "#7859f3ff" }}>annual cultural fest</b> of <b style={{ fontSize: "0.93rem", color: "#ec812aff" }}>Sikkim Manipal Institute of Technology (SMIT)</b> and one of the most awaited college festivals in Northeast India. A vibrant celebration of creativity and talent, it provides a stage for students to showcase their skills across cultural, artistic, and technical domains.
               </p>
               <p>
                 With high-energy events such as dance competitions, solo singing, beatboxing, rapping, battle of bands, street plays, e-sports tournaments, hackathons, and fashion shows, Kaalrav has evolved into a melting pot of art, passion, and youthful spirit.
               </p>
               <p>
-                Every edition of Kaalrav is centered around a unique theme that defines the festival's ambiance. In 2024, <b style={{ color: "#ED6A01" }}>"Bollywood Extravaganza"</b> celebrated the magic of Indian cinema with electrifying performances by Msonic and Twin Strings.
+                Every edition of Kaalrav is centered around a unique theme that defines the festival's ambiance. In 2024, <b style={{ color: "#ec812aff" }}>"Bollywood Extravaganza"</b> celebrated the magic of Indian cinema with electrifying performances by Msonic and Twin Strings.
               </p>
               <p>
-                Looking ahead, <b style={{ fontSize: "1.1rem" }}>Kaalrav 2026</b> will embrace the theme <GradientText>"Echoes of Asia"</GradientText>, promising an immersive experience of global cultures and traditions. Over the years, the festival has hosted some of the biggest names in entertainment, including Ricky Kej (3x Grammy Winner), Twin Strings, Mantra, Euphoria, Naalayak, The Local Train, Ritviz, Julia Bliss, and Shirley Setia, along with comedians like Biswa Kalyan Rath, Rajat Chauhan, and Ashish Solanki.
+                Looking ahead, <b style={{ color: "#7859f3ff", fontSize: "1.1rem" }}>Kaalrav 2026</b> will embrace the theme <GradientText>"Echoes of Asia"</GradientText>, promising an immersive celebration of Asian cultures and traditions. Over the years, the festival has hosted some of the biggest names in entertainment, including Ricky Kej (3x Grammy Winner), Twin Strings, Mantra, Euphoria, Naalayak, The Local Train, Ritviz, Julia Bliss, and Shirley Setia, along with comedians like Biswa Kalyan Rath, Rajat Chauhan, and Ashish Solanki.
               </p>
             </div>
           </div>
