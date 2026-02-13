@@ -48,7 +48,7 @@ export const ParallaxScroll = ({
                             key={"grid-1" + idx}
                             className="relative group"
                         >
-                            <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-40 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
+                            <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
                             <img
                                 src={el}
                                 className="h-80 w-full object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
@@ -66,7 +66,7 @@ export const ParallaxScroll = ({
                             key={"grid-2" + idx}
                             className="relative group"
                         >
-                            <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-40 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
+                            <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
                             <img
                                 src={el}
                                 className="h-80 w-full object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
@@ -84,7 +84,7 @@ export const ParallaxScroll = ({
                             key={"grid-3" + idx}
                             className="relative group"
                         >
-                            <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-40 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
+                            <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
                             <img
                                 src={el}
                                 className="h-80 w-full object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
