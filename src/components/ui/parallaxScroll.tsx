@@ -39,7 +39,7 @@ export const ParallaxScroll = ({
             ref={gridRef}
         >
             <div
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start  max-w-5xl mx-auto gap-10 pb-80 pt-10 px-10"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start  max-w-5xl mx-auto gap-18 pb-80 pt-10 px-10"
             >
                 <div className="grid gap-10">
                     {firstPart.map((el, idx) => (
