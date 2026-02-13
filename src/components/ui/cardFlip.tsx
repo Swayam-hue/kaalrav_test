@@ -94,7 +94,7 @@ const StyledWrapper = styled.div<{ width: string; height: string; titleColor: st
     width: 100%;
     height: 100%;
     text-align: center;
-    transition: transform 0.6s;
+    transition: transform 0.8s;
     transition-timing-function: cubic-bezier(0.61, 0.98, 0.48, 1.01);
     transform-style: preserve-3d;
   }
