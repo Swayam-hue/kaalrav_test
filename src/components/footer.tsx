@@ -37,6 +37,17 @@ const Footer: React.FC = () => {
           className="absolute bottom-[-25px] left-0 translate-y-[10%] sm:h-[300px] h-[100px] object-contain opacity-100 drop-shadow-[0_0_7px_rgba(0,0,0,1.2)]"
         />
       </div>
+
+      {/* Copyright content */}
+      <div className="absolute bottom-1 w-full z-30 flex flex-col items-center justify-center pointer-events-auto py-2 bg-transparent gap-1">
+        <p className="text-[10px] text-white font-medium tracking-widest uppercase">
+          &copy; {new Date().getFullYear()} <a href="/team#web-developers" className="text-white font-bold hover:text-[#FFD700] transition-colors duration-300">Kaalrav Dev Team</a>.
+        </p>
+        <p className="text-[10px] text-white font-medium tracking-widest uppercase">
+          All rights reserved. <span className="mx-2 text-white/60">|</span> Licensed under <a href="/LICENSE" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-300 underline decoration-dotted decoration-white/50 underline-offset-4">MIT</a>
+        </p>
+      </div>
+
     </div>
   )
 }
