@@ -1,6 +1,7 @@
 import React from "react"
 import logo from "../assets/final_kaalrav_logo colored-Photoroom.png"
-import bg from "../assets/footerImg2.png"
+import smitLogo from "../assets/smitLogo.png"
+import bg from "../assets/footer_bg_3.jpeg"
 import InstagramIcon from "./ui/instagram-icon"
 import FacebookIcon from "./ui/facebook-icon"
 import GmailIcon from "./ui/gmail-icon"
@@ -11,7 +12,7 @@ const Footer: React.FC = () => {
     <div className="sticky z-0 bottom-0 left-0 w-full h-52 bg-white flex justify-center items-center">
       <img src={bg} alt="footer_bg" className="absolute top-0 left-0 w-full h-full object-cover z-0" />
       {/* Top shadow for depth effect */}
-      <div className="absolute top-0 left-0 w-full h-8 bg-gradient-to-b from-black/40 to-transparent z-10 pointer-events-none" />
+      <div className="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-b from-black/80 to-transparent z-10 pointer-events-none" />
       <div className="relative z-20 overflow-hidden w-full h-full flex justify-end px-12 text-right items-start py-12 text-[#ff5941]">
         <div className="flex flex-row space-x-12 sm:space-x-16 md:space-x-24 text-sm sm:text-lg md:text-xl">
           <ul className="space-y-2">
@@ -23,6 +24,13 @@ const Footer: React.FC = () => {
             </li>
           </ul>
         </div>
+        <a href="https://smu.edu.in/smit/" target="_blank" rel="noopener noreferrer">
+          <img
+            src={smitLogo}
+            alt="SMIT Logo"
+            className="absolute top-1/2 right-40 -translate-y-1/2 h-28 sm:h-36 object-contain opacity-90 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)]"
+          />
+        </a>
         <img
           src={logo}
           alt="KAALRAV Logo"
