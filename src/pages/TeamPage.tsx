@@ -11,7 +11,7 @@ const TeamPage = () => {
           label="Our Team"
           reverse={true}
           className=""
-        /> 
+        />
       </h1>
       <div style={{ padding: '10px' }}>
         <p style={{ textAlign: 'center', fontSize: '15px', fontWeight: 'normal', color: '#ffffff', maxWidth: '600px', margin: '0 auto' }}>
@@ -37,7 +37,7 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: '4rem' }}>
+      <div style={{ marginTop: '4rem' }} id="web-developers">
         <h2 style={{ textAlign: 'center', fontSize: '26px', fontWeight: 'bold', color: '#ffffff', marginBottom: '2rem' }}>
           Web Developers
         </h2>
