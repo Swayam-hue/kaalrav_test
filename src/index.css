@@ -144,20 +144,68 @@ html {
   pointer-events: none;
 }
 
-.stats-bottom-gradient {
+/* Bottom fade on the hero section — blends into the dark page bg */
+.hero-bottom-fade {
   position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
   height: 50%;
+  z-index: 3;
+  background: linear-gradient(to bottom, transparent 0%, #0b0b0b 100%);
+  pointer-events: none;
+}
+
+/* Top fade on the About section — blends from the dark page bg */
+.section-top-fade {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  z-index: 1;
+  background: linear-gradient(to bottom, #0b0b0b 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Bottom fade on the About section — blends into the next section */
+.section-bottom-fade {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 150px;
+  z-index: 1;
+  background: linear-gradient(to top, #0b0b0b 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Top fade on the stats/video section — blends from the dark page bg */
+.stats-top-gradient {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
   z-index: 2;
-  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.85) 100%);
+  background: linear-gradient(to top, transparent 0%, #0b0b0b 100%);
+  pointer-events: none;
+}
+
+.stats-bottom-gradient {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  z-index: 2;
+  background: linear-gradient(to bottom, transparent 0%, rgba(0, 0, 0, 0.6) 40%, #0b0b0b 100%);
   pointer-events: none;
 }
 
 .stats-content {
   position: absolute;
-  bottom: 8%;
+  bottom: 4%;
   left: 0;
   right: 0;
   z-index: 3;
