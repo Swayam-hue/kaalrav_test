@@ -100,19 +100,19 @@ const Home: React.FC = () => {
           <img
             src={logo}
             alt="KAALRAV Logo"
-            className="w-3/4 md:w-2/3 h-auto object-contain drop-shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+            className="w-[85%] sm:w-3/4 md:w-2/3 lg:w-1/2 h-auto object-contain drop-shadow-[0_0_50px_rgba(0,0,0,0.8)]"
           />
         </div>
       </div>
 
       {/* About Section */}
-      <section ref={aboutRef} className="relative px-4 md:px-20 py-10 md:py-16 will-change-transform">
+      <section ref={aboutRef} className="relative px-6 md:px-12 lg:px-20 py-10 lg:py-16 will-change-transform">
         {/* Top gradient fade for seamless transition from hero */}
         <div className="section-top-fade" />
         <div className="border border-gray-700 rounded-xl p-8 backdrop-blur-md bg-white/5 overflow-hidden">
-          <div className="flex flex-col md:flex-row gap-10">
+          <div className="flex flex-col lg:flex-row gap-10">
             <div className="flex items-center justify-center">
-              <h3 className="text-3xl font-bold tracking-widest mt-2 md:mt-[-1] md:[writing-mode:vertical-rl] md:rotate-180">
+              <h3 className="text-3xl font-bold tracking-widest mt-2 lg:mt-[-1] lg:[writing-mode:vertical-rl] lg:rotate-180">
                 <GradientText2>ABOUT KAALRAV</GradientText2>
               </h3>
             </div>
@@ -193,7 +193,7 @@ const Home: React.FC = () => {
       </div>
 
       <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-12">
-        <div className="flex flex-col md:flex-row gap-8 md:gap-14">
+        <div className="flex flex-col lg:flex-row gap-8 md:gap-14">
           <Card
             image={footerBg}
             reveal={isRevealed}
