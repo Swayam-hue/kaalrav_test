@@ -1,0 +1,245 @@
+[
+  {
+    "id": 1,
+    "name": "Battle of Bands",
+    "category": "Group",
+    "maxParticipants": 7,
+    "minTeamSize": 3,
+    "maxTeamSize": null,
+    "POC": "Anirban Deb",
+    "Number": 9394879501,
+    "description": "A high-voltage musical showdown where bands compete with electrifying performances to own the stage. From rock to fusion, rhythm meets rivalry in this ultimate clash of sound."
+  },
+  {
+    "id": 2,
+    "name": "Fashion Show",
+    "category": "Group",
+    "maxParticipants": 13,
+    "minTeamSize": 2,
+    "maxTeamSize": 2,
+    "POC": "Afsa Zafreen Ansari",
+    "Number": 9064951567,
+    "description": "A glamorous runway event showcasing creativity, confidence, and coordinated themes. Teams of two bring style and storytelling together through fashion and presentation."
+  },
+  {
+    "id": 3,
+    "name": "Trifecta 4.0",
+    "category": "Group",
+    "maxParticipants": 30,
+    "minTeamSize": 1,
+    "maxTeamSize": 2,
+    "POC": "Ojasvi Sharma",
+    "Number": 8595605282,
+    "description": "A dynamic multi-round competition testing intelligence, creativity, and teamwork. Participants face three exciting challenges designed to push strategy and spontaneity."
+  },
+  {
+    "id": 4,
+    "name": "Where is my Passport?",
+    "category": "Group",
+    "maxParticipants": 6,
+    "minTeamSize": 3,
+    "maxTeamSize": 3,
+    "POC": "Aayudyuti Utpal",
+    "Number": 7086317602,
+    "description": "A thrilling problem-solving adventure where teams race against time to crack clues, complete tasks, and retrieve the missing passport before it's too late."
+  },
+  {
+    "id": 5,
+    "name": "Treasure Hunt",
+    "category": "Group",
+    "maxParticipants": 9,
+    "minTeamSize": 1,
+    "maxTeamSize": 4,
+    "POC": "Pari Agarwal",
+    "Number": 8116071817,
+    "description": "A campus-wide adventure filled with riddles, hidden clues, and strategic twists. Teams must decode hints and outsmart opponents to discover the final treasure."
+  },
+  {
+    "id": 6,
+    "name": "Western Dance (GROUP)",
+    "category": "Group",
+    "maxParticipants": 7,
+    "minTeamSize": 3,
+    "maxTeamSize": 10,
+    "POC": "Afsa Zafreen Ansari",
+    "Number": 9064951567,
+    "description": "An energetic group dance competition featuring hip-hop, contemporary, jazz, and freestyle styles. Teams bring powerful choreography and stage presence to impress the judges."
+  },
+  {
+    "id": 7,
+    "name": "Eastern Dance (GROUP)",
+    "category": "Group",
+    "maxParticipants": 10,
+    "minTeamSize": 3,
+    "maxTeamSize": 10,
+    "POC": "Afsa Zafreen Ansari",
+    "Number": 9064951567,
+    "description": "A vibrant celebration of classical and folk dance traditions. Teams perform culturally rich routines showcasing rhythm, grace, and storytelling."
+  },
+  {
+    "id": 8,
+    "name": "Rolling Frames",
+    "category": "Group",
+    "maxParticipants": 40,
+    "minTeamSize": 1,
+    "maxTeamSize": 3,
+    "POC": "Isha Das",
+    "Number": 8010073278,
+    "description": "A creative filmmaking competition where teams produce short films within a given theme or time frame. Storytelling, editing, and cinematography decide the winner."
+  },
+  {
+    "id": 9,
+    "name": "Blockbuster Bonanza",
+    "category": "Group",
+    "maxParticipants": 7,
+    "minTeamSize": 4,
+    "maxTeamSize": 4,
+    "POC": "Khushi B. Lohia",
+    "Number": 9647408802,
+    "description": "A cinematic performance challenge where teams recreate iconic movie scenes with their own twist. Drama, humor, and creativity bring blockbuster moments to life."
+  },
+  {
+    "id": 10,
+    "name": "Debate",
+    "category": "Group",
+    "maxParticipants": 20,
+    "minTeamSize": 2,
+    "maxTeamSize": 2,
+    "POC": "Brikchana Karki",
+    "Number": 8967408943,
+    "description": "A structured debate competition where teams argue for and against thought-provoking topics. Logic, clarity, and persuasive communication determine victory."
+  },
+  {
+    "id": 11,
+    "name": "Face Painting",
+    "category": "Group",
+    "maxParticipants": 20,
+    "minTeamSize": 2,
+    "maxTeamSize": 2,
+    "POC": "Jagdeep Kaur",
+    "Number": 9770701605,
+    "description": "A colorful artistic battle where teams transform faces into living canvases. Creativity, precision, and theme interpretation are key."
+  },
+  {
+    "id": 12,
+    "name": "BGMI",
+    "category": "Group",
+    "maxParticipants": 60,
+    "minTeamSize": 4,
+    "maxTeamSize": 4,
+    "POC": "Priyanshu",
+    "Number": 9508103597,
+    "description": "An intense e-sports tournament where squads battle it out in strategic survival matches. Skill, teamwork, and tactical gameplay define the champions."
+  },
+  {
+    "id": 13,
+    "name": "Real Cricket",
+    "category": "Group",
+    "maxParticipants": 60,
+    "minTeamSize": 1,
+    "maxTeamSize": 2,
+    "POC": "Priyanshu",
+    "Number": 9508103597,
+    "description": "A fast-paced cricket challenge testing reflexes, coordination, and sportsmanship. Participants compete in exciting mini-match formats."
+  },
+  {
+    "id": 14,
+    "name": "Western Dance (SOLO)",
+    "category": "Solo",
+    "maxParticipants": 9,
+    "minTeamSize": 1,
+    "maxTeamSize": 1,
+    "POC": "Afsa Zafreen Ansari",
+    "Number": 9064951567,
+    "description": "A solo dance stage where individual performers showcase their unique western dance style, energy, and charisma."
+  },
+  {
+    "id": 15,
+    "name": "Eastern Dance (SOLO)",
+    "category": "Solo",
+    "maxParticipants": 9,
+    "minTeamSize": 1,
+    "maxTeamSize": 1,
+    "POC": "Afsa Zafreen Ansari",
+    "Number": 9064951567,
+    "description": "A solo performance highlighting traditional grace, expressions, and intricate eastern dance techniques."
+  },
+  {
+    "id": 16,
+    "name": "Western Singing (SOLO)",
+    "category": "Solo",
+    "maxParticipants": 10,
+    "minTeamSize": 1,
+    "maxTeamSize": 1,
+    "POC": "Anirban Deb",
+    "Number": 9394879501,
+    "description": "A solo vocal competition featuring western genres like pop, rock, and indie. Vocal range, stage confidence, and emotional impact matter most."
+  },
+  {
+    "id": 17,
+    "name": "Eastern Singing (SOLO)",
+    "category": "Solo",
+    "maxParticipants": 10,
+    "minTeamSize": 1,
+    "maxTeamSize": 1,
+    "POC": "Anirban Deb",
+    "Number": 9394879501,
+    "description": "A melodious solo singing contest celebrating classical, semi-classical, and regional vocal traditions."
+  },
+  {
+    "id": 18,
+    "name": "Rap Battle (SOLO)",
+    "category": "Solo",
+    "maxParticipants": 13,
+    "minTeamSize": 1,
+    "maxTeamSize": 1,
+    "POC": "Adrij Paul",
+    "Number": 9609919536,
+    "description": "A high-energy lyrical face-off where participants showcase flow, rhythm, wordplay, and freestyle creativity."
+  },
+  {
+    "id": 19,
+    "name": "Cosplay",
+    "category": "Solo",
+    "maxParticipants": 50,
+    "minTeamSize": 1,
+    "maxTeamSize": 1,
+    "POC": "Afsa Zafreen Ansari",
+    "Number": 9064951567,
+    "description": "A creative character showcase where participants transform into fictional icons with detailed costumes and confident stage presence."
+  },
+  {
+    "id": 20,
+    "name": "Photography (SOLO)",
+    "category": "Solo",
+    "maxParticipants": 50,
+    "minTeamSize": 1,
+    "maxTeamSize": 1,
+    "POC": "Shahid Irfan Hussain",
+    "Number": 9954618183,
+    "description": "A visual storytelling competition where participants capture compelling photographs based on a given theme or category."
+  },
+  {
+    "id": 21,
+    "name": "Spell O Quest",
+    "category": "Solo",
+    "maxParticipants": 40,
+    "minTeamSize": 1,
+    "maxTeamSize": 1,
+    "POC": "Brikchana Karki",
+    "Number": 8967408943,
+    "description": "A fast-paced spelling competition testing vocabulary, pronunciation, and linguistic mastery under pressure."
+  },
+  {
+    "id": 22,
+    "name": "Mr & Ms Kaalrav",
+    "category": "Special",
+    "genderLimits": {
+      "boys": 7,
+      "girls": 7
+    },
+    "POC": "Afsa Zafreen Ansari",
+    "Number": 9064951567,
+    "description": "A personality and talent contest celebrating confidence, intellect, style, and stage presence. Participants compete through multiple rounds including talent, Q&A, and presentation."
+  }
+]

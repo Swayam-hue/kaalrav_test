@@ -1,24 +1,16 @@
 type EventCardProps = {
-  eventName: string;
-  miniInfo: string;
+  name: string;
   description: string;
-  date: string;
-  time: string;
-  venue: string;
-  conductingBody: string;
-  contactEmail: string;
-  contactPhone: string;
-  price: number;
   category: string;
-  capacity: number;
   onOpen: () => void;
 };
 
 const EventCard = ({
-  eventName,
-  miniInfo,
-  date,
-  time,
+  name,
+  description,
+  category,
+  // date,
+  // time,
   onOpen,
 }: EventCardProps) => {
   return (
@@ -32,14 +24,18 @@ const EventCard = ({
 
       {/* text cont */}
       <div className="px-5 py-3">
-        <p className="text-primaryText text-xl font-bold tracking-tight">
-          {eventName}
+        <p className="text-primaryText text-2xl font-bold tracking-tight mb-2">
+          {name}
         </p>
-        <p className="text-sm text-secondaryText">{miniInfo}</p>
+        <p className="text-xs text-secondaryText leading-4 mb-2">
+          {description}
+        </p>
 
         <div className="text-primaryText opacity-50 flex items-center justify-between">
-          <p>{date}</p>
-          <p>{time}</p>
+          <p>Category:</p>
+          <p>{category}</p>
+          {/* <p>{date}</p> */}
+          {/* <p>{time}</p> */}
         </div>
 
         {/* redirect wala button */}

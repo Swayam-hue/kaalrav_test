@@ -1,16 +1,19 @@
-import React from "react"
-import logo from "../assets/final_kaalrav_logo colored-Photoroom.png"
-import smitLogo from "../assets/smitLogo.png"
-import bg from "../assets/footer_bg_3.jpeg"
-import InstagramIcon from "./ui/instagram-icon"
-import FacebookIcon from "./ui/facebook-icon"
-import GmailIcon from "./ui/gmail-icon"
-
+import React from "react";
+import logo from "../assets/final_kaalrav_logo colored-Photoroom.png";
+import smitLogo from "../assets/smitLogo.png";
+import bg from "../assets/footer_bg_3.jpeg";
+import InstagramIcon from "./ui/instagram-icon";
+import FacebookIcon from "./ui/facebook-icon";
+import GmailIcon from "./ui/gmail-icon";
 
 const Footer: React.FC = () => {
   return (
     <div className="sticky z-0 bottom-0 left-0 w-full h-52 bg-white flex justify-center items-center">
-      <img src={bg} alt="footer_bg" className="absolute top-0 left-0 w-full h-full object-cover z-0" />
+      <img
+        src={bg}
+        alt="footer_bg"
+        className="absolute top-0 left-0 w-full h-full object-cover z-0"
+      />
       {/* Top shadow for depth effect */}
       <div className="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-b from-black/80 to-transparent z-10 pointer-events-none" />
       <div className="relative z-20 overflow-hidden w-full h-full flex justify-end px-12 text-right items-start py-12 text-[#ff5941]">
@@ -18,13 +21,29 @@ const Footer: React.FC = () => {
           <ul className="space-y-2">
             <li className="text-white mt-4">Follow us</li>
             <li className="inline-flex items-center gap-4">
-              <InstagramIcon size={24} color="#ffffff" link="https://www.instagram.com/kaalrav" />
-              <FacebookIcon size={24} color="#ffffff" link="https://www.facebook.com/SMIT.StudentCouncil.SMIT?rdid=Nf3594Iplr2848Hp&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17Xn79xxPg%2F#" />
-              <GmailIcon size={24} color="#ffffff" email="kaalrav2026@gmail.com" />
+              <InstagramIcon
+                size={24}
+                color="#ffffff"
+                link="https://www.instagram.com/kaalrav"
+              />
+              <FacebookIcon
+                size={24}
+                color="#ffffff"
+                link="https://www.facebook.com/SMIT.StudentCouncil.SMIT?rdid=Nf3594Iplr2848Hp&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17Xn79xxPg%2F#"
+              />
+              <GmailIcon
+                size={24}
+                color="#ffffff"
+                email="kaalrav2026@gmail.com"
+              />
             </li>
           </ul>
         </div>
-        <a href="https://smu.edu.in/smit/" target="_blank" rel="noopener noreferrer">
+        <a
+          href="https://smu.edu.in/smit/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
           <img
             src={smitLogo}
             alt="SMIT Logo"
@@ -41,15 +60,30 @@ const Footer: React.FC = () => {
       {/* Copyright content */}
       <div className="absolute bottom-1 w-full z-30 flex flex-col items-center justify-center pointer-events-auto py-2 bg-transparent gap-1">
         <p className="text-[10px] text-white font-medium tracking-widest uppercase">
-          &copy; {new Date().getFullYear()} <a href="/team#web-developers" className="text-white font-bold hover:text-[#FFD700] transition-colors duration-300">Kaalrav Dev Team</a>.
+          &copy; {new Date().getFullYear()}{" "}
+          <a
+            href="/team#web-developers"
+            className="text-white font-bold hover:text-[#FFD700] transition-colors duration-300"
+          >
+            Kaalrav Dev Team
+          </a>
+          .
         </p>
         <p className="text-[10px] text-white font-medium tracking-widest uppercase">
-          All rights reserved. <span className="mx-2 text-white/60">|</span> Licensed under <a href="/LICENSE" target="_blank" rel="noopener noreferrer" className="hover:text-white transition-colors duration-300 underline decoration-dotted decoration-white/50 underline-offset-4">MIT</a>
+          All rights reserved. <span className="mx-2 text-white/60">|</span>{" "}
+          Licensed under{" "}
+          <a
+            href="/LICENSE"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-white transition-colors duration-300 underline decoration-dotted decoration-white/50 underline-offset-4"
+          >
+            MIT
+          </a>
         </p>
       </div>
-
     </div>
-  )
-}
+  );
+};
 
-export default Footer
+export default Footer;
