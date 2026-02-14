@@ -34,7 +34,7 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
 
       {/* Modal Content */}
       <div
-        className={`relative w-5xl h-[90%] border-2 border-muted-foreground bg-background/95 rounded-2xl shadow-xl animate-in fade-in zoom-in-95 flex`}
+        className={`relative w-[90%] md:w-4xl h-[80%] md:h-[70%] border-2 border-muted-foreground bg-background/95 rounded-2xl shadow-xl animate-in fade-in zoom-in-95 flex`}
       >
         {children}
       </div>
