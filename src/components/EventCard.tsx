@@ -1,16 +1,18 @@
+import { Calendar, Clock } from "lucide-react";
+
 type EventCardProps = {
   name: string;
   description: string;
-  category: string;
+  date: string;
+  time: string;
   onOpen: () => void;
 };
 
 const EventCard = ({
   name,
   description,
-  category,
-  // date,
-  // time,
+  date,
+  time,
   onOpen,
 }: EventCardProps) => {
   return (
@@ -24,18 +26,23 @@ const EventCard = ({
 
       {/* text cont */}
       <div className="px-5 py-3">
-        <p className="text-primaryText text-2xl font-bold tracking-tight mb-2">
+        <p className="text-primaryText text-2xl font-bold tracking-tight mb-1">
           {name}
         </p>
         <p className="text-xs text-secondaryText leading-4 mb-2">
           {description}
         </p>
 
-        <div className="text-primaryText opacity-50 flex items-center justify-between">
-          <p>Category:</p>
-          <p>{category}</p>
-          {/* <p>{date}</p> */}
-          {/* <p>{time}</p> */}
+        <div className="text-primaryText opacity-90 flex items-center justify-between">
+          <div className="flex gap-2 text-sm items-center">
+            <Calendar size={18} />
+            <p>{date}</p>
+          </div>
+
+          <div className="flex gap-2 text-sm items-center">
+            <Clock size={18} />
+            <p>{time}</p>
+          </div>
         </div>
 
         {/* redirect wala button */}

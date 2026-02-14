@@ -24,6 +24,9 @@ interface EventType {
     girls: number;
   };
   category: string;
+  time: string;
+  venue: string;
+  date: string;
 }
 
 const EventsPage = () => {
@@ -102,13 +105,13 @@ const EventsPage = () => {
                 threshold={0.05}
                 delay={0.1}
               >
-                <p className="font-bold text-3xl tracking-tighter mb-3">
+                <p className="font-bold text-3xl tracking-tighter mb-2">
                   {selectedEvent.name}
                 </p>
 
                 {/* time and date */}
 
-                {/* <div className="flex gap-5 mb-3 text-sm">
+                <div className="flex gap-5 mb-2 text-sm">
                   <div className="flex gap-2 items-center ">
                     <Calendar size={16} />
                     <p>{selectedEvent.date}</p>
@@ -117,24 +120,14 @@ const EventsPage = () => {
                     <Clock size={16} />
                     <p>{selectedEvent.time}</p>
                   </div>
-                </div> */}
+                </div>
 
                 <p className="mb-2 tracking-tight text-sm text-secondaryText/60">
                   {selectedEvent.description}
                 </p>
-
-                {/* event category */}
-                <div className="mb-8 flex gap-3 items-center">
-                  {selectedEvent.category === "Solo" ? (
-                    <User size={18} />
-                  ) : (
-                    <Users size={18} />
-                  )}
-                  <p>{selectedEvent.category}</p>
-                </div>
               </AnimatedContent>
 
-              {/* Min Team Size */}
+              {/* Venue */}
               <AnimatedContent
                 distance={50}
                 direction="horizontal"
@@ -150,15 +143,15 @@ const EventsPage = () => {
                 <div className=" flex items-center gap-5 mb-2">
                   <User size={18} />
                   <div className="">
-                    <p>Min Team Size</p>
+                    <p>Venue</p>
                     <p className="text-sm text-secondaryText">
-                      {selectedEvent.minTeamSize}
+                      {selectedEvent.venue}
                     </p>
                   </div>
                 </div>
               </AnimatedContent>
 
-              {/* Max Team Size */}
+              {/* Min Team Size */}
               <AnimatedContent
                 distance={50}
                 direction="horizontal"
@@ -169,14 +162,14 @@ const EventsPage = () => {
                 animateOpacity
                 scale={1}
                 threshold={0.05}
-                delay={0.1}
+                delay={0.2}
               >
-                <div className=" flex items-center gap-5 mb-2">
-                  <Users size={18} />
+                <div className=" flex items-center gap-5 mb-2 tracking-tighter">
+                  <User size={18} />
                   <div className="">
-                    <p>Max Team Size</p>
+                    <p>Team Size</p>
                     <p className="text-sm text-secondaryText">
-                      {selectedEvent.maxTeamSize}
+                      {selectedEvent.minTeamSize}-{selectedEvent.maxTeamSize}
                     </p>
                   </div>
                 </div>
@@ -193,7 +186,7 @@ const EventsPage = () => {
                 animateOpacity
                 scale={1}
                 threshold={0.05}
-                delay={0.1}
+                delay={0.3}
               >
                 <div className=" flex items-center gap-5 mb-2">
                   <User size={18} />
@@ -217,7 +210,7 @@ const EventsPage = () => {
                 animateOpacity
                 scale={1}
                 threshold={0.05}
-                delay={0.3}
+                delay={0.4}
               >
                 <div className=" flex items-center gap-5 mb-2">
                   <Phone size={18} />{" "}
