@@ -13,7 +13,7 @@ const TwinklingStars = () => {
   const [stars, setStars] = useState<Star[]>([]);
 
   useEffect(() => {
-    const starCount = 50;
+    const starCount = 100;
     const newStars: Star[] = [];
     for (let i = 0; i < starCount; i++) {
       newStars.push({
@@ -29,7 +29,7 @@ const TwinklingStars = () => {
   }, []);
 
   return (
-    <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
       {stars.map((star) => (
         <div
           key={star.id}
