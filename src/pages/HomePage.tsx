@@ -11,7 +11,7 @@ import AmbientLight from "@/components/AmbientLight";
 
 const Home: React.FC = () => {
   // Upstream state for Pixel and Reveal
-  const [pixelSize, setPixelSize] = useState(12);
+  // const [pixelSize, setPixelSize] = useState(12); // Unused
   const [isRevealed, setIsRevealed] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
   const revealResolveRef = React.useRef<(() => void) | null>(null);
@@ -212,14 +212,6 @@ const Home: React.FC = () => {
       {/* Pixelated Image Section (From Upstream) */}
       <div
         className="relative w-full h-[15vh] flex items-center justify-center overflow-hidden mt-2 mb-2 cursor-crosshair group"
-        onMouseMove={(e) => {
-          const rect = e.currentTarget.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width; // 0 to 1
-          // React to mouse x position: Left = Clearer (4px), Right = Blocky (30px)
-          const newSize = 4 + Math.floor(x * 26);
-          setPixelSize(newSize);
-        }}
-        onMouseLeave={() => setPixelSize(12)}
       >
         {/* Intentionally empty for pixel effect or missing image? Upstream had this empty div structure in conflict. 
             Checking upstream code in conflict: yes, it was empty div with handlers. 
