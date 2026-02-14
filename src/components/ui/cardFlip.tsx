@@ -1,7 +1,7 @@
 import React from 'react';
 import styled from 'styled-components';
-import LinkedinIcon from './linkedin-icon';
 import GmailIcon from './gmail-icon';
+import TelephoneIcon from './telephone-icon';
 
 interface CardProps {
   title?: string;
@@ -12,8 +12,12 @@ interface CardProps {
   className?: string;
   titleColor?: string;
   post?: string;
+  phoneNumber?: string;
   linkedinUrl?: string;
   gmailEmail?: string;
+  descriptionAlign?: 'left' | 'center' | 'right' | 'justify';
+  descriptionSize?: string;
+  descriptionPosition?: 'top' | 'center' | 'bottom';
 }
 
 const Card: React.FC<CardProps> = ({
@@ -26,10 +30,22 @@ const Card: React.FC<CardProps> = ({
   titleColor = "#ffffff",
   post,
   linkedinUrl,
-  gmailEmail
+  gmailEmail,
+  phoneNumber,
+  descriptionAlign = "justify",
+  descriptionSize = "1em",
+  descriptionPosition = "top"
 }) => {
   return (
-    <StyledWrapper width={width} height={height} className={className} titleColor={titleColor}>
+    <StyledWrapper
+      width={width}
+      height={height}
+      className={className}
+      titleColor={titleColor}
+      descriptionAlign={descriptionAlign}
+      descriptionSize={descriptionSize}
+      descriptionPosition={descriptionPosition}
+    >
       <div className="flip-card">
         <div className="flip-card-inner">
           <div className="flip-card-front" style={{ backgroundImage: image ? `url(${image})` : 'none', backgroundSize: 'cover', backgroundPosition: 'center' }}>
@@ -42,10 +58,10 @@ const Card: React.FC<CardProps> = ({
           <div className="flip-card-back">
             <div className="back-content">
               <p className="description">{description}</p>
-              {(linkedinUrl || gmailEmail) && (
+              {(linkedinUrl || gmailEmail || phoneNumber) && (
                 <div className="linkedin-icon-wrapper">
-                  {linkedinUrl && <LinkedinIcon url={linkedinUrl} color="#ffffff" size={28} />}
                   {gmailEmail && <GmailIcon email={gmailEmail} color="#ffffff" size={28} />}
+                  {phoneNumber && <TelephoneIcon phoneNumber={phoneNumber} color="#ffffff" size={28} />}
                 </div>
               )}
             </div>
@@ -56,7 +72,14 @@ const Card: React.FC<CardProps> = ({
   );
 }
 
-const StyledWrapper = styled.div<{ width: string; height: string; titleColor: string }>`
+const StyledWrapper = styled.div<{
+  width: string;
+  height: string;
+  titleColor: string;
+  descriptionAlign: string;
+  descriptionSize: string;
+  descriptionPosition: string;
+}>`
   .flip-card {
     background-color: transparent;
     width: ${props => props.width};
@@ -83,10 +106,12 @@ const StyledWrapper = styled.div<{ width: string; height: string; titleColor: st
   }
   
   .description {
-    font-size: 1em;
+    font-size: ${props => props.descriptionSize};
     line-height: 1.4;
-    text-align: justify;
+    text-align: ${props => props.descriptionAlign};
     white-space: pre-wrap;
+    ${props => props.descriptionPosition === 'center' ? 'margin-top: auto; margin-bottom: auto;' : ''}
+    ${props => props.descriptionPosition === 'bottom' ? 'margin-top: auto;' : ''}
   }
 
   .flip-card-inner {

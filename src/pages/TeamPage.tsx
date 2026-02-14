@@ -25,14 +25,17 @@ const TeamPage = () => {
         <div style={{ display: 'flex', gap: '2rem', justifyContent: 'center', flexWrap: 'wrap' }}>
           <Card
             title="Aursh Sinha"
-            description={<>Hello. <br />Aursh is here.</>}
+            description={<>Hello. <br />Mera wala description Swayam likh rha hai.</>}
             image={aursh}
             width="200px"
             height="300px"
             titleColor="#ffffff"
             post="Web Designer"
-            linkedinUrl="https://www.linkedin.com/in/aursh24/"
             gmailEmail="aursh.sinha@example.com"
+            phoneNumber="+91 1234567890"
+            descriptionAlign="justify"
+            descriptionSize="1em"
+            descriptionPosition="bottom"
           />
         </div>
       </div>
@@ -50,6 +53,11 @@ const TeamPage = () => {
             height="300px"
             titleColor="#ffffff"
             post="Web Designer"
+            gmailEmail="aursh.sinha@example.com"
+            phoneNumber="+91 1234567890"
+            descriptionAlign="justify"
+            descriptionSize="1em"
+            descriptionPosition="bottom"
           />
 
           <Card
@@ -60,6 +68,11 @@ const TeamPage = () => {
             height="300px"
             titleColor="#ffffff"
             post="Web Designer"
+            gmailEmail="aursh.sinha@example.com"
+            phoneNumber="+91 1234567890"
+            descriptionAlign="justify"
+            descriptionSize="1em"
+            descriptionPosition="bottom"
           />
 
           <Card
@@ -70,6 +83,11 @@ const TeamPage = () => {
             height="300px"
             titleColor="#ffffff"
             post="Web Designer"
+            gmailEmail="aursh.sinha@example.com"
+            phoneNumber="+91 1234567890"
+            descriptionAlign="justify"
+            descriptionSize="1em"
+            descriptionPosition="bottom"
           />
 
           <Card
@@ -80,6 +98,11 @@ const TeamPage = () => {
             height="300px"
             titleColor="#ffffff"
             post="Web Designer"
+            gmailEmail="aursh.sinha@example.com"
+            phoneNumber="+91 1234567890"
+            descriptionAlign="justify"
+            descriptionSize="1em"
+            descriptionPosition="bottom"
           />
 
           <Card
@@ -90,6 +113,11 @@ const TeamPage = () => {
             height="300px"
             titleColor="#ffffff"
             post="Web Designer"
+            gmailEmail="aursh.sinha@example.com"
+            phoneNumber="+91 1234567890"
+            descriptionAlign="justify"
+            descriptionSize="1em"
+            descriptionPosition="bottom"
           />
         </div>
       </div>
@@ -107,6 +135,11 @@ const TeamPage = () => {
             height="300px"
             titleColor="#ffffff"
             post="Web Designer"
+            gmailEmail="aursh.sinha@example.com"
+            phoneNumber="+91 1234567890"
+            descriptionAlign="justify"
+            descriptionSize="1em"
+            descriptionPosition="bottom"
           />
 
           <Card
@@ -117,6 +150,11 @@ const TeamPage = () => {
             height="300px"
             titleColor="#ffffff"
             post="Web Designer"
+            gmailEmail="aursh.sinha@example.com"
+            phoneNumber="+91 1234567890"
+            descriptionAlign="justify"
+            descriptionSize="1em"
+            descriptionPosition="bottom"
           />
         </div>
       </div>
