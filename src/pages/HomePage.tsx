@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import logo from "../assets/final_kaalrav_logo colored-Photoroom.png";
+import logo from "../assets/KAALRAV ‘26 (1).png";
 import ScrambleScroll from "@/components/ui/scramble-scroll"
 import { ParallaxScroll } from "@/components/ui/parallaxScroll";
 import GradientText from "../components/GradientText";
