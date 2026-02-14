@@ -1,5 +1,6 @@
 [
   {
+    "img": "/eventsImages/BattleOfBands.png",
     "id": 1,
     "name": "Battle of Bands",
     "category": "Group",
@@ -9,12 +10,13 @@
     "venue": "Main Stage",
     "maxParticipants": 7,
     "minTeamSize": 3,
-    "maxTeamSize": null,
+    "maxTeamSize": 10,
     "POC": "Anirban Deb",
     "Number": 9394879501,
     "description": "A high-voltage musical showdown where bands compete with electrifying performances to own the stage. From rock to fusion, rhythm meets rivalry in this ultimate clash of sound."
   },
   {
+    "img": "/eventsImages/FashionShow.png",
     "id": 2,
     "name": "Fashion Show",
     "category": "Group",
@@ -30,6 +32,7 @@
     "description": "A glamorous runway event showcasing creativity, confidence, and coordinated themes. Teams of two bring style and storytelling together through fashion and presentation."
   },
   {
+    "img": "/eventsImages/Trifecta.png",
     "id": 3,
     "name": "Trifecta 4.0",
     "category": "Group",
@@ -45,6 +48,7 @@
     "description": "A dynamic multi-round competition testing intelligence, creativity, and teamwork. Participants face three exciting challenges designed to push strategy and spontaneity."
   },
   {
+    "img": "/eventsImages/WhereIsMyPassPort.png",
     "id": 4,
     "name": "Where is my Passport?",
     "category": "Group",
@@ -60,6 +64,7 @@
     "description": "A thrilling problem-solving adventure where teams race against time to crack clues, complete tasks, and retrieve the missing passport before it's too late."
   },
   {
+    "img": "/eventsImages/TreasureHunt.png",
     "id": 5,
     "name": "Treasure Hunt",
     "category": "Group",
@@ -75,6 +80,7 @@
     "description": "A campus-wide adventure filled with riddles, hidden clues, and strategic twists. Teams must decode hints and outsmart opponents to discover the final treasure."
   },
   {
+    "img": "/eventsImages/WesternDance.png",
     "id": 6,
     "name": "Western Dance (GROUP)",
     "category": "Group",
@@ -90,6 +96,7 @@
     "description": "An energetic group dance competition featuring hip-hop, contemporary, jazz, and freestyle styles. Teams bring powerful choreography and stage presence to impress the judges."
   },
   {
+    "img": "/eventsImages/EasternDance.png",
     "id": 7,
     "name": "Eastern Dance (GROUP)",
     "category": "Group",
@@ -105,6 +112,7 @@
     "description": "A vibrant celebration of classical and folk dance traditions. Teams perform culturally rich routines showcasing rhythm, grace, and storytelling."
   },
   {
+    "img": "/eventsImages/RollingFrames.png",
     "id": 8,
     "name": "Rolling Frames",
     "category": "Group",
@@ -120,6 +128,7 @@
     "description": "A creative filmmaking competition where teams produce short films within a given theme or time frame. Storytelling, editing, and cinematography decide the winner."
   },
   {
+    "img": "/eventsImages/BlockBusterBonanza.png",
     "id": 9,
     "name": "Blockbuster Bonanza",
     "category": "Group",
@@ -135,6 +144,7 @@
     "description": "A cinematic performance challenge where teams recreate iconic movie scenes with their own twist. Drama, humor, and creativity bring blockbuster moments to life."
   },
   {
+    "img": "/eventsImages/Debate.png",
     "id": 10,
     "name": "Debate",
     "category": "Group",
@@ -150,6 +160,7 @@
     "description": "A structured debate competition where teams argue for and against thought-provoking topics. Logic, clarity, and persuasive communication determine victory."
   },
   {
+    "img": "/eventsImages/FacePainting.png",
     "id": 11,
     "name": "Face Painting",
     "category": "Group",
@@ -165,6 +176,7 @@
     "description": "A colorful artistic battle where teams transform faces into living canvases. Creativity, precision, and theme interpretation are key."
   },
   {
+    "img": "/eventsImages/BGMI.png",
     "id": 12,
     "name": "BGMI",
     "category": "Group",
@@ -180,6 +192,7 @@
     "description": "An intense e-sports tournament where squads battle it out in strategic survival matches. Skill, teamwork, and tactical gameplay define the champions."
   },
   {
+    "img": "/eventsImages/RealCricket.png",
     "id": 13,
     "name": "Real Cricket",
     "category": "Group",
@@ -195,6 +208,7 @@
     "description": "A fast-paced cricket challenge testing reflexes, coordination, and sportsmanship. Participants compete in exciting mini-match formats."
   },
   {
+    "img": "/eventsImages/WesternDanceSolo.png",
     "id": 14,
     "name": "Western Dance (SOLO)",
     "category": "Solo",
@@ -210,6 +224,7 @@
     "description": "A solo dance stage where individual performers showcase their unique western dance style, energy, and charisma."
   },
   {
+    "img": "/eventsImages/EasternDanceSolo.png",
     "id": 15,
     "name": "Eastern Dance (SOLO)",
     "category": "Solo",
@@ -225,6 +240,7 @@
     "description": "A solo performance highlighting traditional grace, expressions, and intricate eastern dance techniques."
   },
   {
+    "img": "/eventsImages/WesternSingingSolo.png",
     "id": 16,
     "name": "Western Singing (SOLO)",
     "category": "Solo",
@@ -240,6 +256,7 @@
     "description": "A solo vocal competition featuring western genres like pop, rock, and indie."
   },
   {
+    "img": "/eventsImages/EasternSingingSolo.png",
     "id": 17,
     "name": "Eastern Singing (SOLO)",
     "category": "Solo",
@@ -255,6 +272,7 @@
     "description": "A melodious solo singing contest celebrating classical and regional vocal traditions."
   },
   {
+    "img": "/eventsImages/RapBattle.png",
     "id": 18,
     "name": "Rap Battle (SOLO)",
     "category": "Solo",
@@ -270,6 +288,7 @@
     "description": "A high-energy lyrical face-off showcasing flow, rhythm, and freestyle creativity."
   },
   {
+    "img": "/eventsImages/Cosplay.png",
     "id": 19,
     "name": "Cosplay",
     "category": "Solo",
@@ -285,6 +304,7 @@
     "description": "A creative character showcase where participants transform into fictional icons."
   },
   {
+    "img": "/eventsImages/Photography.png",
     "id": 20,
     "name": "Photography (SOLO)",
     "category": "Solo",
@@ -300,6 +320,7 @@
     "description": "A visual storytelling competition capturing compelling photographs."
   },
   {
+    "img": "/eventsImages/SpellOQuest.png",
     "id": 21,
     "name": "Spell O Quest",
     "category": "Solo",
@@ -315,6 +336,7 @@
     "description": "A fast-paced spelling competition testing vocabulary and pronunciation."
   },
   {
+    "img": "/eventsImages/MrandMrs.png",
     "id": 22,
     "name": "Mr & Ms Kaalrav",
     "category": "Special",

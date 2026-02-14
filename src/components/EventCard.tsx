@@ -5,6 +5,7 @@ type EventCardProps = {
   description: string;
   date: string;
   time: string;
+  img: string;
   onOpen: () => void;
 };
 
@@ -13,15 +14,16 @@ const EventCard = ({
   description,
   date,
   time,
+  img,
   onOpen,
 }: EventCardProps) => {
   return (
     <div className="rounded-lg mb-10">
       {/* image of the event */}
       <img
-        src=""
+        src={img || ""}
         alt="image"
-        className="h-69 w-full bg-secondaryText rounded-lg"
+        className="h-69 w-full bg-secondaryText rounded-lg object-cover"
       />
 
       {/* text cont */}

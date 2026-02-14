@@ -9,6 +9,7 @@ interface EventType {
   minTeamSize: number | null;
   maxTeamSize: number | null;
   eventType: string;
+  img: string;
 }
 
 const RegisterPage = () => {
@@ -108,6 +109,7 @@ const RegisterPage = () => {
                   maxTeamSize={item.maxTeamSize}
                   selected={selectedEvent?.id === item.id}
                   onClick={() => handleSelectEvent(item)}
+                  img={item.img}
                 />
               ))}
             </div>
