@@ -61,7 +61,7 @@ const TeamPage = () => {
           <div style={{ display: 'flex', gap: '4.2rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Card
               title="Aursh Sinha"
-              description={<>mera wala Swayam likh raha hai. 🦦</>}
+              description={<>mera wala Swayam likh raha hai🦦.</>}
               image={aursh}
               width="200px"
               height="300px"
