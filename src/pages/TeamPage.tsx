@@ -33,7 +33,7 @@ import ANMOL_Gohain_Baruah from '../assets/profile/IMG-20260212-WA0056 - 49. ANM
 import Ibhav_Malviya from '../assets/profile/Screenshot_2026-02-14-14-33-32-53_1c337646f29875672b5a61192b9010f9 - Ibhav Malviya.jpg';
 import Anmol_Thapa from '../assets/profile/anmolth.jpeg';
 import Aursh from '../assets/profile/arsh.jpeg';
-import SristyP from '../assets/profile/sristy_backupImage.jpg';
+import SristyP from '../assets/profile/sristyp.jpeg';
 import Card from '../components/ui/cardFlip';
 import RandomLetterSwapForward from '../components/ui/random-letter-swap';
 
