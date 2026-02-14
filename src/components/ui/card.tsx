@@ -2,6 +2,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import styled from 'styled-components';
 import PixelateSvgFilter from './pixelateSVG';
 
+
 interface CardProps {
     image?: string;
     className?: string;
@@ -13,6 +14,7 @@ interface CardProps {
 const Card: React.FC<CardProps> = ({ image, className, reveal, revealSpeed = 'medium', onRevealComplete }) => {
     const [pixelSize, setPixelSize] = useState(20);
     const filterId = useRef(`pixelate-${Math.random().toString(36).substr(2, 9)}`).current;
+
 
     // Map speed strings to decrement values
     const speedMap = {

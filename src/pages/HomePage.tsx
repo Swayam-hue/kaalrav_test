@@ -100,30 +100,20 @@ const Home: React.FC = () => {
           <img
             src={logo}
             alt="KAALRAV Logo"
-            className="w-1/2 h-auto object-contain drop-shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+            className="w-3/4 md:w-2/3 h-auto object-contain drop-shadow-[0_0_50px_rgba(0,0,0,0.8)]"
           />
         </div>
       </div>
 
       {/* About Section */}
-      <section ref={aboutRef} className="relative px-8 md:px-20 py-16 will-change-transform">
+      <section ref={aboutRef} className="relative px-4 md:px-20 py-10 md:py-16 will-change-transform">
         {/* Top gradient fade for seamless transition from hero */}
         <div className="section-top-fade" />
         <div className="border border-gray-700 rounded-xl p-8 backdrop-blur-md bg-white/5 overflow-hidden">
-          <div className="flex flex-row gap-8 items-stretch">
-            {/* Left Column: Vertical Text */}
-            <div className="flex-none flex items-stretch py-[0.0em]">
-              <h3
-                className="text-3xl font-bold tracking-widest flex flex-col w-auto select-none"
-                style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
-              >
-                <GradientText2 className="h-full flex justify-between w-full">
-                  {"ABOUT KAALRAV".split("").map((char, i) => (
-                    <span key={i} className={char === " " ? "h-6" : ""}>
-                      {char}
-                    </span>
-                  ))}
-                </GradientText2>
+          <div className="flex flex-col md:flex-row gap-10">
+            <div className="flex items-center justify-center">
+              <h3 className="text-3xl font-bold tracking-widest mt-2 md:mt-[-1] md:[writing-mode:vertical-rl] md:rotate-180">
+                <GradientText2>ABOUT KAALRAV</GradientText2>
               </h3>
             </div>
 
@@ -187,8 +177,8 @@ const Home: React.FC = () => {
       {/* Gallery Section with User's fade preference */}
       <div className="relative">
         <div className="section-top-fade" />
-        <div className="flex justify-center items-center pt-20 pb-0">
-          <h2 className="text-4xl md:text-6xl font-bold text-white tracking-[0.2em] uppercase drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+        <div className="flex justify-center items-center pt-20 pb-0 px-4 text-center">
+          <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white tracking-widest md:tracking-[0.2em] uppercase drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
             Gallery
           </h2>
         </div>
@@ -196,14 +186,14 @@ const Home: React.FC = () => {
       </div>
 
       {/* Artist Reveal Section (From Upstream) */}
-      <div className="flex flex-col items-center justify-center pt-10 pb-12">
-        <h2 className="text-4xl md:text-6xl font-bold text-white tracking-[0.2em] uppercase drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+      <div className="flex flex-col items-center justify-center pt-10 pb-12 px-4 text-center">
+        <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white tracking-widest md:tracking-[0.2em] uppercase drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
           Artist Reveal
         </h2>
       </div>
 
-      <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-0">
-        <div className="flex flex-row gap-14">
+      <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-12">
+        <div className="flex flex-col md:flex-row gap-8 md:gap-14">
           <Card
             image={footerBg}
             reveal={isRevealed}
@@ -260,5 +250,4 @@ const images = [
   "https://images.unsplash.com/photo-1505144808419-1957a94ca61e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3070&q=80",
   "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3540&q=80",
   "https://images.unsplash.com/photo-1554080353-a576cf803bda?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3387&q=80",
-  "https://images.unsplash.com/photo-1505144808419-1957a94ca61e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=3070&q=80",
 ];

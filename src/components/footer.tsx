@@ -8,19 +8,51 @@ import GmailIcon from "./ui/gmail-icon";
 
 const Footer: React.FC = () => {
   return (
-    <div className="sticky z-0 bottom-0 left-0 w-full h-52 bg-white flex justify-center items-center">
-      <img
-        src={bg}
-        alt="footer_bg"
-        className="absolute top-0 left-0 w-full h-full object-cover z-0"
-      />
-      {/* Top shadow for depth effect */}
-      <div className="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-b from-black/80 to-transparent z-10 pointer-events-none" />
-      <div className="relative z-20 overflow-hidden w-full h-full flex justify-end px-12 text-right items-start py-12 text-[#ff5941]">
-        <div className="flex flex-row space-x-12 sm:space-x-16 md:space-x-24 text-sm sm:text-lg md:text-xl">
-          <ul className="space-y-2">
-            <li className="text-white mt-4">Follow us</li>
-            <li className="inline-flex items-center gap-4">
+
+    <div className="relative w-full bg-white text-white">
+      {/* Background Image */}
+      <div className="absolute inset-0 z-0">
+        <img
+          src={bg}
+          alt="footer_bg"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-black/40" /> {/* Slight overlay for readability */}
+        <div className="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-b from-black/80 to-transparent z-10 pointer-events-none" />
+      </div>
+
+      {/* Main Content */}
+      <div className="relative z-20 container mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+
+        {/* Kaalrav Logo */}
+        <div className="flex-shrink-0">
+          <img
+            src={logo}
+            alt="KAALRAV Logo"
+            className="h-24 md:h-40 object-contain drop-shadow-[0_0_7px_rgba(0,0,0,1.2)]"
+          />
+        </div>
+
+        {/* Right Side Group (SMIT + Socials) */}
+        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16">
+          {/* SMIT Logo */}
+          <a
+            href="https://smu.edu.in/smit/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex-shrink-0"
+          >
+            <img
+              src={smitLogo}
+              alt="SMIT Logo"
+              className="h-20 md:h-28 object-contain opacity-90 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)] hover:opacity-100 transition-opacity"
+            />
+          </a>
+
+          {/* Socials */}
+          <div className="flex flex-col items-center md:items-end gap-2 text-[#ff5941]">
+            <span className="text-white font-semibold tracking-wide">Follow us</span>
+            <div className="flex items-center gap-4 mt-2">
               <InstagramIcon
                 size={24}
                 color="#ffffff"
@@ -36,30 +68,14 @@ const Footer: React.FC = () => {
                 color="#ffffff"
                 email="kaalrav2026@gmail.com"
               />
-            </li>
-          </ul>
+            </div>
+          </div>
         </div>
-        <a
-          href="https://smu.edu.in/smit/"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img
-            src={smitLogo}
-            alt="SMIT Logo"
-            className="absolute top-1/2 right-40 -translate-y-1/2 h-28 sm:h-36 object-contain opacity-90 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)]"
-          />
-        </a>
-        <img
-          src={logo}
-          alt="KAALRAV Logo"
-          className="absolute bottom-[-25px] left-0 translate-y-[10%] sm:h-[300px] h-[100px] object-contain opacity-100 drop-shadow-[0_0_7px_rgba(0,0,0,1.2)]"
-        />
       </div>
 
       {/* Copyright content */}
-      <div className="absolute bottom-1 w-full z-30 flex flex-col items-center justify-center pointer-events-auto py-2 bg-transparent gap-1">
-        <p className="text-[10px] text-white font-medium tracking-widest uppercase">
+      <div className="relative z-30 w-full flex flex-col items-center justify-center py-4 bg-black/20 backdrop-blur-sm gap-1 border-t border-white/10">
+        <p className="text-[10px] text-white/80 font-medium tracking-widest uppercase">
           &copy; {new Date().getFullYear()}{" "}
           <a
             href="/team#web-developers"
@@ -69,8 +85,8 @@ const Footer: React.FC = () => {
           </a>
           .
         </p>
-        <p className="text-[10px] text-white font-medium tracking-widest uppercase">
-          All rights reserved. <span className="mx-2 text-white/60">|</span>{" "}
+        <p className="text-[10px] text-white/80 font-medium tracking-widest uppercase">
+          All rights reserved. <span className="mx-2 text-white/40">|</span>{" "}
           Licensed under{" "}
           <a
             href="/LICENSE"
