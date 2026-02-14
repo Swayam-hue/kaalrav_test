@@ -23,6 +23,7 @@ interface EventType {
   time: string;
   venue: string;
   date: string;
+  img: string;
 }
 
 const EventsPage = () => {
@@ -84,7 +85,11 @@ const EventsPage = () => {
           <div className=" flex flex-col md:flex-row z-150">
             {/* image section */}
             <div className="flex-1 bg-secondaryText/20 rounded-xl">
-              <img src="" alt="main image" className="h-full w-full" />
+              <img
+                src={selectedEvent.img}
+                alt="main image"
+                className="object-cover h-full rounded-lg"
+              />
             </div>
             {/* text section */}
             <div className=" flex-1 text-primaryText p-10">
