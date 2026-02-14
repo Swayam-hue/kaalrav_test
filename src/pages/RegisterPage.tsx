@@ -57,14 +57,14 @@ const RegisterPage = () => {
       {/* decoration images */}
       <img
         src="/images/CornerAsset.png"
-        className="absolute size-80 rotate-90 bottom-0 left-0 pointer-events-none"
+        className="absolute size-80 rotate-90 bottom-0 left-0 pointer-events-none opacity-50"
       />
       <img
         src="/images/CornerAsset.png"
-        className="absolute size-80 rotate-270 top-0 right-0 pointer-events-none"
+        className="absolute size-80 rotate-270 top-0 right-0 pointer-events-none opacity-50"
       />
 
-      <form className="text-primaryText w-full max-w-3xl px-6 mb-40">
+      <form className="text-primaryText w-full max-w-3xl px-6 mb-40 z-20">
         <h2 className="text-center text-4xl font-bold mb-10">
           Registration for KAALRAV
         </h2>
