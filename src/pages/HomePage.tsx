@@ -191,7 +191,7 @@ const Home: React.FC = () => {
         </h2>
       </div>
 
-      <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-8">
+      <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-0">
         <div className="flex flex-row gap-14">
           <Card
             image={footerBg}
@@ -211,7 +211,7 @@ const Home: React.FC = () => {
 
       {/* Pixelated Image Section (From Upstream) */}
       <div
-        className="relative w-full h-[50vh] flex items-center justify-center overflow-hidden mt-10 mb-5 cursor-crosshair group"
+        className="relative w-full h-[15vh] flex items-center justify-center overflow-hidden mt-2 mb-2 cursor-crosshair group"
         onMouseMove={(e) => {
           const rect = e.currentTarget.getBoundingClientRect();
           const x = (e.clientX - rect.left) / rect.width; // 0 to 1
