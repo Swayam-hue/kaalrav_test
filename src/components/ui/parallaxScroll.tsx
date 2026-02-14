@@ -1,6 +1,6 @@
 "use client";
 import { useScroll, useTransform, useSpring } from "motion/react";
-import { useRef } from "react";
+import { useRef, useState, useEffect } from "react";
 import { motion } from "motion/react";
 
 import { cn } from "@/lib/utils";
@@ -17,15 +17,26 @@ export const ParallaxScroll = ({
         target: gridRef,
     });
 
+    const [isMobile, setIsMobile] = useState(false);
+
+    useEffect(() => {
+        const checkMobile = () => {
+            setIsMobile(window.innerWidth < 768);
+        };
+        checkMobile();
+        window.addEventListener("resize", checkMobile);
+        return () => window.removeEventListener("resize", checkMobile);
+    }, []);
+
     const smoothProgress = useSpring(scrollYProgress, {
         stiffness: 100,
         damping: 30,
         restDelta: 0.001
     });
 
-    const translateFirst = useTransform(smoothProgress, [0, 1], [0, -200]);
-    const translateSecond = useTransform(smoothProgress, [0, 1], [0, 200]);
-    const translateThird = useTransform(smoothProgress, [0, 1], [0, -200]);
+    const translateFirst = useTransform(smoothProgress, [0, 1], [0, isMobile ? 0 : -200]);
+    const translateSecond = useTransform(smoothProgress, [0, 1], [0, isMobile ? 0 : 200]);
+    const translateThird = useTransform(smoothProgress, [0, 1], [0, isMobile ? 0 : -200]);
 
     const third = Math.ceil(images.length / 3);
 
@@ -39,7 +50,7 @@ export const ParallaxScroll = ({
             ref={gridRef}
         >
             <div
-                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start  max-w-5xl mx-auto gap-18 pb-80 pt-10 px-10"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 items-start  max-w-5xl mx-auto gap-10 md:gap-20 pb-20 md:pb-80 pt-10 px-4 md:px-10"
             >
                 <div className="grid gap-10">
                     {firstPart.map((el, idx) => (
@@ -51,7 +62,7 @@ export const ParallaxScroll = ({
                             <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
                             <img
                                 src={el}
-                                className="h-80 w-full object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
+                                className="w-full h-auto aspect-[3/4] object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
                                 height="400"
                                 width="400"
                                 alt="thumbnail"
@@ -69,7 +80,7 @@ export const ParallaxScroll = ({
                             <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
                             <img
                                 src={el}
-                                className="h-80 w-full object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
+                                className="w-full h-auto aspect-[3/4] object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
                                 height="400"
                                 width="400"
                                 alt="thumbnail"
@@ -87,7 +98,7 @@ export const ParallaxScroll = ({
                             <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
                             <img
                                 src={el}
-                                className="h-80 w-full object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
+                                className="w-full h-auto aspect-[3/4] object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
                                 height="400"
                                 width="400"
                                 alt="thumbnail"
