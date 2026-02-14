@@ -35,7 +35,7 @@ const ScrambleScroll: React.FC<ScrambleScrollProps> = ({
     const [isInView, setIsInView] = useState(false)
     const [hasTriggered, setHasTriggered] = useState(false)
     const [isScrambling, setIsScrambling] = useState(false)
-    const [revealedIndices, setRevealedIndices] = useState(new Set<number>())
+    const [revealedIndices] = useState(new Set<number>())
     const ref = useRef<HTMLSpanElement>(null)
 
     // Initial scramble on mount

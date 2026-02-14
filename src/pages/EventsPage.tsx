@@ -3,11 +3,6 @@ import AnimatedContent from "@/components/AnimatedContent";
 import Modal from "@/components/Modal";
 import { useState } from "react";
 import {
-  Calendar,
-  Clock,
-  IndianRupee,
-  Mail,
-  MapPin,
   Phone,
   User,
   Users,
@@ -18,13 +13,13 @@ import eventsData from "../assets/json/events.json";
 interface EventType {
   id: number;
   name: string;
-  maxParticipants: number;
-  minTeamSize: number;
-  maxTeamSize: number;
+  maxParticipants?: number;
+  minTeamSize?: number;
+  maxTeamSize?: number | null;
   POC: string;
   Number: number;
   description: string;
-  genderLimits: {
+  genderLimits?: {
     boys: number;
     girls: number;
   };
