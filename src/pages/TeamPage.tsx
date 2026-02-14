@@ -32,6 +32,7 @@ import yojna_rai from '../assets/profile/YOJNA KAALRAV - yojna rai.png';
 import Aditya_Ujwall from '../assets/profile/Screenshot_20260212_164247_WhatsApp - Aditya Ujwall.jpg';
 import ANMOL_Gohain_Baruah from '../assets/profile/IMG-20260212-WA0056 - 49. ANMOL Gohain Baruah.jpg';
 import Ibhav_Malviya from '../assets/profile/Screenshot_2026-02-14-14-33-32-53_1c337646f29875672b5a61192b9010f9 - Ibhav Malviya.jpg';
+import Anmol_Thappa from '../assets/profile/anmolth.jpeg';
 import Card from '../components/ui/cardFlip';
 import RandomLetterSwapForward from '../components/ui/random-letter-swap';
 
@@ -61,7 +62,7 @@ const TeamPage = () => {
           <div style={{ display: 'flex', gap: '4.2rem', justifyContent: 'center', flexWrap: 'wrap' }}>
             <Card
               title="Aursh Sinha"
-              description={<>mera wala Swayam likh raha hai🦦.</>}
+              description={<>Mera wala Swayam likh rha hai. <br />👉🏼</>}
               image={aursh}
               width="200px"
               height="300px"
@@ -76,7 +77,7 @@ const TeamPage = () => {
 
             <Card
               title="Swayam Gosh"
-              description={<>Mera wala Aursh likh rha hai🦦.</>}
+              description={<>Mera wala Aursh likh rha hai. <br />👈🏼</>}
               image={swayam_gosh}
               width="200px"
               height="300px"
@@ -122,16 +123,16 @@ const TeamPage = () => {
 
             <Card
               title="Anmol Thappa"
-              description={<>Hello. <br />Anmol is here.</>}
-              image={aursh}
+              description={<>Works on my Machine ;)</>}
+              image={Anmol_Thappa}
               width="200px"
               height="300px"
               titleColor="#ffffff"
               post="Web Developer"
-              gmailEmail="anmol.thappa@example.com"
-              phoneNumber="+91 1234567890"
+              gmailEmail="anmolth2005@gmail.com"
+              phoneNumber="+91 9641903876"
               descriptionAlign="left"
-              descriptionSize="1em"
+              descriptionSize="2em"
               descriptionPosition="bottom"
             />
           </div>
@@ -796,15 +797,15 @@ Play like champions, exit like icons."
 
           <Card
             title="Abhisek Rai"
-            description={<>Hello. <br />Aursh is here.</>}
+            description={<>Hi !</>}
             image={Abhisek_Rai}
             width="200px"
             height="300px"
             titleColor="#ffffff"
-            gmailEmail="aursh.sinha@example.com"
-            phoneNumber="+91 1234567890"
+            gmailEmail="rai40366@gmail.com"
+            phoneNumber="+91 9932121463"
             descriptionAlign="left"
-            descriptionSize="1em"
+            descriptionSize="3em"
             descriptionPosition="bottom"
           />
         </div>
