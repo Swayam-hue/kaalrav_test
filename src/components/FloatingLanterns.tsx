@@ -16,7 +16,7 @@ const FloatingLanterns = () => {
 
     useEffect(() => {
         // Generate random lanterns
-        const count = 15;
+        const count = 30;
         const newLanterns: Lantern[] = [];
         for (let i = 0; i < count; i++) {
             newLanterns.push({
@@ -49,7 +49,7 @@ const FloatingLanterns = () => {
     }, []);
 
     return (
-        <div className="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
             {lanterns.map((lantern) => {
                 // Lanterns move UP as you scroll DOWN (negative parallax)
                 // We add a continuous floating animation via CSS as well for "aliveness"
