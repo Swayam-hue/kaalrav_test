@@ -110,13 +110,24 @@ const Home: React.FC = () => {
         {/* Top gradient fade for seamless transition from hero */}
         <div className="section-top-fade" />
         <div className="border border-gray-700 rounded-xl p-8 backdrop-blur-md bg-white/5 overflow-hidden">
-          <div className="flex flex-col md:flex-row gap-10">
-            <div className="flex items-center justify-center">
-              <h3 className="text-3xl font-bold tracking-widest" style={{ writingMode: 'vertical-rl', transform: 'rotate(180deg)' }}>
-                <GradientText2>ABOUT KAALARAV</GradientText2>
+          <div className="flex flex-row gap-8 items-stretch">
+            {/* Left Column: Vertical Text */}
+            <div className="flex-none flex items-stretch py-[0.0em]">
+              <h3
+                className="text-3xl font-bold tracking-widest flex flex-col w-auto select-none"
+                style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
+              >
+                <GradientText2 className="h-full flex justify-between w-full">
+                  {"ABOUT KAALRAV".split("").map((char, i) => (
+                    <span key={i} className={char === " " ? "h-6" : ""}>
+                      {char}
+                    </span>
+                  ))}
+                </GradientText2>
               </h3>
             </div>
 
+            {/* Right Column: Description */}
             <div className="flex-1 text-gray-300 text-sm leading-relaxed space-y-4 text-justify">
               <p>
                 <b style={{ fontSize: "1.1rem", color: "#ec812aff" }}>Kaalrav</b> is the <b style={{ color: "#7859f3ff" }}>annual cultural fest</b> of <b style={{ fontSize: "0.93rem", color: "#ec812aff" }}>Sikkim Manipal Institute of Technology (SMIT)</b> and one of the most awaited college festivals in Northeast India. A vibrant celebration of creativity and talent, it provides a stage for students to showcase their skills across cultural, artistic, and technical domains.
