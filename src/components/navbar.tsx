@@ -1,8 +1,9 @@
 "use client";
 import { Link, useLocation } from "react-router-dom";
-import { motion, useAnimate, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { useEffect, useState, useRef, useCallback } from "react";
+import { createPortal } from "react-dom";
 
 const navItems = [
   { label: "Sponsors", path: "/sponsors" },
@@ -20,6 +21,8 @@ const Navbar = () => {
   const location = useLocation();
   const navRef = useRef<HTMLUListElement>(null);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
+
+
 
   // Animation state stored in refs for rAF loop (no re-renders)
   const pillRef = useRef<HTMLLIElement>(null);
@@ -41,6 +44,8 @@ const Navbar = () => {
   useEffect(() => {
     desiredIndex.current = hoveredIndex !== null ? hoveredIndex : activeIndex;
   }, [hoveredIndex, activeIndex]);
+
+
 
 
 
@@ -89,8 +94,9 @@ const Navbar = () => {
       pillEl.style.width = `${c.width}px`;
       pillEl.style.height = `${c.height}px`;
       pillEl.style.opacity = `${c.opacity}`;
-
     }
+
+
 
     animFrameId.current = requestAnimationFrame(animate);
   }, []);
@@ -150,20 +156,22 @@ const Navbar = () => {
     setHoveredIndex(index);
   }, []);
 
+
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
   return (
     <>
-      <nav className="hidden md:flex fixed top-0 left-0 w-full z-50 justify-center transition-all duration-300">
+      <nav className="hidden lg:flex fixed top-0 left-0 w-full z-50 justify-center transition-all duration-300">
         <div
-          className={`flex items-center justify-center px-6 md:px-10 lg:px-16 border border-white/10 shadow-lg transition-all duration-800 ${compressed
-            ? "h-14 w-auto mt-3"
-            : "h-16 w-[90%] lg:w-[55%] max-w-4xl mt-6"
+          className={`flex items-center justify-center border border-white/10 shadow-lg transition-all duration-800 ${compressed
+            ? "h-14 w-auto mt-3 px-6 md:px-8"
+            : "h-16 w-[90%] lg:w-[60%] xl:w-[50%] max-w-4xl mt-6 px-6 md:px-10 lg:px-14"
             }`}
           style={{
-            backgroundColor: compressed
-              ? "rgba(9, 10, 17, 0.25)"
-              : "rgba(9, 10, 17, 0.18)",
+            background: compressed
+              ? "linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%), rgba(9, 10, 17, 0.3)"
+              : "linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 100%), rgba(9, 10, 17, 0.1)",
             borderRadius: compressed ? "24px" : "12px",
             backdropFilter: compressed
               ? "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)"
@@ -244,41 +252,55 @@ const Navbar = () => {
         </div>
       </nav>
 
-      {/* Mobile Hamburger Button */}
-      <button
-        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        className="md:hidden fixed top-6 right-6 z-[60] text-white p-3 rounded-full bg-black/20 backdrop-blur-md border border-white/10 hover:bg-white/10 transition-colors"
-        aria-label="Toggle menu"
-      >
-        {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-      </button>
-
-      {/* Mobile Menu Overlay */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8 md:hidden"
+      {/* Mobile Hamburger Button & Menu Portal */}
+      {createPortal(
+        <>
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="lg:hidden absolute top-3 right-4 pointer-events-auto text-white p-3 rounded-full border border-white/10 hover:bg-white/10 transition-colors"
+            style={{
+              background: "linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%), rgba(30, 30, 35, 0.2)",
+              backdropFilter: "blur(20px) saturate(180%)",
+              WebkitBackdropFilter: "blur(20px) saturate(180%)",
+            }}
+            aria-label="Toggle menu"
           >
-            {navItems.map(({ label, path }) => (
-              <Link
-                key={label}
-                to={path}
-                onClick={() => setIsMobileMenuOpen(false)}
-                className={`text-2xl font-medium tracking-wide ${location.pathname === path || (path !== "/" && location.pathname.startsWith(path))
-                  ? "text-yellow-300"
-                  : "text-white/80"
-                  }`}
+            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+          </button>
+
+          <AnimatePresence>
+            {isMobileMenuOpen && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.8, y: -20, filter: "blur(10px)" }}
+                animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
+                exit={{ opacity: 0, scale: 0.8, y: -20, filter: "blur(10px)" }}
+                transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.8 }}
+                className="absolute top-17 right-4 pointer-events-auto flex flex-col gap-1 p-3 min-w-[10rem] rounded-2xl border border-white/10 shadow-2xl lg:hidden origin-top-right overflow-hidden"
+                style={{
+                  background: "linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%), rgba(30, 30, 35, 0.2)",
+                  backdropFilter: "blur(20px) saturate(180%)",
+                  WebkitBackdropFilter: "blur(20px) saturate(180%)",
+                }}
               >
-                {label}
-              </Link>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
+                {navItems.map(({ label, path }) => (
+                  <Link
+                    key={label}
+                    to={path}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className={`text-base font-medium tracking-wide px-4 py-2 rounded-xl transition-all duration-200 ${location.pathname === path || (path !== "/" && location.pathname.startsWith(path))
+                      ? "bg-white/10 text-yellow-300"
+                      : "text-white/80 hover:bg-white/5 hover:text-white"
+                      }`}
+                  >
+                    {label}
+                  </Link>
+                ))}
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </>,
+        document.getElementById("mobile-nav-portal") || document.body
+      )}
     </>
   );
 };

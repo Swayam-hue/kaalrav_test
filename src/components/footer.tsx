@@ -1,80 +1,44 @@
-import React from "react";
-import logo from "../assets/final_kaalrav_logo colored-Photoroom.png";
-import smitLogo from "../assets/smitLogo.png";
-import bg from "../assets/footer_bg_3.jpeg";
-import InstagramIcon from "./ui/instagram-icon";
-import FacebookIcon from "./ui/facebook-icon";
-import GmailIcon from "./ui/gmail-icon";
+import React from "react"
+import logo from "../assets/KAALRAV ‘26_footer.png"
+import smitLogo from "../assets/smitLogo.png"
+import bg from "../assets/footer_bg_3.jpeg"
+import InstagramIcon from "./ui/instagram-icon"
+import FacebookIcon from "./ui/facebook-icon"
+import GmailIcon from "./ui/gmail-icon"
+
 
 const Footer: React.FC = () => {
   return (
-
-    <div className="relative w-full bg-white text-white">
-      {/* Background Image */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src={bg}
-          alt="footer_bg"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-black/40" /> {/* Slight overlay for readability */}
-        <div className="absolute top-0 left-0 w-full h-2.5 bg-gradient-to-b from-black/80 to-transparent z-10 pointer-events-none" />
-      </div>
-
-      {/* Main Content */}
-      <div className="relative z-20 container mx-auto px-6 py-12 flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
-
-        {/* Kaalrav Logo */}
-        <div className="flex-shrink-0">
+    <div className="sticky z-0 bottom-0 left-0 w-full min-h-[13rem] h-auto lg:h-52 bg-white flex justify-center items-center shadow-[inset_0_10px_40px_rgba(255,255,255,0.1)]">
+      <img src={bg} alt="footer_bg" className="absolute top-0 left-0 w-full h-full object-cover z-0" />
+      {/* Top shadow for depth effect - removed specific gradient strip, using container shadow instead */}
+      <div className="relative z-20 overflow-hidden w-full h-full flex flex-col lg:flex-row justify-center lg:justify-end items-center lg:items-start p-6 lg:px-12 lg:py-12 text-[#ff5941] text-center lg:text-right gap-6 lg:gap-0">
+        <div className="flex flex-col lg:flex-row space-y-4 lg:space-y-0 lg:space-x-24 text-sm sm:text-lg lg:text-xl relative z-30">
+          <ul className="space-y-2">
+            <li className="text-white mt-4 font-semibold tracking-wide">Follow us</li>
+            <li className="inline-flex items-center gap-4 justify-center lg:justify-end">
+              <InstagramIcon size={24} color="#ffffff" link="https://www.instagram.com/kaalrav" />
+              <FacebookIcon size={24} color="#ffffff" link="https://www.facebook.com/SMIT.StudentCouncil.SMIT?rdid=Nf3594Iplr2848Hp&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17Xn79xxPg%2F#" />
+              <GmailIcon size={24} color="#ffffff" email="kaalrav2026@gmail.com" />
+            </li>
+          </ul>
+        </div>
+        <a href="https://smu.edu.in/smit/" target="_blank" rel="noopener noreferrer" className="relative lg:absolute lg:top-1/2 lg:right-40 lg:-translate-y-1/2 transform transition-transform hover:scale-105">
           <img
-            src={logo}
-            alt="KAALRAV Logo"
-            className="h-24 md:h-40 object-contain drop-shadow-[0_0_7px_rgba(0,0,0,1.2)]"
+            src={smitLogo}
+            alt="SMIT Logo"
+            className="h-24 sm:h-36 object-contain opacity-90 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)]"
           />
-        </div>
-
-        {/* Right Side Group (SMIT + Socials) */}
-        <div className="flex flex-col md:flex-row items-center gap-8 md:gap-16">
-          {/* SMIT Logo */}
-          <a
-            href="https://smu.edu.in/smit/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex-shrink-0"
-          >
-            <img
-              src={smitLogo}
-              alt="SMIT Logo"
-              className="h-20 md:h-28 object-contain opacity-90 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)] hover:opacity-100 transition-opacity"
-            />
-          </a>
-
-          {/* Socials */}
-          <div className="flex flex-col items-center md:items-end gap-2 text-[#ff5941]">
-            <span className="text-white font-semibold tracking-wide">Follow us</span>
-            <div className="flex items-center gap-4 mt-2">
-              <InstagramIcon
-                size={24}
-                color="#ffffff"
-                link="https://www.instagram.com/kaalrav"
-              />
-              <FacebookIcon
-                size={24}
-                color="#ffffff"
-                link="https://www.facebook.com/SMIT.StudentCouncil.SMIT?rdid=Nf3594Iplr2848Hp&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17Xn79xxPg%2F#"
-              />
-              <GmailIcon
-                size={24}
-                color="#ffffff"
-                email="kaalrav2026@gmail.com"
-              />
-            </div>
-          </div>
-        </div>
+        </a>
+        <img
+          src={logo}
+          alt="KAALRAV Logo"
+          className="relative lg:absolute lg:top-1/2 lg:left-10 lg:-translate-y-1/2 h-24 sm:h-44 object-contain opacity-100 drop-shadow-[0_0_7px_rgba(0,0,0,1.2)] order-first lg:order-last"
+        />
       </div>
 
       {/* Copyright content */}
-      <div className="relative z-30 w-full flex flex-col items-center justify-center py-4 bg-black/20 backdrop-blur-sm gap-1 border-t border-white/10">
+      <div className="absolute bottom-0 w-full z-30 flex flex-col items-center justify-center py-2 gap-1">
         <p className="text-[10px] text-white/80 font-medium tracking-widest uppercase">
           &copy; {new Date().getFullYear()}{" "}
           <a
@@ -99,7 +63,7 @@ const Footer: React.FC = () => {
         </p>
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default Footer;
+export default Footer
