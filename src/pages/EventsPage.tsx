@@ -34,7 +34,7 @@ const EventsPage = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center flex-col py-40">
+    <div className="min-h-screen flex items-center flex-col py-25 md:py-40">
       {/* Header Section */}
       <AnimatedContent
         distance={50}
@@ -49,10 +49,10 @@ const EventsPage = () => {
         delay={0}
       >
         <div className="text-center max-w-xl z-10 mb-20">
-          <h1 className="text-primaryText text-5xl font-semibold tracking-tighter">
+          <h1 className="text-primaryText text-3xl md:text-5xl font-semibold tracking-tighter">
             Events You Can't Miss
           </h1>
-          <p className="text-secondaryText">
+          <p className="text-secondaryText text-sm md:text-md">
             Join us for an unforgettable experience
           </p>
         </div>
