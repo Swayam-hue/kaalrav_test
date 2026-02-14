@@ -2,11 +2,7 @@ import EventCard from "../components/EventCard";
 import AnimatedContent from "@/components/AnimatedContent";
 import Modal from "@/components/Modal";
 import { useState } from "react";
-import {
-  Phone,
-  User,
-  Users,
-} from "lucide-react";
+import { Phone, User, Clock, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
 import eventsData from "../assets/json/events.json";
 
