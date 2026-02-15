@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import eventsData from "../assets/json/events.json";
 import EventRegisterCard from "@/components/EventRegisterCard";
+import GradientText from "@/components/GradientText";
 
 interface EventType {
   id: number;
@@ -66,8 +67,8 @@ const RegisterPage = () => {
       />
 
       <form className="text-primaryText w-full max-w-3xl px-6 mb-40 z-20">
-        <h2 className="text-center text-4xl font-bold mb-10">
-          Registration for KAALRAV
+        <h2 className="text-center text-4xl font-bold mb-10"> 
+          Registration for <GradientText>KAALRAV'26</GradientText>
         </h2>
 
         {/* leader ka fields */}
