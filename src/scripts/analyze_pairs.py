@@ -3,7 +3,7 @@ import os
 from PIL import Image
 import numpy as np
 
-GALLERY_DIR = r"c:\kaalrav26\src\assets\gallery"
+GALLERY_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "gallery")
 
 pairs = [
     ("177A0699.JPG", "177A0998.JPG"),  # Col 1 (img3, img5)
