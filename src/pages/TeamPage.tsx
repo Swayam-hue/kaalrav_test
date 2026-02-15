@@ -46,7 +46,7 @@ const TeamPage = () => {
       </h1>
 
       <div className="p-2">
-        <p className="text-center text-sm md:text-base font-normal text-white max-w-xl mx-auto">
+        <p className="text-center text-sm md:text-base font-light text-white max-w-xl mx-auto">
           "WE ARE GOING TO NEED A BIGGER SERVER...."<br />
           for all this talent.
         </p>
