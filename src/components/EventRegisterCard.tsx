@@ -23,11 +23,10 @@ const EventRegisterCard = ({
     <div
       onClick={onClick}
       className={`border px-5 py-3 rounded-xl cursor-pointer transition relative
-      ${
-        selected
-          ? "border-green-500 opacity-50"
+      ${selected
+          ? "border-green-400 bg-green-500/10 shadow-[0_0_15px_rgba(74,222,128,0.4)]"
           : "border-secondaryText/70 bg-background/80 hover:bg-background/60"
-      }`}
+        }`}
     >
       <img
         src={img || ""}

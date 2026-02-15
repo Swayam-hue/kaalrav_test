@@ -1,4 +1,6 @@
 import { type ReactNode, useEffect } from "react";
+import { X } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 
 interface ModalProps {
   isOpen: boolean;
@@ -25,25 +27,40 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
     };
   }, [isOpen, onClose]);
 
-  if (!isOpen) return null;
+  // if (!isOpen) return null; // Removed early return to handle exit animations via AnimatePresence
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center ">
-      {/* Backdrop */}
-      <div className="absolute inset-0 backdrop-blur-sm" onClick={onClose} />
+    <AnimatePresence>
+      {isOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center pointer-events-none">
+          {/* Backdrop */}
+          <motion.div
+            className="absolute inset-0 backdrop-blur-sm bg-black/20 pointer-events-auto"
+            onClick={onClose}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+          />
 
-      {/* Modal Content */}
-      <div
-        className={`relative w-[90%] md:w-4xl h-[85vh] md:h-[70%] overflow-y-auto border-2 border-muted-foreground bg-background/95 rounded-2xl shadow-xl animate-in fade-in zoom-in-95 flex`}
-      >
-        <button
-          onClick={onClose}
-          className="absolute text-primaryText text-3xl top-4 right-4 z-100 p-2 rounded-lg bg-background hover:bg-black/10 transition"
-        >
-          x
-        </button>
-        {children}
-      </div>
-    </div>
+          {/* Modal Content */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 10 }}
+            transition={{ type: "spring", damping: 25, stiffness: 300, duration: 0.2 }}
+            className={`relative w-[90%] md:w-4xl h-[85vh] md:h-[70%] overflow-y-auto border-2 border-muted-foreground bg-background/95 rounded-2xl shadow-xl flex pointer-events-auto`}
+          >
+            {children}
+            <button
+              onClick={onClose}
+              className="absolute text-primaryText top-4 right-4 z-[200] p-2 rounded-lg bg-background/80 hover:bg-white/10 transition backdrop-blur-sm"
+            >
+              <X size={24} />
+            </button>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
   );
 }
