@@ -49,7 +49,7 @@ const EventsPage = () => {
         delay={0}
       >
         <div className="text-center max-w-xl z-10 mb-20">
-          <h1 className="text-primaryText text-3xl md:text-5xl font-semibold tracking-tighter">
+          <h1 className="text-primaryText text-3xl md:text-5xl font-semibold tracking-tighter mb-3">
             Events You Can't Miss
           </h1>
           <p className="text-secondaryText text-sm md:text-md">
