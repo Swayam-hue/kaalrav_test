@@ -3,7 +3,7 @@ import os
 from PIL import Image
 import numpy as np
 
-GALLERY_DIR = r"c:\kaalrav26\src\assets\gallery"
+GALLERY_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "gallery")
 
 def get_brightness(filepath):
     try:
