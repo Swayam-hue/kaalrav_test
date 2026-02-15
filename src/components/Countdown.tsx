@@ -49,6 +49,10 @@ const Countdown = () => {
         { label: "SECONDS", value: timeLeft.seconds },
     ];
 
+    if (timeLeft.days <= 0 && timeLeft.hours <= 0 && timeLeft.minutes <= 0 && timeLeft.seconds <= 0) {
+        return null;
+    }
+
     return (
         <div className="flex gap-8 md:gap-12 mt-8 text-white z-20">
             {timeUnits.map((unit, index) => (
