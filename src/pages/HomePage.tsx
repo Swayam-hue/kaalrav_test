@@ -9,6 +9,7 @@ import Card from "@/components/ui/card";
 import { Button } from "@/components/ui/stateful_button";
 import AmbientLight from "@/components/AmbientLight";
 import CircularGallery from "@/components/ui/circularGallery";
+import Countdown from "@/components/Countdown";
 
 import artistReveal from '../assets/artist_reveal.png';
 import img1 from '../assets/gallery/177A0796.JPG';
@@ -59,6 +60,7 @@ const Home: React.FC = () => {
   // User refs for Video and Parallax
   const heroVideoRef = useRef<HTMLDivElement>(null);
   const heroContentRef = useRef<HTMLDivElement>(null);
+  const countdownRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLElement>(null);
   const heroVideoElRef = useRef<HTMLVideoElement>(null);
   const statsVideoElRef = useRef<HTMLVideoElement>(null);
@@ -86,6 +88,12 @@ const Home: React.FC = () => {
     // Hero logo/content moves even slower for depth
     if (heroContentRef.current) {
       heroContentRef.current.style.transform = `translateY(${scrollY * 0.35}px)`;
+    }
+    // Countdown fades out on scroll
+    if (countdownRef.current) {
+      const opacity = Math.max(0, 1 - scrollY / 300);
+      countdownRef.current.style.opacity = opacity.toString();
+      countdownRef.current.style.transform = `translateY(${scrollY * 0.2}px)`; // slight parallax for countdown too
     }
     // About section rises up slightly as you scroll to it
     if (aboutRef.current) {
@@ -142,6 +150,9 @@ const Home: React.FC = () => {
             alt="KAALRAV Logo"
             className="w-[85%] sm:w-3/4 md:w-2/3 lg:w-1/2 h-auto object-contain drop-shadow-[0_0_50px_rgba(0,0,0,0.8)]"
           />
+          <div ref={countdownRef} className="will-change-opacity transition-opacity duration-100 ease-out">
+            <Countdown />
+          </div>
         </div>
       </div>
 
@@ -225,7 +236,7 @@ const Home: React.FC = () => {
         {isMobile ? (
           <div style={{ height: '600px', width: '100%', position: 'relative' }}>
             <CircularGallery
-              items={images.map((img, i) => ({ image: img, text: "" }))}
+              items={images.map((img) => ({ image: img, text: "" }))}
               bend={1}
               textColor="#ffffff"
               borderRadius={0.05}
@@ -253,7 +264,14 @@ const Home: React.FC = () => {
             }}
             imageScale={1}
           />
-          <Card image={footerBg} reveal={isRevealed} />
+          <div
+            onMouseEnter={() => {
+              console.log("momos");
+              console.log("momos");
+            }}
+          >
+            <Card image={footerBg} reveal={isRevealed} />
+          </div>
         </div>
         <div className="cursor-pointer transition-transform hover:scale-105 flex items-center justify-center pt-8">
           <Button onClick={handleReveal} disabled={isRevealed || isRevealing}>
