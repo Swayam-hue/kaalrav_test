@@ -2,7 +2,7 @@
 import os
 from PIL import Image, ImageOps
 
-GALLERY_DIR = r"c:\kaalrav26\src\assets\gallery"
+GALLERY_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "gallery")
 MAX_SIZE = (1920, 1920)
 QUALITY = 85
 
