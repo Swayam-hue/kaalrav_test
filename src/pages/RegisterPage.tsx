@@ -26,6 +26,12 @@ const RegisterPage = () => {
 
   // when event clicked
   const handleSelectEvent = (event: EventType) => {
+    if (selectedEvent?.id === event.id) {
+      setSelectedEvent(null);
+      setMembers([]);
+      return;
+    }
+
     setSelectedEvent(event);
 
     const minTeam = event.minTeamSize ?? 1;
@@ -67,7 +73,7 @@ const RegisterPage = () => {
       />
 
       <form className="text-primaryText w-full max-w-3xl px-6 mb-40 z-20">
-        <h2 className="text-center text-4xl font-bold mb-10"> 
+        <h2 className="text-center text-4xl font-bold mb-10">
           Registration for <GradientText>KAALRAV'26</GradientText>
         </h2>
 
@@ -149,14 +155,14 @@ const RegisterPage = () => {
                 {/* add button */}
                 {members.length <
                   Math.max((selectedEvent.maxTeamSize ?? 1) - 1, 0) && (
-                  <button
-                    type="button"
-                    onClick={addMember}
-                    className="mt-2 text-blue-600 font-semibold"
-                  >
-                    + Add Member
-                  </button>
-                )}
+                    <button
+                      type="button"
+                      onClick={addMember}
+                      className="mt-2 text-blue-600 font-semibold"
+                    >
+                      + Add Member
+                    </button>
+                  )}
               </div>
             )}
           </>
