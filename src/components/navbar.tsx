@@ -174,7 +174,7 @@ const Navbar = () => {
         <div
           className={`flex items-center justify-center border border-white/10 shadow-lg transition-all duration-800 ${compressed
             ? "h-14 w-auto mt-3 px-6 md:px-8"
-            : "h-16 w-[90%] lg:w-[60%] xl:w-[50%] max-w-4xl mt-6 px-6 md:px-10 lg:px-14"
+            : "h-14 w-[90%] lg:w-[60%] xl:w-[50%] max-w-4xl mt-6 px-6 md:px-10 lg:px-14"
             }`}
           style={{
             background: compressed
