@@ -13,6 +13,14 @@ const navItems = [
   { label: "Team", path: "/team" },
 ];
 
+const mobileNavItems = [
+  { label: "Home", path: "/" },
+  { label: "Events", path: "/events" },
+  { label: "Sponsors", path: "/sponsors" },
+  { label: "Register", path: "/register" },
+  { label: "Team", path: "/team" },
+];
+
 // Interpolation helper for liquid-smooth cursor tracking
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
@@ -282,7 +290,7 @@ const Navbar = () => {
                   WebkitBackdropFilter: "blur(20px) saturate(180%)",
                 }}
               >
-                {navItems.map(({ label, path }) => (
+                {mobileNavItems.map(({ label, path }) => (
                   <Link
                     key={label}
                     to={path}
