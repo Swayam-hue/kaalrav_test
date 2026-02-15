@@ -8,13 +8,53 @@ import footerBg from "../assets/footer_bg_3.jpeg";
 import Card from "@/components/ui/card";
 import { Button } from "@/components/ui/stateful_button";
 import AmbientLight from "@/components/AmbientLight";
+import CircularGallery from "@/components/ui/circularGallery";
+
+import artistReveal from '../assets/artist_reveal.png';
+import img1 from '../assets/gallery/177A0796.JPG';
+import img2 from '../assets/gallery/IMG_1819.JPG';
+import img3 from '../assets/gallery/177A0699.JPG';
+import img5 from '../assets/gallery/177A0998.JPG';
+import img6 from '../assets/gallery/177A1028.JPG';
+import img7 from '../assets/gallery/177A1560.JPG';
+import img8 from '../assets/gallery/177A1903.JPG';
+import img9 from '../assets/gallery/177A1917.JPG';
+import img10 from '../assets/gallery/177A2154.JPG';
+import img11 from '../assets/gallery/177A2374.JPG';
+import img12 from '../assets/gallery/177A2389.JPG';
+import img13 from '../assets/gallery/177A2403.JPG';
+
+const images = [
+  img1,
+  img2,
+  img5,
+  img3,
+  img7,
+  img6,
+  img8,
+  img9,
+  img10,
+  img11,
+  img12,
+  img13,
+];
 
 const Home: React.FC = () => {
   // Upstream state for Pixel and Reveal
   // const [pixelSize, setPixelSize] = useState(12); // Unused
   const [isRevealed, setIsRevealed] = useState(false);
   const [isRevealing, setIsRevealing] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const revealResolveRef = React.useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768);
+    };
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
 
   // User refs for Video and Parallax
   const heroVideoRef = useRef<HTMLDivElement>(null);
@@ -176,13 +216,24 @@ const Home: React.FC = () => {
 
       {/* Gallery Section with User's fade preference */}
       <div className="relative">
-        <div className="section-top-fade" />
+        {/* <div className="section-top-fade" /> */}
         <div className="flex justify-center items-center pt-20 pb-0 px-4 text-center">
           <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white tracking-widest md:tracking-[0.2em] uppercase drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
             Gallery
           </h2>
         </div>
-        <ParallaxScroll images={images} />
+        {isMobile ? (
+          <div style={{ height: '600px', width: '100%', position: 'relative' }}>
+            <CircularGallery
+              items={images.map((img, i) => ({ image: img, text: "" }))}
+              bend={1}
+              textColor="#ffffff"
+              borderRadius={0.05}
+            />
+          </div>
+        ) : (
+          <ParallaxScroll images={images} />
+        )}
       </div>
 
       {/* Artist Reveal Section (From Upstream) */}
@@ -195,11 +246,12 @@ const Home: React.FC = () => {
       <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-12">
         <div className="flex flex-col lg:flex-row gap-8 md:gap-14">
           <Card
-            image={footerBg}
+            image={artistReveal}
             reveal={isRevealed}
             onRevealComplete={() => {
               if (revealResolveRef.current) revealResolveRef.current();
             }}
+            imageScale={1}
           />
           <Card image={footerBg} reveal={isRevealed} />
         </div>
@@ -224,31 +276,4 @@ const Home: React.FC = () => {
   );
 };
 
-import img1 from '../assets/gallery/177A0796.JPG';
-import img2 from '../assets/gallery/IMG_1819.JPG';
-import img3 from '../assets/gallery/177A0699.JPG';
-import img5 from '../assets/gallery/177A0998.JPG';
-import img6 from '../assets/gallery/177A1028.JPG';
-import img7 from '../assets/gallery/177A1560.JPG';
-import img8 from '../assets/gallery/177A1903.JPG';
-import img9 from '../assets/gallery/177A1917.JPG';
-import img10 from '../assets/gallery/177A2154.JPG';
-import img11 from '../assets/gallery/177A2374.JPG';
-import img12 from '../assets/gallery/177A2389.JPG';
-import img13 from '../assets/gallery/177A2403.JPG';
-
 export default Home;
-const images = [
-  img1,
-  img2,
-  img5,
-  img3,
-  img7,
-  img6,
-  img8,
-  img9,
-  img10,
-  img11,
-  img12,
-  img13,
-];
