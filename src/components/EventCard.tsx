@@ -51,7 +51,7 @@ const EventCard = ({
         <div className="w-full flex justify-end">
           <button
             onClick={onOpen}
-            className=" bg-secondaryText px-4 py-1 text-background rounded-full mt-3 text-sm  font-bold"
+            className="bg-secondaryText px-4 py-1 text-background rounded-full mt-3 text-sm font-bold shadow-[0_0_20px_rgba(255,255,255,0.5)] hover:shadow-[0_0_30px_rgba(255,255,255,0.8)] transition-shadow duration-300"
           >
             Learn More
           </button>
