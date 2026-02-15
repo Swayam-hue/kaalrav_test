@@ -1,4 +1,5 @@
 import { Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop";
 import "./App.css";
 import Navbar from "./components/navbar";
 import HomePage from "./pages/HomePage";
@@ -12,6 +13,7 @@ import NotFoundPage from "./pages/NotFoundPage";
 function App() {
   return (
     <>
+      <ScrollToTop />
       <div className="min-h-screen">
         {/* navbar hai*/}
         <Navbar />
