@@ -57,15 +57,20 @@ export const ParallaxScroll = ({
                         <motion.div
                             style={{ y: translateFirst }}
                             key={"grid-1" + idx}
-                            className="relative group"
+                            className="relative group will-change-transform"
                         >
-                            <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
+                            <div
+                                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-0 group-hover:opacity-75 transition-opacity duration-500 -z-10 scale-110 rounded-3xl saturate-150 brightness-110"
+                                style={{ backgroundImage: `url(${el})` }}
+                            />
                             <img
                                 src={el}
-                                className="w-full h-auto aspect-[3/4] object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
+                                className="w-full h-auto aspect-[3/4] object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10 transition-transform duration-500 group-hover:scale-[1.02]"
                                 height="400"
                                 width="400"
                                 alt="thumbnail"
+                                loading="lazy"
+                                decoding="async"
                             />
                         </motion.div>
                     ))}
@@ -75,15 +80,20 @@ export const ParallaxScroll = ({
                         <motion.div
                             style={{ y: translateSecond }}
                             key={"grid-2" + idx}
-                            className="relative group"
+                            className="relative group will-change-transform"
                         >
-                            <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
+                            <div
+                                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-0 group-hover:opacity-75 transition-opacity duration-500 -z-10 scale-110 rounded-3xl saturate-150 brightness-110"
+                                style={{ backgroundImage: `url(${el})` }}
+                            />
                             <img
                                 src={el}
-                                className="w-full h-auto aspect-[3/4] object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
+                                className="w-full h-auto aspect-[3/4] object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10 transition-transform duration-500 group-hover:scale-[1.02]"
                                 height="400"
                                 width="400"
                                 alt="thumbnail"
+                                loading="lazy"
+                                decoding="async"
                             />
                         </motion.div>
                     ))}
@@ -93,15 +103,20 @@ export const ParallaxScroll = ({
                         <motion.div
                             style={{ y: translateThird }}
                             key={"grid-3" + idx}
-                            className="relative group"
+                            className="relative group will-change-transform"
                         >
-                            <div className="absolute -inset-2 rounded-lg bg-cover bg-center blur-xl opacity-0 transition-opacity duration-500 group-hover:opacity-70" style={{ backgroundImage: `url(${el})` }}></div>
+                            <div
+                                className="absolute inset-0 bg-cover bg-center blur-2xl opacity-0 group-hover:opacity-60 transition-opacity duration-500 -z-10 scale-105"
+                                style={{ backgroundImage: `url(${el})` }}
+                            />
                             <img
                                 src={el}
-                                className="w-full h-auto aspect-[3/4] object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10"
+                                className="w-full h-auto aspect-[3/4] object-cover object-left-top rounded-lg gap-10 !m-0 !p-0 relative z-10 transition-transform duration-500 group-hover:scale-[1.02]"
                                 height="400"
                                 width="400"
                                 alt="thumbnail"
+                                loading="lazy"
+                                decoding="async"
                             />
                         </motion.div>
                     ))}

@@ -1,4 +1,4 @@
-
+import React from 'react';
 import arve_garg from '../assets/profile/IMG-20260212-WA0061 - Arve Garg.jpg';
 import Afsa_Zafreen_Ansari from '../assets/profile/IMG_20260207_122157 - Afsa Zafreen Ansari.jpg';
 import Akash_Nath from '../assets/profile/IMG-20260212-WA0023 - Akash Nath.jpg';
@@ -18,7 +18,7 @@ import kasturi_indrani_konwar from '../assets/profile/kasturi - Kasturi Indrani.
 import Sahid_Irfan_Hussain from '../assets/profile/IMG_2074 - Shahid Irfan.jpeg';
 import Dennis_Ningombam from '../assets/profile/IMG_5196 - Dennis Ningombam.jpeg';
 import Arushi from '../assets/profile/arushi - Swayam Ghosh.jpeg';
-import swayam_gosh from '../assets/profile/swayam - Swayam Ghosh.jpeg';
+import swayam_gosh from '../assets/profile/swayam2.jpeg';
 import Palak_Agarwal from '../assets/profile/759fdd88-7d17-4a10-9f5a-0ad8a88478cf - Palak Agarwal.jpeg';
 import Prachurjya_Ray from '../assets/profile/IMG-20251009-WA0012 - Prachurjya Ray.jpg';
 import Rohit_Saha from '../assets/profile/file_00000000f16071fa8cfcb21977d016e3 - Rohit Saha.png';
@@ -36,13 +36,37 @@ import Aursh from '../assets/profile/arsh.jpeg';
 import SristyP from '../assets/profile/sristyp.jpeg';
 import Card from '../components/ui/cardFlip';
 import RandomLetterSwapForward from '../components/ui/random-letter-swap';
+import BreathingText from '../components/ui/breathing-text';
+
+
 
 
 const TeamPage = () => {
+  const [isMobile, setIsMobile] = React.useState(false);
+
+  React.useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
   return (
     <div className="pt-24 pb-12 px-4 md:px-12 lg:px-24 xl:px-48 max-w-7xl mx-auto">
       <h1 className="text-center text-4xl md:text-5xl font-bold text-white mb-5 mt-8">
-        <RandomLetterSwapForward label="Our Team" reverse={true} className="" />
+        {isMobile ? (
+          <BreathingText
+            fromFontVariationSettings="'wght' 400"
+            toFontVariationSettings="'wght' 900"
+            transition={{ duration: 2, ease: "easeInOut" }}
+            staggerDuration={0.05}
+            staggerFrom="center"
+          >
+            Our Team
+          </BreathingText>
+        ) : (
+          <RandomLetterSwapForward label="Our Team" reverse={true} className="" />
+        )}
       </h1>
 
       <div className="p-2">
