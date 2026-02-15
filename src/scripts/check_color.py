@@ -1,9 +1,11 @@
 
 from PIL import Image
+import os
 import numpy as np
 
 def get_dominant_color(filename):
-    path = fr"c:\kaalrav26\src\assets\gallery\{filename}"
+    gallery_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "gallery")
+    path = os.path.join(gallery_dir, filename)
     try:
         with Image.open(path) as img:
             img.thumbnail((50, 50))
