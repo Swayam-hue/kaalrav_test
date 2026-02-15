@@ -9,9 +9,10 @@ interface CardProps {
     reveal?: boolean;
     revealSpeed?: 'slow' | 'medium' | 'fast';
     onRevealComplete?: () => void;
+    imageScale?: number;
 }
 
-const Card: React.FC<CardProps> = ({ image, className, reveal, revealSpeed = 'medium', onRevealComplete }) => {
+const Card: React.FC<CardProps> = ({ image, className, reveal, revealSpeed = 'medium', onRevealComplete, imageScale = 1 }) => {
     const [pixelSize, setPixelSize] = useState(20);
     const filterId = useRef(`pixelate-${Math.random().toString(36).substr(2, 9)}`).current;
 
@@ -51,7 +52,8 @@ const Card: React.FC<CardProps> = ({ image, className, reveal, revealSpeed = 'me
                         className="card-image"
                         style={{
                             backgroundImage: `url(${image})`,
-                            filter: pixelSize > 0 ? `url(#${filterId})` : 'none'
+                            filter: pixelSize > 0 ? `url(#${filterId})` : 'none',
+                            transform: `scale(${imageScale})`
                         }}
                     />
                 )}
@@ -62,7 +64,7 @@ const Card: React.FC<CardProps> = ({ image, className, reveal, revealSpeed = 'me
 
 const StyledWrapper = styled.div`
   .card {
-    width: 230px;
+    width: 200px;
     height: 300px;
     border-radius: 10px;
     background: lightgrey;
