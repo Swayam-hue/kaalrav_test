@@ -11,11 +11,11 @@ type SponsorCardProps = {
  */
 const SponsorCard = ({ name, logo, className = "", link }: SponsorCardProps) => {
   const content = (
-    <div className="flex justify-center items-center p-7 min-h-[160px] animate-float-subtle">
+    <div className="flex justify-center items-center p-7 min-h-[160px] md:animate-float-subtle">
       <img
         src={logo}
         alt={`${name} logo`}
-        className={`max-w-[200px] w-full h-auto object-contain grayscale hover:grayscale-0 hover:scale-105 transition-all duration-300 ${className}`}
+        className={`max-w-[200px] w-full h-auto object-contain md:grayscale md:hover:grayscale-0 md:hover:scale-105 transition-all duration-300 ${className}`}
       />
     </div>
   );
