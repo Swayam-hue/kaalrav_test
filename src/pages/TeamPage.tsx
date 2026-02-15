@@ -37,44 +37,22 @@ import SristyP from '../assets/profile/sristyp.jpeg';
 import Card from '../components/ui/cardFlip';
 import RandomLetterSwapForward from '../components/ui/random-letter-swap';
 
+
 const TeamPage = () => {
   return (
-    <div
-      style={{
-        paddingTop: "100px",
-        paddingBottom: "50px",
-        paddingLeft: "200px",
-        paddingRight: "200px",
-      }}
-    >
-      <h1
-        style={{
-          textAlign: "center",
-          fontSize: "46px",
-          fontWeight: "bold",
-          color: "#ffffff",
-        }}
-      >
+    <div className="pt-24 pb-12 px-4 md:px-12 lg:px-24 xl:px-48 max-w-7xl mx-auto">
+      <h1 className="text-center text-4xl md:text-5xl font-bold text-white mb-5 mt-8">
         <RandomLetterSwapForward label="Our Team" reverse={true} className="" />
       </h1>
 
-      <div style={{ padding: "10px" }}>
-        <p
-          style={{
-            textAlign: "center",
-            fontSize: "15px",
-            fontWeight: "normal",
-            color: "#ffffff",
-            maxWidth: "600px",
-            margin: "0 auto",
-          }}
-        >
-          Meet the brilliant minds behind our success. A diverse group of
-          innovators, creators, and problem-solvers.
+      <div className="p-2">
+        <p className="text-center text-sm md:text-base font-normal text-white max-w-xl mx-auto">
+          "WE ARE GOING TO NEED A BIGGER SERVER...."<br />
+          for all this talent.
         </p>
       </div>
 
-      <div style={{ marginTop: "4rem" }} id="web-developers">
+      <div className="mt-16" id="web-developers">
         <h2
           style={{
             textAlign: "center",
@@ -86,15 +64,8 @@ const TeamPage = () => {
         >
           Web Developers
         </h2>
-        <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
-          <div
-            style={{
-              display: "flex",
-              gap: "4.2rem",
-              justifyContent: "center",
-              flexWrap: "wrap",
-            }}
-          >
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <Card
               title="Aursh Sinha"
               description={
@@ -116,7 +87,7 @@ const TeamPage = () => {
             />
 
             <Card
-              title="Swayam Gosh"
+              title="Swayam Ghosh"
               description={
                 <>
                   Mera wala Aursh likh rha hai. <br />
@@ -150,14 +121,7 @@ const TeamPage = () => {
               descriptionPosition="bottom"
             />
           </div>
-          <div
-            style={{
-              display: "flex",
-              gap: "4.2rem",
-              justifyContent: "center",
-              flexWrap: "wrap",
-            }}
-          >
+          <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <Card
               title="Sristy Paul"
               description={
@@ -197,25 +161,10 @@ const TeamPage = () => {
       </div>
 
       <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Reception
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Diya Mallick"
             description={
@@ -255,26 +204,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Registration
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Vaibhav Tiwari "
             description={<>Progress over perfection, always shipping.</>}
@@ -312,26 +246,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Invitation & PR
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Arka Bera"
             description={<>Turning ideas into impact, one step at a time</>}
@@ -348,26 +267,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Accommodation
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Anmol Gohain Baruah"
             description={
@@ -402,26 +306,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Hospitality & Refreshment
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Aditya Ujwall"
             description={<>Just Do It!</>}
@@ -439,7 +328,7 @@ const TeamPage = () => {
 
           <Card
             title="Arushi Thakur"
-            description={<>How do you call Hulk with respect? Bannerjee.</>}
+            description={<>How do you call Hulk with respect? Banner-Jee.</>}
             image={Arushi}
             width="200px"
             height="300px"
@@ -454,29 +343,14 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Event Management
         </h2>
         <div
           style={{ display: "flex", flexDirection: "column", gap: "2rem" }}
         >
-          <div
-            style={{
-              display: "flex",
-              gap: "4.2rem",
-              justifyContent: "center",
-              flexWrap: "wrap",
-            }}
-          >
+          <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <Card
               title="Jay Gang"
               description={
@@ -519,26 +393,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Emcee
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Tanisha Mahato"
             description={
@@ -590,26 +449,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Finance
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Dennis Ningombam"
             description={<>Attracting all the dramas.</>}
@@ -647,26 +491,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Sponsorship
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Palak Agarwal"
             description={<>Nothing!!</>}
@@ -700,26 +529,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Food Stall
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Bhagyodaya Rai"
             description={
@@ -741,27 +555,12 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
-          Technical(stage,Light &Sound)
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
+          Technical(Stage,Light & Sound)
         </h2>
-        <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
-          <div
-            style={{
-              display: "flex",
-              gap: "4.2rem",
-              justifyContent: "center",
-              flexWrap: "wrap",
-            }}
-          >
+        <div className="flex flex-col gap-8">
+          <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <Card
               title="Rohit Kumar Saha"
               description={<>“Powering the fest—one connection at a time.”</>}
@@ -777,7 +576,7 @@ const TeamPage = () => {
               descriptionPosition="bottom"
             />
             <Card
-              title="Sahid Irfan Hussain"
+              title="Shahid Irfan Hussain"
               description={
                 <>
                   "Lights blazing, spirit rising, passion unstoppable. Play like
@@ -798,26 +597,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Security
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Darshan Bhujel"
             description={<>With Responsibility Comes Authority!</>}
@@ -849,26 +633,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Judging & Prize Distribution & valedictory
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Ananya Gupta"
             description={<>Lights on, spirits high - KAALRAV is calling !</>}
@@ -901,26 +670,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Art & Decor
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Shashank Kumar Saha"
             description={<>If you want to shoot, then shoot. Don’t talk.</>}
@@ -957,26 +711,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Advertisement,Printing,media & Event Report
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Akash Nath"
             description={<>From art to edits, I bring ideas alive</>}
@@ -1008,26 +747,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Travel and Liaisoning
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Kasturi Indrani Konwar"
             description={
@@ -1064,28 +788,13 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Photography
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
-            title="Sahid Irfan Hussain"
+            title="Shahid Irfan Hussain"
             description={
               <>
                 "Lights blazing, spirit rising, passion unstoppable. Play like
@@ -1119,26 +828,11 @@ const TeamPage = () => {
         </div>
       </div>
 
-      <div style={{ marginTop: "4rem" }}>
-        <h2
-          style={{
-            textAlign: "center",
-            fontSize: "26px",
-            fontWeight: "bold",
-            color: "#ffffff",
-            marginBottom: "2rem",
-          }}
-        >
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Designing
         </h2>
-        <div
-          style={{
-            display: "flex",
-            gap: "4.2rem",
-            justifyContent: "center",
-            flexWrap: "wrap",
-          }}
-        >
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
             title="Arve Mohan Garg"
             description={
