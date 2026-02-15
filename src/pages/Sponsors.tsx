@@ -35,12 +35,21 @@ const Sponsors = () => {
   const [scrollY, setScrollY] = useState(0);
   const [firstVisible, setFirstVisible] = useState(false);
   const [secondVisible, setSecondVisible] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
   const firstSectionRef = useRef<HTMLElement>(null);
   const secondSectionRef = useRef<HTMLElement>(null);
 
   // Start at top when opening Sponsors (e.g. from navbar)
   useEffect(() => {
     window.scrollTo(0, 0);
+  }, []);
+
+  // Check for mobile device
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener("resize", checkMobile);
+    return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   // Smooth parallax: update scroll position with requestAnimationFrame
@@ -105,9 +114,9 @@ const Sponsors = () => {
           <h1
             className="text-3xl font-bold text-primaryText sm:text-4xl md:text-5xl tracking-tight will-change-transform"
             style={{
-              transform: `translate3d(0, ${scrollY * 0.5}px, 0)`,
-              opacity: Math.max(0, 1 - scrollY / 400),
-              filter: `blur(${Math.min(10, scrollY * 0.02)}px)`,
+              transform: !isMobile ? `translate3d(0, ${scrollY * 0.5}px, 0)` : undefined,
+              opacity: !isMobile ? Math.max(0, 1 - scrollY / 400) : 1,
+              filter: !isMobile ? `blur(${Math.min(10, scrollY * 0.02)}px)` : undefined,
               // Glow starts at 0 and intensifies with scroll
               textShadow: `0 0 20px rgba(255, 215, 0, ${Math.min(0.8, scrollY * 0.01)}), 0 0 40px rgba(255, 215, 0, ${Math.min(0.6, scrollY * 0.01)})`
             }}
@@ -117,9 +126,9 @@ const Sponsors = () => {
           <p
             className="mt-4 text-secondaryText text-base sm:text-lg md:text-xl leading-relaxed will-change-transform"
             style={{
-              transform: `translate3d(0, ${scrollY * 0.7}px, 0)`,
-              opacity: Math.max(0, 1 - scrollY / 300),
-              filter: `blur(${Math.min(10, scrollY * 0.04)}px)`
+              transform: !isMobile ? `translate3d(0, ${scrollY * 0.7}px, 0)` : undefined,
+              opacity: !isMobile ? Math.max(0, 1 - scrollY / 300) : 1,
+              filter: !isMobile ? `blur(${Math.min(10, scrollY * 0.04)}px)` : undefined
             }}
           >
             We are grateful for the support of these organizations.
@@ -171,7 +180,7 @@ const Sponsors = () => {
               return (
                 <div
                   key={sponsor.id}
-                  style={{ transform: `translate3d(0, ${parallaxOffset}px, 0)` }}
+                  style={{ transform: !isMobile ? `translate3d(0, ${parallaxOffset}px, 0)` : undefined }}
                   className="will-change-transform"
                 >
                   <SponsorCard
@@ -198,9 +207,9 @@ const Sponsors = () => {
             }`}
         >
           <h2
-            className="text-2xl font-bold text-primaryText sm:text-3xl text-center mb-28 sm:mb-40 will-change-transform"
+            className={`text-2xl font-bold text-primaryText sm:text-3xl text-center ${isMobile ? "mb-12" : "mb-28 sm:mb-40"} will-change-transform`}
             style={{
-              transform: `translate3d(0, ${(scrollY - 1100) * 0.15}px, 0)`,
+              transform: !isMobile ? `translate3d(0, ${(scrollY - 1100) * 0.15}px, 0)` : undefined,
             }}
           >
             Our Previous Sponsors
@@ -215,7 +224,7 @@ const Sponsors = () => {
               return (
                 <div
                   key={sponsor.id}
-                  style={{ transform: `translate3d(0, ${parallaxOffset}px, 0)` }}
+                  style={{ transform: !isMobile ? `translate3d(0, ${parallaxOffset}px, 0)` : undefined }}
                   className="will-change-transform"
                 >
                   <SponsorCard
