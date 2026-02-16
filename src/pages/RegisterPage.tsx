@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Check } from "lucide-react";
@@ -44,6 +44,11 @@ const RegisterPage = () => {
   const [leaderEmail, setLeaderEmail] = useState("");
   const [leaderPhone, setLeaderPhone] = useState("");
   const [collegeName, setCollegeName] = useState("");
+
+  // Validation State & Refs
+  const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
+  const emailRef = useRef<HTMLInputElement>(null);
+  const phoneRef = useRef<HTMLInputElement>(null);
 
   // Fetch ALL registration counts on mount
   useEffect(() => {
@@ -152,6 +157,36 @@ const RegisterPage = () => {
       return;
     }
 
+    // Input Validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const phoneRegex = /^\d{10}$/;
+    let newErrors: { email?: string; phone?: string } = {};
+    let hasError = false;
+
+    if (!isSmit) {
+      if (!emailRegex.test(leaderEmail)) {
+        newErrors.email = "Please enter a valid email address.";
+        hasError = true;
+      }
+      if (!phoneRegex.test(leaderPhone)) {
+        newErrors.phone = "Please enter a valid 10-digit phone number.";
+        hasError = true;
+      }
+    }
+
+    setErrors(newErrors);
+
+    if (hasError) {
+      if (newErrors.email && emailRef.current) {
+        emailRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+        emailRef.current.focus();
+      } else if (newErrors.phone && phoneRef.current) {
+        phoneRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+        phoneRef.current.focus();
+      }
+      return;
+    }
+
     // Double check if any selected event is full
     for (const [id, { event }] of selectedEvents.entries()) {
       const currentCount = allEventCounts[id] || 0;
@@ -211,6 +246,7 @@ const RegisterPage = () => {
       setLeaderPhone("");
       setCollegeName("");
       setSelectedEvents(new Map());
+      setErrors({});
     }
   };
 
@@ -242,7 +278,7 @@ const RegisterPage = () => {
 
         {/* Leader Info Fields */}
         <div className="mb-4">
-          <p className="mb-1">Full Name</p>
+          <p className="mb-1">Full Name <span className="text-red-500">*</span></p>
           <input
             value={leaderName}
             onChange={(e) => setLeaderName(e.target.value)}
@@ -251,23 +287,33 @@ const RegisterPage = () => {
           />
         </div>
         <div className="mb-4">
-          <p className="mb-1">Email</p>
+          <p className="mb-1">Email <span className="text-red-500">*</span></p>
           <input
+            ref={emailRef}
             type="email"
             value={leaderEmail}
-            onChange={(e) => setLeaderEmail(e.target.value)}
-            className="border w-full h-12 rounded-lg px-5 bg-transparent"
+            onChange={(e) => {
+              setLeaderEmail(e.target.value);
+              if (errors.email) setErrors(prev => ({ ...prev, email: undefined }));
+            }}
+            className={`border w-full h-12 rounded-lg px-5 bg-transparent outline-none transition-all ${errors.email ? "!border-red-500 !shadow-[0_0_15px_rgba(255,0,0,0.7)]" : ""}`}
             required={!isSmit}
           />
+          {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
         </div>
         <div className="mb-4">
-          <p className="mb-1">Phone Number</p>
+          <p className="mb-1">Phone Number <span className="text-red-500">*</span></p>
           <input
+            ref={phoneRef}
             value={leaderPhone}
-            onChange={(e) => setLeaderPhone(e.target.value)}
-            className="border w-full h-12 rounded-lg px-5 bg-transparent"
+            onChange={(e) => {
+              setLeaderPhone(e.target.value);
+              if (errors.phone) setErrors(prev => ({ ...prev, phone: undefined }));
+            }}
+            className={`border w-full h-12 rounded-lg px-5 bg-transparent outline-none transition-all ${errors.phone ? "!border-red-500 !shadow-[0_0_15px_rgba(255,0,0,0.7)]" : ""}`}
             required={!isSmit}
           />
+          {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
         </div>
 
         {/* SMIT Toggle */}
@@ -325,7 +371,7 @@ const RegisterPage = () => {
               transition={{ duration: 0.5, ease: [0.04, 0.62, 0.23, 0.98] }}
             >
               <div className="mb-6">
-                <p className="mb-1">College Name</p>
+                <p className="mb-1">College Name <span className="text-red-500">*</span></p>
                 <input
                   value={collegeName}
                   onChange={(e) => setCollegeName(e.target.value)}
@@ -337,7 +383,7 @@ const RegisterPage = () => {
               {/* Event Grid */}
               {!eventIdFromUrl && (
                 <>
-                  <p className="text-lg mb-3">Choose Events</p>
+                  <p className="text-lg mb-3">Choose Events <span className="text-red-500">*</span></p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                     {(eventsData as EventType[]).map((item) => {
                       const currentCount = allEventCounts[item.id] || 0;
@@ -420,7 +466,7 @@ const RegisterPage = () => {
                                 onChange={(e) =>
                                   handleMemberChange(eventId, i, e.target.value)
                                 }
-                                placeholder={`Member ${i + 1} Name`}
+                                placeholder={`Member ${i + 1} Name *`}
                                 className="border w-full h-10 rounded-lg px-3 bg-transparent"
                                 required
                               />
@@ -437,14 +483,14 @@ const RegisterPage = () => {
                           {/* Add Member Button */}
                           {members.length <
                             Math.max((event.maxTeamSize ?? 1) - 1, 0) && (
-                            <button
-                              type="button"
-                              onClick={() => addMember(eventId)}
-                              className="mt-2 text-blue-600 font-semibold"
-                            >
-                              + Add Member
-                            </button>
-                          )}
+                              <button
+                                type="button"
+                                onClick={() => addMember(eventId)}
+                                className="mt-2 text-blue-600 font-semibold"
+                              >
+                                + Add Member
+                              </button>
+                            )}
                         </div>
                       );
                     },
@@ -491,11 +537,10 @@ const RegisterPage = () => {
                 <button
                   type="submit"
                   disabled={loading || selectedEvents.size === 0}
-                  className={`w-full py-3 rounded-lg text-white font-semibold shadow-lg transition-shadow outline-none ${
-                    loading || selectedEvents.size === 0
+                  className={`w-full py-3 rounded-lg text-white font-semibold shadow-lg transition-shadow outline-none ${loading || selectedEvents.size === 0
                       ? "bg-gray-500 cursor-not-allowed"
                       : "bg-blue-600 hover:shadow-blue-500/30"
-                  }`}
+                    }`}
                 >
                   {loading
                     ? "Registering..."
