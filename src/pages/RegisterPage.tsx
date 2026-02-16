@@ -17,13 +17,17 @@ interface EventType {
   img: string;
 }
 
+interface SelectedEventData {
+  event: EventType;
+  members: string[];
+}
+
 const RegisterPage = () => {
   const [searchParams] = useSearchParams();
   const eventIdFromUrl = searchParams.get("eventId");
 
   const [isSmit, setIsSmit] = useState(false);
-  const [selectedEvent, setSelectedEvent] = useState<EventType | null>(null);
-  const [members, setMembers] = useState<string[]>([]);
+  const [selectedEvents, setSelectedEvents] = useState<Map<number, SelectedEventData>>(new Map());
   const [loading, setLoading] = useState(false);
 
   // Form states
@@ -38,64 +42,89 @@ const RegisterPage = () => {
         (e) => e.id === Number(eventIdFromUrl)
       );
       if (found) {
-        setSelectedEvent(found);
         const minMembers = Math.max((found.minTeamSize ?? 1) - 1, 0);
-        setMembers(Array(minMembers).fill(""));
+        setSelectedEvents(
+          new Map([[found.id, { event: found, members: Array(minMembers).fill("") }]])
+        );
       }
     }
   }, [eventIdFromUrl]);
 
   const handleSelectEvent = (event: EventType) => {
-    if (selectedEvent?.id === event.id) {
-      setSelectedEvent(null);
-      setMembers([]);
-      return;
-    }
-
-    setSelectedEvent(event);
-    const minMembers = Math.max((event.minTeamSize ?? 1) - 1, 0);
-    setMembers(Array(minMembers).fill(""));
+    setSelectedEvents((prev) => {
+      const next = new Map(prev);
+      if (next.has(event.id)) {
+        next.delete(event.id);
+      } else {
+        const minMembers = Math.max((event.minTeamSize ?? 1) - 1, 0);
+        next.set(event.id, { event, members: Array(minMembers).fill("") });
+      }
+      return next;
+    });
   };
 
-  const handleMemberChange = (i: number, value: string) => {
-    const updated = [...members];
-    updated[i] = value;
-    setMembers(updated);
+  const handleMemberChange = (eventId: number, i: number, value: string) => {
+    setSelectedEvents((prev) => {
+      const next = new Map(prev);
+      const data = next.get(eventId);
+      if (data) {
+        const updated = [...data.members];
+        updated[i] = value;
+        next.set(eventId, { ...data, members: updated });
+      }
+      return next;
+    });
   };
 
-  const addMember = () => {
-    if (!selectedEvent) return;
-    const max = Math.max((selectedEvent.maxTeamSize ?? 1) - 1, 0);
-    if (members.length < max) {
-      setMembers([...members, ""]);
-    }
+  const addMember = (eventId: number) => {
+    setSelectedEvents((prev) => {
+      const next = new Map(prev);
+      const data = next.get(eventId);
+      if (data) {
+        const max = Math.max((data.event.maxTeamSize ?? 1) - 1, 0);
+        if (data.members.length < max) {
+          next.set(eventId, { ...data, members: [...data.members, ""] });
+        }
+      }
+      return next;
+    });
   };
 
-  const removeMember = (i: number) => {
-    setMembers(members.filter((_, index) => index !== i));
+  const removeMember = (eventId: number, i: number) => {
+    setSelectedEvents((prev) => {
+      const next = new Map(prev);
+      const data = next.get(eventId);
+      if (data) {
+        next.set(eventId, {
+          ...data,
+          members: data.members.filter((_, index) => index !== i),
+        });
+      }
+      return next;
+    });
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!selectedEvent) {
-      alert("Please select an event");
+    if (selectedEvents.size === 0) {
+      alert("Please select at least one event");
       return;
     }
 
     setLoading(true);
 
-    const payload = {
+    const payloads = Array.from(selectedEvents.values()).map(({ event, members }) => ({
       leader_name: leaderName,
       leader_email: leaderEmail,
       leader_phone: leaderPhone,
       college_name: isSmit ? "SMIT" : collegeName,
-      event_id: selectedEvent.id,
-      event_name: selectedEvent.name,
+      event_id: event.id,
+      event_name: event.name,
       team_members: members,
-    };
+    }));
 
-    const { error } = await supabase.from("registrations").insert([payload]);
+    const { error } = await supabase.from("registrations").insert(payloads);
 
     setLoading(false);
 
@@ -109,9 +138,11 @@ const RegisterPage = () => {
           email: leaderEmail,
           phone: leaderPhone,
           college: isSmit ? "SMIT" : collegeName,
-          eventName: selectedEvent.name,
-          members: members.map(m => m.trim()).filter(Boolean).join(", "),
-          memberCount: members.map(m => m.trim()).filter(Boolean).length,
+          events: Array.from(selectedEvents.values()).map(({ event, members }) => ({
+            eventName: event.name,
+            members: members.map((m) => m.trim()).filter(Boolean).join(", "),
+            memberCount: members.map((m) => m.trim()).filter(Boolean).length + 1, // +1 for the leader
+          })),
         });
       } catch (emailErr) {
         console.error("Email failed:", emailErr);
@@ -122,8 +153,7 @@ const RegisterPage = () => {
       setLeaderEmail("");
       setLeaderPhone("");
       setCollegeName("");
-      setMembers([]);
-      setSelectedEvent(null);
+      setSelectedEvents(new Map());
     }
   };
 
@@ -230,7 +260,7 @@ const RegisterPage = () => {
               {/* Event Grid */}
               {!eventIdFromUrl && (
                 <>
-                  <p className="text-lg mb-3">Choose an Event</p>
+                  <p className="text-lg mb-3">Choose Events</p>
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                     {(eventsData as EventType[]).map((item) => (
                       <EventRegisterCard
@@ -238,7 +268,7 @@ const RegisterPage = () => {
                         {...item}
                         minTeamSize={item.minTeamSize ?? null}
                         maxTeamSize={item.maxTeamSize ?? null}
-                        selected={selectedEvent?.id === item.id}
+                        selected={selectedEvents.has(item.id)}
                         onClick={() => handleSelectEvent(item)}
                       />
                     ))}
@@ -246,56 +276,63 @@ const RegisterPage = () => {
                 </>
               )}
 
-              {/* Team Members Section */}
-              {selectedEvent && (
-                <div className="mt-8 border rounded-xl p-5 bg-background/70">
-                  <p className="font-semibold mb-2">
-                    Selected Event: {selectedEvent.name}
-                  </p>
+              {/* Team Members Sections — one per selected event */}
+              {selectedEvents.size > 0 && (
+                <div className="mt-8 space-y-6">
+                  {Array.from(selectedEvents.entries()).map(([eventId, { event, members }]) => (
+                    <div
+                      key={eventId}
+                      className="border rounded-xl p-5 bg-background/70"
+                    >
+                      <p className="font-semibold mb-2">{event.name}</p>
 
-                  <p className="text-sm text-gray-500 mb-4">
-                    {(selectedEvent.maxTeamSize ?? 1) > 1
-                      ? "Leader info is taken from above. Add team members below."
-                      : (
-                        <>
-                          This is an individual event. No additional team members needed.
-                          <br />
-                          Please click on Register Button to Register
-                        </>
-                      )}
-                  </p>
+                      <p className="text-sm text-gray-500 mb-4">
+                        {(event.maxTeamSize ?? 1) > 1
+                          ? "Leader info is taken from above. Add team members below."
+                          : (
+                            <>
+                              This is an individual event. No additional team members needed.
+                              <br />
+                              Please click on Register Button to Register
+                            </>
+                          )}
+                      </p>
 
-                  {/* Member Inputs */}
-                  {members.map((m, i) => (
-                    <div key={i} className="flex gap-2 mb-3">
-                      <input
-                        value={m}
-                        onChange={(e) => handleMemberChange(i, e.target.value)}
-                        placeholder={`Member ${i + 1} Name`}
-                        className="border w-full h-10 rounded-lg px-3 bg-transparent"
-                        required
-                      />
-                      <button
-                        type="button"
-                        onClick={() => removeMember(i)}
-                        className="px-3 bg-red-500 text-white rounded-lg"
-                      >
-                        ✕
-                      </button>
+                      {/* Member Inputs */}
+                      {members.map((m, i) => (
+                        <div key={i} className="flex gap-2 mb-3">
+                          <input
+                            value={m}
+                            onChange={(e) =>
+                              handleMemberChange(eventId, i, e.target.value)
+                            }
+                            placeholder={`Member ${i + 1} Name`}
+                            className="border w-full h-10 rounded-lg px-3 bg-transparent"
+                            required
+                          />
+                          <button
+                            type="button"
+                            onClick={() => removeMember(eventId, i)}
+                            className="px-3 bg-red-500 text-white rounded-lg"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                      ))}
+
+                      {/* Add Member Button */}
+                      {members.length <
+                        Math.max((event.maxTeamSize ?? 1) - 1, 0) && (
+                          <button
+                            type="button"
+                            onClick={() => addMember(eventId)}
+                            className="mt-2 text-blue-600 font-semibold"
+                          >
+                            + Add Member
+                          </button>
+                        )}
                     </div>
                   ))}
-
-                  {/* Add Member Button */}
-                  {members.length <
-                    Math.max((selectedEvent.maxTeamSize ?? 1) - 1, 0) && (
-                      <button
-                        type="button"
-                        onClick={addMember}
-                        className="mt-2 text-blue-600 font-semibold"
-                      >
-                        + Add Member
-                      </button>
-                    )}
                 </div>
               )}
             </motion.div>
@@ -334,7 +371,7 @@ const RegisterPage = () => {
                   disabled={loading}
                   className="w-full bg-blue-600 py-3 rounded-lg text-white font-semibold shadow-lg hover:shadow-blue-500/30 transition-shadow"
                 >
-                  {loading ? "Registering..." : "Register"}
+                  {loading ? "Registering..." : `Register (${selectedEvents.size} event${selectedEvents.size !== 1 ? "s" : ""})`}
                 </button>
               </motion.div>
             )}
