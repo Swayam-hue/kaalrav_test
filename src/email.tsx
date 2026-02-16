@@ -1,17 +1,40 @@
 import emailjs from "@emailjs/browser";
 
-interface EmailDetails {
-    name: string;
-    email: string;
-    phone: string;
-    college: string;
+interface EventRegistration {
     eventName: string;
     members: string;
     memberCount: number;
 }
 
+interface EmailDetails {
+    name: string;
+    email: string;
+    phone: string;
+    college: string;
+    events: EventRegistration[];
+}
+
 const sendConfirmationEmail = async (details: EmailDetails) => {
     emailjs.init(import.meta.env.VITE_EMAIL_USER_ID);
+
+    const eventList = details.events
+        .map((ev) => {
+            const memberInfo =
+                ev.memberCount > 0 ? `\n  Team Members: ${ev.members}` : "";
+            return `• ${ev.eventName} (${ev.memberCount} member${ev.memberCount !== 1 ? "s" : ""})${memberInfo}`;
+        })
+        .join("\n");
+
+    const eventNames = details.events.map((ev) => ev.eventName).join(", ");
+
+    // Build per-event HTML rows for the template
+    const eventsHtml = details.events
+        .map((ev) => {
+            const membersText =
+                ev.memberCount > 0 ? ev.members : "Individual participation";
+            return `<tr><td>${ev.eventName}</td><td>${ev.memberCount}</td><td>${membersText}</td></tr>`;
+        })
+        .join("");
 
     const message = `Dear ${details.name},
 
@@ -21,8 +44,11 @@ Here are your registration details:
 Name: ${details.name}
 Email: ${details.email}
 Phone: ${details.phone}
-Event(s): ${details.eventName}
-Number of Members: ${details.memberCount}
+College: ${details.college}
+
+Events Registered:
+${eventList}
+
 Registration Status: Confirmed
 
 Please arrive at least 30 minutes before your scheduled time and carry a valid ID card.
@@ -32,7 +58,7 @@ If you have any questions, feel free to reply to this email.
 We look forward to your participation and wish you all the best!
 
 Regards,
-${details.eventName} Team
+Kaalrav 2026 Team
 Sikkim Manipal Institute of Technology, Kaalrav 2026
 Contact: kaalrav2026@gmail.com`;
 
@@ -45,9 +71,9 @@ Contact: kaalrav2026@gmail.com`;
             subject: "Registration Confirmed – Cultural Event 🎉",
             phone: details.phone,
             college: details.college,
-            event_name: details.eventName,
-            member_count: details.memberCount,
-            members: details.members,
+            event_name: eventNames,
+            event_count: details.events.length,
+            events_html: eventsHtml,
             message: message,
         }
     );
