@@ -736,7 +736,7 @@ const TeamPage = () => {
 
       <div className="mt-16">
         <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
-          Advertisement,Printing,media & Event Report
+          Advertisement, Printing, Media & Event Report
         </h2>
         <div className="flex flex-wrap justify-center gap-8 md:gap-16">
           <Card
