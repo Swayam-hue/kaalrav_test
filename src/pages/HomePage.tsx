@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
+import { motion } from "motion/react";
 import logo from "../assets/KAALRAV ‘26 (1).png";
 import ScrambleScroll from "@/components/ui/scramble-scroll"
 import { ParallaxScroll } from "@/components/ui/parallaxScroll";
@@ -249,13 +250,42 @@ const Home: React.FC = () => {
 
       {/* Artist Reveal Section (From Upstream) */}
       <div className="flex flex-col items-center justify-center pt-10 pb-12 px-4 text-center">
-        <h2 className="text-3xl sm:text-4xl md:text-6xl font-bold text-white tracking-widest md:tracking-[0.2em] uppercase drop-shadow-[0_0_15px_rgba(255,255,255,0.3)]">
+        <motion.h2
+          animate={{
+            backgroundPosition: ["200% center", "-200% center"],
+          }}
+          transition={{
+            duration: 3,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+          style={{
+            backgroundImage: "linear-gradient(90deg, #FFFFFF 0%, #fecaca 40%, #ffdde1 60%, #FFFFFF 100%)",
+            backgroundSize: "200% auto",
+            color: "transparent",
+            WebkitBackgroundClip: "text",
+            backgroundClip: "text",
+          }}
+          className="text-3xl sm:text-4xl md:text-6xl font-bold tracking-widest md:tracking-[0.2em] uppercase"
+        >
           Artist Reveal
-        </h2>
+        </motion.h2>
       </div>
 
-      <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-12">
-        <div className="flex flex-col lg:flex-row gap-8 md:gap-14">
+      <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-12 relative">
+        <img
+          src="/images/HeroImageBottom.png"
+          alt="Decorative Element"
+          className="absolute left-0 top-1/2 -translate-y-1/2 w-[300px] md:w-[500px] -translate-x-[50%] opacity-80 pointer-events-none z-0"
+          style={{ filter: "drop-shadow(0 0 20px rgba(34, 211, 238, 0.4))" }}
+        />
+        <img
+          src="/images/HeroImageTop.png"
+          alt="Decorative Element Top"
+          className="absolute right-0 top-0 -translate-y-[40%] w-[200px] md:w-[300px] translate-x-[30%] opacity-80 pointer-events-none z-0"
+          style={{ filter: "drop-shadow(0 0 20px rgba(251, 113, 133, 0.4))" }}
+        />
+        <div className="flex flex-col lg:flex-row gap-8 md:gap-14 relative z-10">
           <Card
             image={artistReveal}
             reveal={isRevealed}
@@ -273,7 +303,7 @@ const Home: React.FC = () => {
             <Card image={footerBg} reveal={isRevealed} />
           </div>
         </div>
-        <div className="cursor-pointer transition-transform hover:scale-105 flex items-center justify-center pt-8">
+        <div className="cursor-pointer transition-transform hover:scale-105 flex items-center justify-center pt-8 relative z-10">
           <Button onClick={handleReveal} disabled={isRevealed || isRevealing}>
             {isRevealing ? "Revealing..." : isRevealed ? "Revealed" : "Reveal Artist"}
           </Button>
