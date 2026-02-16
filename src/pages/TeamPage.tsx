@@ -1,45 +1,42 @@
-import React from 'react';
-import arve_garg from '../assets/profile/IMG-20260212-WA0061 - Arve Garg.jpg';
-import Afsa_Zafreen_Ansari from '../assets/profile/IMG_20260207_122157 - Afsa Zafreen Ansari.jpg';
-import Akash_Nath from '../assets/profile/IMG-20260212-WA0023 - Akash Nath.jpg';
-import Amartya_Bhaskar from '../assets/profile/IMG-20260212-WA0002 - Amartya Bhaskar.jpg';
-import Gunnidhi_Singhi from '../assets/profile/Gunnidhi_Singhi.jpg';
-import Abhisek_Rai from '../assets/profile/IMG_2276 - Abhisek Rai.jpeg';
-import Ananya_Gupta from '../assets/profile/IMG-20250227-WA0010 - Ananya Gupta.jpg';
-import Arka_Bera from '../assets/profile/WhatsApp Image 2026-02-11 at 23.17.14 - Arka Bera.jpeg';
-import Shourya_Basnett from '../assets/profile/Shourya_Basnett.png';
-import Bhagyodaya_Rai from '../assets/profile/177A0653 - Bhagyodaya Rai.jpg';
-import Darshan_Bhujel from '../assets/profile/20260212_001550 - Darshan Bhujel.jpg';
-import Diya_Mallick from '../assets/profile/20260127_152608 - Diya Mallick.jpg';
-import Dristanta_deb from '../assets/profile/IMG-20260213-WA0007 - Dristanta deb.jpg';
-import Jay_Gang from '../assets/profile/IMG_20240716_142511067~2-min - Jay Gang.jpg';
-import Ketan_Choudhury from '../assets/profile/Kaalrav Host - Ketan Choudhury.jpg';
-import kasturi_indrani_konwar from '../assets/profile/kasturi - Kasturi Indrani.png';
-import Sahid_Irfan_Hussain from '../assets/profile/IMG_2074 - Shahid Irfan.jpeg';
-import Dennis_Ningombam from '../assets/profile/IMG_5196 - Dennis Ningombam.jpeg';
-import Arushi from '../assets/profile/arushi - Swayam Ghosh.jpeg';
-import swayam_gosh from '../assets/profile/swayam2.jpeg';
-import Palak_Agarwal from '../assets/profile/759fdd88-7d17-4a10-9f5a-0ad8a88478cf - Palak Agarwal.jpeg';
-import Prachurjya_Ray from '../assets/profile/IMG-20251009-WA0012 - Prachurjya Ray.jpg';
-import Rohit_Saha from '../assets/profile/file_00000000f16071fa8cfcb21977d016e3 - Rohit Saha.png';
-import Sanjeevni_Aryan from '../assets/profile/IMG-20241124-WA0171 - Sanjeevni Aryan.jpg';
-import Shashank_kumar_saha from '../assets/profile/file_00000000b6147206b77045982dd66a8a - Shashank kumar saha.png';
+import React from "react";
+import arve_garg from "../assets/profile/IMG-20260212-WA0061 - Arve Garg.jpg";
+import Afsa_Zafreen_Ansari from "../assets/profile/IMG_20260207_122157 - Afsa Zafreen Ansari.jpg";
+import Akash_Nath from "../assets/profile/IMG-20260212-WA0023 - Akash Nath.jpg";
+import Amartya_Bhaskar from "../assets/profile/IMG-20260212-WA0002 - Amartya Bhaskar.jpg";
+import Gunnidhi_Singhi from "../assets/profile/Gunnidhi_Singhi.jpg";
+import Abhisek_Rai from "../assets/profile/IMG_2276 - Abhisek Rai.jpeg";
+import Ananya_Gupta from "../assets/profile/IMG-20250227-WA0010 - Ananya Gupta.jpg";
+import Arka_Bera from "../assets/profile/WhatsApp Image 2026-02-11 at 23.17.14 - Arka Bera.jpeg";
+import Shourya_Basnett from "../assets/profile/Shourya_Basnett.png";
+import Bhagyodaya_Rai from "../assets/profile/177A0653 - Bhagyodaya Rai.jpg";
+import Darshan_Bhujel from "../assets/profile/20260212_001550 - Darshan Bhujel.jpg";
+import Diya_Mallick from "../assets/profile/20260127_152608 - Diya Mallick.jpg";
+import Dristanta_deb from "../assets/profile/IMG-20260213-WA0007 - Dristanta deb.jpg";
+import Jay_Gang from "../assets/profile/IMG_20240716_142511067~2-min - Jay Gang.jpg";
+import Ketan_Choudhury from "../assets/profile/Kaalrav Host - Ketan Choudhury.jpg";
+import kasturi_indrani_konwar from "../assets/profile/kasturi - Kasturi Indrani.png";
+import Sahid_Irfan_Hussain from "../assets/profile/IMG_2074 - Shahid Irfan.jpeg";
+import Dennis_Ningombam from "../assets/profile/IMG_5196 - Dennis Ningombam.jpeg";
+import Arushi from "../assets/profile/arushi - Swayam Ghosh.jpeg";
+import swayam_gosh from "../assets/profile/swayam2.jpeg";
+import Palak_Agarwal from "../assets/profile/759fdd88-7d17-4a10-9f5a-0ad8a88478cf - Palak Agarwal.jpeg";
+import Prachurjya_Ray from "../assets/profile/IMG-20251009-WA0012 - Prachurjya Ray.jpg";
+import Rohit_Saha from "../assets/profile/file_00000000f16071fa8cfcb21977d016e3 - Rohit Saha.png";
+import Sanjeevni_Aryan from "../assets/profile/IMG-20241124-WA0171 - Sanjeevni Aryan.jpg";
+import Shashank_kumar_saha from "../assets/profile/file_00000000b6147206b77045982dd66a8a - Shashank kumar saha.png";
 import shivam_bharti from "../assets/profile/IMG-20251222-WA0003 - shivam bharti.jpg";
-import Tanisha_T from '../assets/profile/Tanisha Mahato - Tanisha T.png';
-import Vaibhav_Tiwari from '../assets/profile/IMG_20260212_101906 - Vaibhav Tiwari.jpg';
-import yojna_rai from '../assets/profile/YOJNA KAALRAV - yojna rai.png';
-import Aditya_Ujwall from '../assets/profile/Screenshot_20260212_164247_WhatsApp - Aditya Ujwall.jpg';
-import ANMOL_Gohain_Baruah from '../assets/profile/IMG-20260212-WA0056 - 49. ANMOL Gohain Baruah.jpg';
-import Ibhav_Malviya from '../assets/profile/Screenshot_2026-02-14-14-33-32-53_1c337646f29875672b5a61192b9010f9 - Ibhav Malviya.jpg';
-import Anmol_Thapa from '../assets/profile/anmolth.jpeg';
-import Aursh from '../assets/profile/arsh.jpeg';
-import SristyP from '../assets/profile/sristy.jpeg';
-import Card from '../components/ui/cardFlip';
-import RandomLetterSwapForward from '../components/ui/random-letter-swap';
-import BreathingText from '../components/ui/breathing-text';
-
-
-
+import Tanisha_T from "../assets/profile/Tanisha Mahato - Tanisha T.png";
+import Vaibhav_Tiwari from "../assets/profile/IMG_20260212_101906 - Vaibhav Tiwari.jpg";
+import yojna_rai from "../assets/profile/YOJNA KAALRAV - yojna rai.png";
+import Aditya_Ujwall from "../assets/profile/Screenshot_20260212_164247_WhatsApp - Aditya Ujwall.jpg";
+import ANMOL_Gohain_Baruah from "../assets/profile/IMG-20260212-WA0056 - 49. ANMOL Gohain Baruah.jpg";
+import Ibhav_Malviya from "../assets/profile/Screenshot_2026-02-14-14-33-32-53_1c337646f29875672b5a61192b9010f9 - Ibhav Malviya.jpg";
+import Anmol_Thapa from "../assets/profile/anmolth.jpeg";
+import Aursh from "../assets/profile/arsh.jpeg";
+import SristyP from "../assets/profile/sristy.jpeg";
+import Card from "../components/ui/cardFlip";
+import RandomLetterSwapForward from "../components/ui/random-letter-swap";
+import BreathingText from "../components/ui/breathing-text";
 
 const TeamPage = () => {
   const [isMobile, setIsMobile] = React.useState(false);
@@ -65,13 +62,18 @@ const TeamPage = () => {
             Our Team
           </BreathingText>
         ) : (
-          <RandomLetterSwapForward label="Our Team" reverse={true} className="" />
+          <RandomLetterSwapForward
+            label="Our Team"
+            reverse={true}
+            className=""
+          />
         )}
       </h1>
 
       <div className="p-2">
         <p className="text-center text-sm md:text-base font-light text-white max-w-xl mx-auto">
-          "WE ARE GOING TO NEED A BIGGER SERVER...."<br />
+          "WE ARE GOING TO NEED A BIGGER SERVER...."
+          <br />
           for all this talent.
         </p>
       </div>
@@ -150,7 +152,8 @@ const TeamPage = () => {
               title="Sristy Paul"
               description={
                 <>
-                  I'm not lazy, I'm just on energy-saving mode.
+                  Hello. <br />
+                  Sristy is here.
                 </>
               }
               image={SristyP}
@@ -370,9 +373,7 @@ const TeamPage = () => {
         <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
           Event Management
         </h2>
-        <div
-          style={{ display: "flex", flexDirection: "column", gap: "2rem" }}
-        >
+        <div style={{ display: "flex", flexDirection: "column", gap: "2rem" }}>
           <div className="flex flex-wrap justify-center gap-8 md:gap-16">
             <Card
               title="Jay Gang"

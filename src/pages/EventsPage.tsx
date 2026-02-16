@@ -1,5 +1,4 @@
 import EventCard from "../components/EventCard";
-import AnimatedContent from "@/components/AnimatedContent";
 import Modal from "@/components/Modal";
 import { useState } from "react";
 import { Phone, User, Clock, Calendar } from "lucide-react";
@@ -7,6 +6,7 @@ import { Link } from "react-router-dom";
 import eventsData from "../assets/json/events.json";
 import { useEffect } from "react";
 import { supabase } from "@/lib/supabase";
+import AnimatedContent from "@/components/AnimatedContent";
 
 interface EventType {
   id: number;
@@ -27,7 +27,9 @@ interface EventType {
 
 const EventsPage = () => {
   const [selectedEvent, setSelectedEvent] = useState<EventType | null>(null);
-  const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>({});
+  const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>(
+    {},
+  );
 
   // Fetch ALL registration counts on mount
   useEffect(() => {
@@ -247,15 +249,21 @@ const EventsPage = () => {
             </div>
             {(() => {
               const currentCount = allEventCounts[selectedEvent.id] || 0;
-              const isEventFull = selectedEvent.maxParticipants ? currentCount >= (selectedEvent.maxParticipants - 1) : false;
+              const isEventFull = selectedEvent.maxParticipants
+                ? currentCount >= selectedEvent.maxParticipants - 1
+                : false;
 
               return (
                 <Link
-                  to={!isEventFull ? `/register?eventId=${selectedEvent.id}` : "#"}
+                  to={
+                    !isEventFull ? `/register?eventId=${selectedEvent.id}` : "#"
+                  }
                   className={`text-sm font-bold absolute bottom-10 right-10 px-5 py-2 rounded-full transition-all
-                  ${isEventFull
+                  ${
+                    isEventFull
                       ? "bg-red-500/20 text-red-500 cursor-not-allowed border border-red-500/50"
-                      : "bg-secondaryText text-primaryText hover:bg-secondaryText/80"}`}
+                      : "bg-secondaryText text-primaryText hover:bg-secondaryText/80"
+                  }`}
                   onClick={(e) => {
                     if (isEventFull) e.preventDefault();
                   }}
