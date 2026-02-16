@@ -12,7 +12,7 @@ import AmbientLight from "@/components/AmbientLight";
 import CircularGallery from "@/components/ui/circularGallery";
 import Countdown from "@/components/Countdown";
 
-import artistReveal from '../assets/artist_reveal.png';
+import artistReveal from '../assets/artistReveal.png';
 import img1 from '../assets/gallery/177A0796.JPG';
 import img2 from '../assets/gallery/IMG_1819.JPG';
 import img3 from '../assets/gallery/177A0699.JPG';
@@ -283,7 +283,6 @@ const Home: React.FC = () => {
           src="/images/HeroImageTop.png"
           alt="Decorative Element Top"
           className="absolute right-0 top-0 -translate-y-[40%] w-[200px] md:w-[300px] translate-x-[30%] opacity-80 pointer-events-none z-0"
-          style={{ filter: "drop-shadow(0 0 20px rgba(251, 113, 133, 0.4))" }}
         />
         <div className="flex flex-col lg:flex-row gap-8 md:gap-14 relative z-10">
           <Card
@@ -300,7 +299,7 @@ const Home: React.FC = () => {
               console.log("momos");
             }}
           >
-            <Card image={footerBg} reveal={isRevealed} />
+            <Card image={artistReveal} reveal={isRevealed} />
           </div>
         </div>
         <div className="cursor-pointer transition-transform hover:scale-105 flex items-center justify-center pt-8 relative z-10">
