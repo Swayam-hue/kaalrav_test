@@ -238,7 +238,15 @@ const RegisterPage = () => {
                   </p>
 
                   <p className="text-sm text-gray-500 mb-4">
-                    Leader info is taken from above. Add team members below.
+                    {(selectedEvent.maxTeamSize ?? 1) > 1
+                      ? "Leader info is taken from above. Add team members below."
+                      : (
+                        <>
+                          This is an individual event. No additional team members needed.
+                          <br />
+                          Please click on Register Button to Register
+                        </>
+                      )}
                   </p>
 
                   {/* Member Inputs */}
