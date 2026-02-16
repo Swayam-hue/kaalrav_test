@@ -28,7 +28,9 @@ const RegisterPage = () => {
   const eventIdFromUrl = searchParams.get("eventId");
 
   const [isSmit, setIsSmit] = useState(false);
-  const [selectedEvents, setSelectedEvents] = useState<Map<number, SelectedEventData>>(new Map());
+  const [selectedEvents, setSelectedEvents] = useState<
+    Map<number, SelectedEventData>
+  >(new Map());
   const [loading, setLoading] = useState(false);
 
   // const [registrationCount, setRegistrationCount] = useState<number>(0); // Removed as we use allEventCounts now
@@ -64,9 +66,10 @@ const RegisterPage = () => {
   useEffect(() => {
     if (eventIdFromUrl) {
       const found = (eventsData as EventType[]).find(
-        (e) => e.id === Number(eventIdFromUrl)
+        (e) => e.id === Number(eventIdFromUrl),
       );
       if (found) {
+<<<<<<< HEAD
         // Check if event is full before auto-selecting
         const currentCount = allEventCounts[found.id] || 0;
         const isEventFull = found.maxParticipants ? currentCount >= (found.maxParticipants - 1) : false;
@@ -77,6 +80,14 @@ const RegisterPage = () => {
             new Map([[found.id, { event: found, members: Array(minMembers).fill("") }]])
           );
         }
+=======
+        const minMembers = Math.max((found.minTeamSize ?? 1) - 1, 0);
+        setSelectedEvents(
+          new Map([
+            [found.id, { event: found, members: Array(minMembers).fill("") }],
+          ]),
+        );
+>>>>>>> b4afa2b (kuch tho kiya)
       }
     }
   }, [eventIdFromUrl, allEventCounts]); // Added allEventCounts dependency to check fullness
@@ -154,15 +165,17 @@ const RegisterPage = () => {
 
     setLoading(true);
 
-    const payloads = Array.from(selectedEvents.values()).map(({ event, members }) => ({
-      leader_name: leaderName,
-      leader_email: leaderEmail,
-      leader_phone: leaderPhone,
-      college_name: isSmit ? "SMIT" : collegeName,
-      event_id: event.id,
-      event_name: event.name,
-      team_members: members,
-    }));
+    const payloads = Array.from(selectedEvents.values()).map(
+      ({ event, members }) => ({
+        leader_name: leaderName,
+        leader_email: leaderEmail,
+        leader_phone: leaderPhone,
+        college_name: isSmit ? "SMIT" : collegeName,
+        event_id: event.id,
+        event_name: event.name,
+        team_members: members,
+      }),
+    );
 
     const { error } = await supabase.from("registrations").insert(payloads);
 
@@ -178,11 +191,17 @@ const RegisterPage = () => {
           email: leaderEmail,
           phone: leaderPhone,
           college: isSmit ? "SMIT" : collegeName,
-          events: Array.from(selectedEvents.values()).map(({ event, members }) => ({
-            eventName: event.name,
-            members: members.map((m) => m.trim()).filter(Boolean).join(", "),
-            memberCount: members.map((m) => m.trim()).filter(Boolean).length + 1, // +1 for the leader
-          })),
+          events: Array.from(selectedEvents.values()).map(
+            ({ event, members }) => ({
+              eventName: event.name,
+              members: members
+                .map((m) => m.trim())
+                .filter(Boolean)
+                .join(", "),
+              memberCount:
+                members.map((m) => m.trim()).filter(Boolean).length + 1, // +1 for the leader
+            }),
+          ),
         });
       } catch (emailErr) {
         console.error("Email failed:", emailErr);
@@ -252,7 +271,9 @@ const RegisterPage = () => {
           className="flex gap-4 items-center mb-6 cursor-pointer group"
           onClick={() => setIsSmit(!isSmit)}
         >
-          <div className={`size-5 rounded border transition-colors flex items-center justify-center overflow-hidden relative ${isSmit ? "border-transparent" : "border-gray-500 group-hover:border-gray-400"}`}>
+          <div
+            className={`size-5 rounded border transition-colors flex items-center justify-center overflow-hidden relative ${isSmit ? "border-transparent" : "border-gray-500 group-hover:border-gray-400"}`}
+          >
             {isSmit && (
               <>
                 <motion.div
@@ -266,7 +287,8 @@ const RegisterPage = () => {
                     ease: "linear",
                   }}
                   style={{
-                    backgroundImage: "linear-gradient(90deg, #4f32c2, #c96dd8, #8a76d6)",
+                    backgroundImage:
+                      "linear-gradient(90deg, #4f32c2, #c96dd8, #8a76d6)",
                     backgroundSize: "300% 300%",
                   }}
                 />
@@ -274,7 +296,13 @@ const RegisterPage = () => {
               </>
             )}
           </div>
-          <p className={isSmit ? "font-semibold text-white transition-colors" : "text-gray-400 transition-colors group-hover:text-gray-300"}>
+          <p
+            className={
+              isSmit
+                ? "font-semibold text-white transition-colors"
+                : "text-gray-400 transition-colors group-hover:text-gray-300"
+            }
+          >
             Are you from SMIT?
           </p>
         </div>
@@ -283,7 +311,12 @@ const RegisterPage = () => {
           {!isSmit && (
             <motion.div
               initial={{ opacity: 0, height: 0, y: -20, overflow: "hidden" }}
-              animate={{ opacity: 1, height: "auto", y: 0, overflow: "visible" }}
+              animate={{
+                opacity: 1,
+                height: "auto",
+                y: 0,
+                overflow: "visible",
+              }}
               exit={{ opacity: 0, height: 0, y: -20, overflow: "hidden" }}
               transition={{ duration: 0.5, ease: [0.04, 0.62, 0.23, 0.98] }}
             >
@@ -332,6 +365,7 @@ const RegisterPage = () => {
               {/* Team Members Sections — one per selected event */}
               {selectedEvents.size > 0 && (
                 <div className="mt-8 space-y-6">
+<<<<<<< HEAD
                   {Array.from(selectedEvents.entries()).map(([eventId, { event, members }]) => {
                     // Calculate remaining slots for this specific event to show in the details
                     const currentCount = allEventCounts[eventId] || 0;
@@ -399,6 +433,65 @@ const RegisterPage = () => {
                       </div>
                     );
                   })}
+=======
+                  {Array.from(selectedEvents.entries()).map(
+                    ([eventId, { event, members }]) => (
+                      <div
+                        key={eventId}
+                        className="border rounded-xl p-5 bg-background/70"
+                      >
+                        <p className="font-semibold mb-2">{event.name}</p>
+
+                        <p className="text-sm text-gray-500 mb-4">
+                          {(event.maxTeamSize ?? 1) > 1 ? (
+                            "Leader info is taken from above. Add team members below."
+                          ) : (
+                            <>
+                              This is an individual event. No additional team
+                              members needed.
+                              <br />
+                              Please click on Register Button to Register
+                            </>
+                          )}
+                        </p>
+
+                        {/* Member Inputs */}
+                        {members.map((m, i) => (
+                          <div key={i} className="flex gap-2 mb-3">
+                            <input
+                              value={m}
+                              onChange={(e) =>
+                                handleMemberChange(eventId, i, e.target.value)
+                              }
+                              placeholder={`Member ${i + 1} Name`}
+                              className="border w-full h-10 rounded-lg px-3 bg-transparent"
+                              required
+                            />
+                            <button
+                              type="button"
+                              onClick={() => removeMember(eventId, i)}
+                              className="px-3 bg-red-500 text-white rounded-lg"
+                            >
+                              ✕
+                            </button>
+                          </div>
+                        ))}
+
+                        {/* Add Member Button */}
+                        {members.length <
+                          Math.max((event.maxTeamSize ?? 1) - 1, 0) && (
+                          <button
+                            type="button"
+                            onClick={() => addMember(eventId)}
+                            className="mt-2 text-blue-600 font-semibold"
+                          >
+                            + Add Member
+                          </button>
+                        )}
+                      </div>
+                    ),
+                  )}
+>>>>>>> b4afa2b (kuch tho kiya)
                 </div>
               )}
             </motion.div>
@@ -417,7 +510,7 @@ const RegisterPage = () => {
                 transition={{ duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }}
               >
                 <Link
-                  to="https://forms.gle/your-google-form-link"
+                  to="https://docs.google.com/forms/u/0/d/e/1FAIpQLScwfaJinriZTWAXokH32XbMIrtHqqQjJ8lV1XsdzojFo2qEKw/formResponse"
                   target="_blank"
                   className="block w-full text-center bg-blue-600 py-3 rounded-lg text-white font-semibold shadow-lg hover:shadow-blue-500/30 transition-shadow"
                 >
@@ -440,7 +533,9 @@ const RegisterPage = () => {
                     : "bg-blue-600 hover:shadow-blue-500/30"
                     }`}
                 >
-                  {loading ? "Registering..." : `Register (${selectedEvents.size} event${selectedEvents.size !== 1 ? "s" : ""})`}
+                  {loading
+                    ? "Registering..."
+                    : `Register (${selectedEvents.size} event${selectedEvents.size !== 1 ? "s" : ""})`}
                 </button>
               </motion.div>
             )}

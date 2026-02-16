@@ -27,6 +27,7 @@ const EventRegisterCard = ({
 }: EventRegisterCardProp) => {
   return (
     <div
+<<<<<<< HEAD
       onClick={!disabled ? onClick : undefined}
       className={`border px-5 py-3 rounded-xl transition relative
       ${disabled
@@ -37,6 +38,15 @@ const EventRegisterCard = ({
               : "border-green-400 bg-green-500/10 shadow-[0_0_15px_rgba(74,222,128,0.4)] cursor-pointer"
             : "border-secondaryText/70 bg-background/80 hover:bg-background/60 cursor-pointer"
         }`}
+=======
+      onClick={onClick}
+      className={`border px-5 py-3 rounded-xl cursor-pointer transition relative
+      ${
+        selected
+          ? "border-green-400 bg-green-500/10 shadow-[0_0_15px_rgba(74,222,128,0.4)]"
+          : "border-secondaryText/70 bg-background/80 hover:bg-background/60"
+      }`}
+>>>>>>> b4afa2b (kuch tho kiya)
     >
       <img
         src={img || ""}

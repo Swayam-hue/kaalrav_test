@@ -1,7 +1,15 @@
 import EventCard from "../components/EventCard";
 import Modal from "@/components/Modal";
 import { useState } from "react";
-import { Phone, User, Clock, Calendar } from "lucide-react";
+import {
+  Phone,
+  User,
+  Clock,
+  Calendar,
+  IndianRupee,
+  MapPin,
+  Users,
+} from "lucide-react";
 import { Link } from "react-router-dom";
 import eventsData from "../assets/json/events.json";
 import { useEffect } from "react";
@@ -23,6 +31,7 @@ interface EventType {
   venue: string;
   date: string;
   img: string;
+  price: number;
 }
 
 const EventsPage = () => {
@@ -95,7 +104,7 @@ const EventsPage = () => {
             animateOpacity
             scale={1}
             threshold={0}
-            delay={0.045 * index}
+            delay={0.03 * index}
           >
             <EventCard {...item} onOpen={() => openModal(item)} />
           </AnimatedContent>
@@ -165,7 +174,7 @@ const EventsPage = () => {
                 delay={0.1}
               >
                 <div className=" flex items-center gap-5 mb-2">
-                  <User size={18} />
+                  <MapPin size={18} />
                   <div className="">
                     <p>Venue</p>
                     <p className="text-sm text-secondaryText">
@@ -189,7 +198,7 @@ const EventsPage = () => {
                 delay={0.2}
               >
                 <div className=" flex items-center gap-5 mb-2 tracking-tighter">
-                  <User size={18} />
+                  <Users size={18} />
                   <div className="">
                     <p>Team Size</p>
                     <p className="text-sm text-secondaryText">
@@ -246,7 +255,32 @@ const EventsPage = () => {
                   </div>
                 </div>
               </AnimatedContent>
+
+              {/* pricing */}
+              <AnimatedContent
+                distance={50}
+                direction="horizontal"
+                reverse={false}
+                duration={0.8}
+                ease="power3.out"
+                initialOpacity={0}
+                animateOpacity
+                scale={1}
+                threshold={0.06}
+                delay={0.4}
+              >
+                <div className=" flex items-center gap-5 mb-2">
+                  <IndianRupee size={18} />{" "}
+                  <div className="">
+                    <p>Registration Fee</p>
+                    <p className="text-sm text-secondaryText">
+                      {selectedEvent.price}
+                    </p>
+                  </div>
+                </div>
+              </AnimatedContent>
             </div>
+<<<<<<< HEAD
             {(() => {
               const currentCount = allEventCounts[selectedEvent.id] || 0;
               const isEventFull = selectedEvent.maxParticipants
@@ -272,6 +306,15 @@ const EventsPage = () => {
                 </Link>
               );
             })()}
+=======
+
+            <Link
+              to={`/register?eventId=${selectedEvent.id}`}
+              className="bg-secondaryText text-sm font-bold absolute bottom-10 right-10 px-5 py-2 rounded-full "
+            >
+              Register Now
+            </Link>
+>>>>>>> b4afa2b (kuch tho kiya)
           </div>
         )}
       </Modal>
