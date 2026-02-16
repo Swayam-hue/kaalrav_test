@@ -27,26 +27,17 @@ const EventRegisterCard = ({
 }: EventRegisterCardProp) => {
   return (
     <div
-<<<<<<< HEAD
       onClick={!disabled ? onClick : undefined}
       className={`border px-5 py-3 rounded-xl transition relative
-      ${disabled
+      ${
+        disabled
           ? "border-red-500 bg-red-500/10 shadow-[0_0_15px_rgba(239,68,68,0.4)] cursor-not-allowed"
           : selected
             ? isFull
               ? "border-red-500 bg-red-500/10 shadow-[0_0_15px_rgba(239,68,68,0.4)] cursor-pointer"
               : "border-green-400 bg-green-500/10 shadow-[0_0_15px_rgba(74,222,128,0.4)] cursor-pointer"
             : "border-secondaryText/70 bg-background/80 hover:bg-background/60 cursor-pointer"
-        }`}
-=======
-      onClick={onClick}
-      className={`border px-5 py-3 rounded-xl cursor-pointer transition relative
-      ${
-        selected
-          ? "border-green-400 bg-green-500/10 shadow-[0_0_15px_rgba(74,222,128,0.4)]"
-          : "border-secondaryText/70 bg-background/80 hover:bg-background/60"
       }`}
->>>>>>> b4afa2b (kuch tho kiya)
     >
       <img
         src={img || ""}
@@ -68,11 +59,15 @@ const EventRegisterCard = ({
           Slot Full
         </p>
       )}
-      {!disabled && !isFull && selected && remainingSlots !== null && remainingSlots !== undefined && (
-        <p className="absolute bottom-3 right-5 text-green-400 font-bold text-xl drop-shadow-[0_0_10px_rgba(74,222,128,0.8)]">
-          {remainingSlots}
-        </p>
-      )}
+      {!disabled &&
+        !isFull &&
+        selected &&
+        remainingSlots !== null &&
+        remainingSlots !== undefined && (
+          <p className="absolute bottom-3 right-5 text-green-400 font-bold text-xl drop-shadow-[0_0_10px_rgba(74,222,128,0.8)]">
+            {remainingSlots}
+          </p>
+        )}
     </div>
   );
 };

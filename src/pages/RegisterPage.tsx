@@ -34,7 +34,9 @@ const RegisterPage = () => {
   const [loading, setLoading] = useState(false);
 
   // const [registrationCount, setRegistrationCount] = useState<number>(0); // Removed as we use allEventCounts now
-  const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>({}); // Map of eventId -> count
+  const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>(
+    {},
+  ); // Map of eventId -> count
 
   // Form states
   const [leaderName, setLeaderName] = useState("");
@@ -69,25 +71,20 @@ const RegisterPage = () => {
         (e) => e.id === Number(eventIdFromUrl),
       );
       if (found) {
-<<<<<<< HEAD
         // Check if event is full before auto-selecting
         const currentCount = allEventCounts[found.id] || 0;
-        const isEventFull = found.maxParticipants ? currentCount >= (found.maxParticipants - 1) : false;
+        const isEventFull = found.maxParticipants
+          ? currentCount >= found.maxParticipants - 1
+          : false;
 
         if (!isEventFull) {
           const minMembers = Math.max((found.minTeamSize ?? 1) - 1, 0);
           setSelectedEvents(
-            new Map([[found.id, { event: found, members: Array(minMembers).fill("") }]])
+            new Map([
+              [found.id, { event: found, members: Array(minMembers).fill("") }],
+            ]),
           );
         }
-=======
-        const minMembers = Math.max((found.minTeamSize ?? 1) - 1, 0);
-        setSelectedEvents(
-          new Map([
-            [found.id, { event: found, members: Array(minMembers).fill("") }],
-          ]),
-        );
->>>>>>> b4afa2b (kuch tho kiya)
       }
     }
   }, [eventIdFromUrl, allEventCounts]); // Added allEventCounts dependency to check fullness
@@ -157,7 +154,7 @@ const RegisterPage = () => {
     // Double check if any selected event is full
     for (const [id, { event }] of selectedEvents.entries()) {
       const currentCount = allEventCounts[id] || 0;
-      if (event.maxParticipants && currentCount >= (event.maxParticipants - 1)) {
+      if (event.maxParticipants && currentCount >= event.maxParticipants - 1) {
         alert(`Registration full for ${event.name}. Please deselect it.`);
         return;
       }
@@ -337,8 +334,12 @@ const RegisterPage = () => {
                   <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                     {(eventsData as EventType[]).map((item) => {
                       const currentCount = allEventCounts[item.id] || 0;
-                      const isEventFull = item.maxParticipants ? currentCount >= (item.maxParticipants - 1) : false;
-                      const remainingSlots = item.maxParticipants ? Math.max(0, (item.maxParticipants - 1) - currentCount) : null;
+                      const isEventFull = item.maxParticipants
+                        ? currentCount >= item.maxParticipants - 1
+                        : false;
+                      const remainingSlots = item.maxParticipants
+                        ? Math.max(0, item.maxParticipants - 1 - currentCount)
+                        : null;
 
                       return (
                         <EventRegisterCard
@@ -365,63 +366,70 @@ const RegisterPage = () => {
               {/* Team Members Sections — one per selected event */}
               {selectedEvents.size > 0 && (
                 <div className="mt-8 space-y-6">
-<<<<<<< HEAD
-                  {Array.from(selectedEvents.entries()).map(([eventId, { event, members }]) => {
-                    // Calculate remaining slots for this specific event to show in the details
-                    const currentCount = allEventCounts[eventId] || 0;
-                    const remainingSlots = event.maxParticipants ? Math.max(0, (event.maxParticipants - 1) - currentCount) : null;
+                  {Array.from(selectedEvents.entries()).map(
+                    ([eventId, { event, members }]) => {
+                      // Calculate remaining slots for this specific event to show in the details
+                      const currentCount = allEventCounts[eventId] || 0;
+                      const remainingSlots = event.maxParticipants
+                        ? Math.max(0, event.maxParticipants - 1 - currentCount)
+                        : null;
 
-                    return (
-                      <div
-                        key={eventId}
-                        className="border rounded-xl p-5 bg-background/70"
-                      >
-                        <div className="flex justify-between items-center mb-2">
-                          <p className="font-semibold">{event.name}</p>
-                          {remainingSlots !== null && (
-                            <p className={`text-sm font-semibold ${remainingSlots > 0 ? "text-green-400" : "text-red-500"}`}>
-                              {remainingSlots > 0 ? `${remainingSlots} slots remaining` : "Slot Full"}
-                            </p>
-                          )}
-                        </div>
+                      return (
+                        <div
+                          key={eventId}
+                          className="border rounded-xl p-5 bg-background/70"
+                        >
+                          <div className="flex justify-between items-center mb-2">
+                            <p className="font-semibold">{event.name}</p>
+                            {remainingSlots !== null && (
+                              <p
+                                className={`text-sm font-semibold ${remainingSlots > 0 ? "text-green-400" : "text-red-500"}`}
+                              >
+                                {remainingSlots > 0
+                                  ? `${remainingSlots} slots remaining`
+                                  : "Slot Full"}
+                              </p>
+                            )}
+                          </div>
 
-                        <p className="text-sm text-gray-500 mb-4">
-                          {(event.maxTeamSize ?? 1) > 1
-                            ? "Leader info is taken from above. Add team members below."
-                            : (
+                          <p className="text-sm text-gray-500 mb-4">
+                            {(event.maxTeamSize ?? 1) > 1 ? (
+                              "Leader info is taken from above. Add team members below."
+                            ) : (
                               <>
-                                This is an individual event. No additional team members needed.
+                                This is an individual event. No additional team
+                                members needed.
                                 <br />
                                 Please click on Register Button to Register
                               </>
                             )}
-                        </p>
+                          </p>
 
-                        {/* Member Inputs */}
-                        {members.map((m, i) => (
-                          <div key={i} className="flex gap-2 mb-3">
-                            <input
-                              value={m}
-                              onChange={(e) =>
-                                handleMemberChange(eventId, i, e.target.value)
-                              }
-                              placeholder={`Member ${i + 1} Name`}
-                              className="border w-full h-10 rounded-lg px-3 bg-transparent"
-                              required
-                            />
-                            <button
-                              type="button"
-                              onClick={() => removeMember(eventId, i)}
-                              className="px-3 bg-red-500 text-white rounded-lg"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                        ))}
+                          {/* Member Inputs */}
+                          {members.map((m, i) => (
+                            <div key={i} className="flex gap-2 mb-3">
+                              <input
+                                value={m}
+                                onChange={(e) =>
+                                  handleMemberChange(eventId, i, e.target.value)
+                                }
+                                placeholder={`Member ${i + 1} Name`}
+                                className="border w-full h-10 rounded-lg px-3 bg-transparent"
+                                required
+                              />
+                              <button
+                                type="button"
+                                onClick={() => removeMember(eventId, i)}
+                                className="px-3 bg-red-500 text-white rounded-lg"
+                              >
+                                ✕
+                              </button>
+                            </div>
+                          ))}
 
-                        {/* Add Member Button */}
-                        {members.length <
-                          Math.max((event.maxTeamSize ?? 1) - 1, 0) && (
+                          {/* Add Member Button */}
+                          {members.length <
+                            Math.max((event.maxTeamSize ?? 1) - 1, 0) && (
                             <button
                               type="button"
                               onClick={() => addMember(eventId)}
@@ -430,68 +438,10 @@ const RegisterPage = () => {
                               + Add Member
                             </button>
                           )}
-                      </div>
-                    );
-                  })}
-=======
-                  {Array.from(selectedEvents.entries()).map(
-                    ([eventId, { event, members }]) => (
-                      <div
-                        key={eventId}
-                        className="border rounded-xl p-5 bg-background/70"
-                      >
-                        <p className="font-semibold mb-2">{event.name}</p>
-
-                        <p className="text-sm text-gray-500 mb-4">
-                          {(event.maxTeamSize ?? 1) > 1 ? (
-                            "Leader info is taken from above. Add team members below."
-                          ) : (
-                            <>
-                              This is an individual event. No additional team
-                              members needed.
-                              <br />
-                              Please click on Register Button to Register
-                            </>
-                          )}
-                        </p>
-
-                        {/* Member Inputs */}
-                        {members.map((m, i) => (
-                          <div key={i} className="flex gap-2 mb-3">
-                            <input
-                              value={m}
-                              onChange={(e) =>
-                                handleMemberChange(eventId, i, e.target.value)
-                              }
-                              placeholder={`Member ${i + 1} Name`}
-                              className="border w-full h-10 rounded-lg px-3 bg-transparent"
-                              required
-                            />
-                            <button
-                              type="button"
-                              onClick={() => removeMember(eventId, i)}
-                              className="px-3 bg-red-500 text-white rounded-lg"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                        ))}
-
-                        {/* Add Member Button */}
-                        {members.length <
-                          Math.max((event.maxTeamSize ?? 1) - 1, 0) && (
-                          <button
-                            type="button"
-                            onClick={() => addMember(eventId)}
-                            className="mt-2 text-blue-600 font-semibold"
-                          >
-                            + Add Member
-                          </button>
-                        )}
-                      </div>
-                    ),
+                        </div>
+                      );
+                    },
                   )}
->>>>>>> b4afa2b (kuch tho kiya)
                 </div>
               )}
             </motion.div>
@@ -528,10 +478,11 @@ const RegisterPage = () => {
                 <button
                   type="submit"
                   disabled={loading || selectedEvents.size === 0}
-                  className={`w-full py-3 rounded-lg text-white font-semibold shadow-lg transition-shadow outline-none ${loading || selectedEvents.size === 0
-                    ? "bg-gray-500 cursor-not-allowed"
-                    : "bg-blue-600 hover:shadow-blue-500/30"
-                    }`}
+                  className={`w-full py-3 rounded-lg text-white font-semibold shadow-lg transition-shadow outline-none ${
+                    loading || selectedEvents.size === 0
+                      ? "bg-gray-500 cursor-not-allowed"
+                      : "bg-blue-600 hover:shadow-blue-500/30"
+                  }`}
                 >
                   {loading
                     ? "Registering..."
