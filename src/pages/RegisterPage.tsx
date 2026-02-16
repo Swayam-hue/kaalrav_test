@@ -84,17 +84,17 @@ const RegisterPage = () => {
 
     setLoading(true);
 
-    const { error } = await supabase.from("registrations").insert([
-      {
-        leader_name: leaderName,
-        leader_email: leaderEmail,
-        leader_phone: leaderPhone,
-        college_name: isSmit ? "SMIT" : collegeName,
-        event_id: selectedEvent.id,
-        event_name: selectedEvent.name,
-        team_members: members,
-      },
-    ]);
+    const payload = {
+      leader_name: leaderName,
+      leader_email: leaderEmail,
+      leader_phone: leaderPhone,
+      college_name: isSmit ? "SMIT" : collegeName,
+      event_id: selectedEvent.id,
+      event_name: selectedEvent.name,
+      team_members: members,
+    };
+
+    const { error } = await supabase.from("registrations").insert([payload]);
 
     setLoading(false);
 
