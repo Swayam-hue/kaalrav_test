@@ -6,6 +6,7 @@ import eventsData from "../assets/json/events.json";
 import EventRegisterCard from "@/components/EventRegisterCard";
 import GradientText from "@/components/GradientText";
 import { supabase } from "@/lib/supabase";
+import { sendConfirmationEmail } from "../email";
 
 interface EventType {
   id: number;
@@ -101,6 +102,21 @@ const RegisterPage = () => {
     if (error) {
       alert("Registration failed");
     } else {
+      // Send confirmation email
+      try {
+        await sendConfirmationEmail({
+          name: leaderName,
+          email: leaderEmail,
+          phone: leaderPhone,
+          college: isSmit ? "SMIT" : collegeName,
+          eventName: selectedEvent.name,
+          members: members.map(m => m.trim()).filter(Boolean).join(", "),
+          memberCount: members.map(m => m.trim()).filter(Boolean).length,
+        });
+      } catch (emailErr) {
+        console.error("Email failed:", emailErr);
+      }
+
       alert("Registered Successfully");
       setLeaderName("");
       setLeaderEmail("");
