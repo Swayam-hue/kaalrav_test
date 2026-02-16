@@ -272,7 +272,7 @@ const Home: React.FC = () => {
         </motion.h2>
       </div>
 
-      <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-12 relative">
+      <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-12 relative overflow-hidden">
         <img
           src="/images/HeroImageBottom.png"
           alt="Decorative Element"

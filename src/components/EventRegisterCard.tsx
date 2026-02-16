@@ -6,6 +6,9 @@ type EventRegisterCardProp = {
   minTeamSize: number | null;
   maxTeamSize: number | null;
   selected?: boolean;
+  isFull?: boolean;
+  remainingSlots?: number | null;
+  disabled?: boolean;
   img: string;
   onClick: () => void;
 };
@@ -16,16 +19,23 @@ const EventRegisterCard = ({
   minTeamSize,
   maxTeamSize,
   selected,
+  isFull,
+  remainingSlots,
+  disabled,
   img,
   onClick,
 }: EventRegisterCardProp) => {
   return (
     <div
-      onClick={onClick}
-      className={`border px-5 py-3 rounded-xl cursor-pointer transition relative
-      ${selected
-          ? "border-green-400 bg-green-500/10 shadow-[0_0_15px_rgba(74,222,128,0.4)]"
-          : "border-secondaryText/70 bg-background/80 hover:bg-background/60"
+      onClick={!disabled ? onClick : undefined}
+      className={`border px-5 py-3 rounded-xl transition relative
+      ${disabled
+          ? "border-red-500 bg-red-500/10 shadow-[0_0_15px_rgba(239,68,68,0.4)] cursor-not-allowed"
+          : selected
+            ? isFull
+              ? "border-red-500 bg-red-500/10 shadow-[0_0_15px_rgba(239,68,68,0.4)] cursor-pointer"
+              : "border-green-400 bg-green-500/10 shadow-[0_0_15px_rgba(74,222,128,0.4)] cursor-pointer"
+            : "border-secondaryText/70 bg-background/80 hover:bg-background/60 cursor-pointer"
         }`}
     >
       <img
@@ -43,6 +53,16 @@ const EventRegisterCard = ({
         <Users size={16} />
         {minTeamSize ?? 1} - {maxTeamSize ?? "∞"}
       </div>
+      {(disabled || isFull) && (
+        <p className="absolute bottom-3 right-5 text-red-500 font-bold text-xs bg-red-500/10 px-2 py-1 rounded-md animate-pulse">
+          Slot Full
+        </p>
+      )}
+      {!disabled && !isFull && selected && remainingSlots !== null && remainingSlots !== undefined && (
+        <p className="absolute bottom-3 right-5 text-green-400 font-bold text-xl drop-shadow-[0_0_10px_rgba(74,222,128,0.8)]">
+          {remainingSlots}
+        </p>
+      )}
     </div>
   );
 };
