@@ -16,6 +16,7 @@ interface EventType {
   maxTeamSize?: number | null;
   maxParticipants?: number;
   img: string;
+  price: number;
 }
 
 interface SelectedEventData {
@@ -212,6 +213,12 @@ const RegisterPage = () => {
       setSelectedEvents(new Map());
     }
   };
+
+  // pricing ka code hai
+  const totalPrice = Array.from(selectedEvents.values()).reduce(
+    (sum, { event }) => sum + (event.price || 0),
+    0,
+  );
 
   return (
     <div className="min-h-screen w-full flex justify-center pt-30 md:pt-40 relative">
@@ -447,6 +454,12 @@ const RegisterPage = () => {
             </motion.div>
           )}
         </AnimatePresence>
+
+        {/*price batata hai  */}
+        <div className=" flex gap-5 text-3xl tracking-tighter font-semibold mt-5">
+          <p>Registration Fee : ₹</p>
+          <p>{totalPrice}</p>
+        </div>
 
         {/* Submit Button */}
         <div className="mt-10 h-14 relative">
