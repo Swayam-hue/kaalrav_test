@@ -1,5 +1,6 @@
 [
   {
+    "isFull": 1,
     "img": "/eventsImages/BattleOfBands.png",
     "id": 1,
     "name": "Battle of Bands",
@@ -13,9 +14,11 @@
     "maxTeamSize": 10,
     "POC": "Anirban Deb",
     "Number": 9394879501,
+    "price": 1499,
     "description": "A high-voltage musical showdown where bands compete with electrifying performances to own the stage. From rock to fusion, rhythm meets rivalry in this ultimate clash of sound."
   },
   {
+    "isFull": 1,
     "img": "/eventsImages/FashionShow.png",
     "id": 2,
     "name": "Fashion Show",
@@ -29,9 +32,11 @@
     "maxTeamSize": 2,
     "POC": "Afsa Zafreen Ansari",
     "Number": 9064951567,
+    "price": 599,
     "description": "A glamorous runway event showcasing creativity, confidence, and coordinated themes. Teams of two bring style and storytelling together through fashion and presentation."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/Trifecta.png",
     "id": 3,
     "name": "Trifecta 4.0",
@@ -45,9 +50,11 @@
     "maxTeamSize": 2,
     "POC": "Ojasvi Sharma",
     "Number": 8595605282,
+    "price": 299,
     "description": "A dynamic multi-round competition testing intelligence, creativity, and teamwork. Participants face three exciting challenges designed to push strategy and spontaneity."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/WhereIsMyPassPort.png",
     "id": 4,
     "name": "Where is my Passport?",
@@ -61,9 +68,11 @@
     "maxTeamSize": 3,
     "POC": "Aayudyuti Utpal",
     "Number": 7086317602,
+    "price": 399,
     "description": "A thrilling problem-solving adventure where teams race against time to crack clues, complete tasks, and retrieve the missing passport before it's too late."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/TreasureHunt.png",
     "id": 5,
     "name": "Treasure Hunt",
@@ -77,9 +86,11 @@
     "maxTeamSize": 4,
     "POC": "Pari Agarwal",
     "Number": 8116071817,
+    "price": 399,
     "description": "A campus-wide adventure filled with riddles, hidden clues, and strategic twists. Teams must decode hints and outsmart opponents to discover the final treasure."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/WesternDance.png",
     "id": 6,
     "name": "Western Dance (GROUP)",
@@ -93,9 +104,11 @@
     "maxTeamSize": 10,
     "POC": "Afsa Zafreen Ansari",
     "Number": 9064951567,
+    "price": 599,
     "description": "An energetic group dance competition featuring hip-hop, contemporary, jazz, and freestyle styles. Teams bring powerful choreography and stage presence to impress the judges."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/EasternDance.png",
     "id": 7,
     "name": "Eastern Dance (GROUP)",
@@ -109,9 +122,11 @@
     "maxTeamSize": 10,
     "POC": "Afsa Zafreen Ansari",
     "Number": 9064951567,
+    "price": 599,
     "description": "A vibrant celebration of classical and folk dance traditions. Teams perform culturally rich routines showcasing rhythm, grace, and storytelling."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/RollingFrames.png",
     "id": 8,
     "name": "Rolling Frames",
@@ -125,9 +140,11 @@
     "maxTeamSize": 3,
     "POC": "Isha Das",
     "Number": 8010073278,
+    "price": 299,
     "description": "A creative filmmaking competition where teams produce short films within a given theme or time frame. Storytelling, editing, and cinematography decide the winner."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/BlockBusterBonanza.png",
     "id": 9,
     "name": "Blockbuster Bonanza",
@@ -141,9 +158,11 @@
     "maxTeamSize": 4,
     "POC": "Khushi B. Lohia",
     "Number": 9647408802,
+    "price": 399,
     "description": "A cinematic performance challenge where teams recreate iconic movie scenes with their own twist. Drama, humor, and creativity bring blockbuster moments to life."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/Debate.png",
     "id": 10,
     "name": "Debate",
@@ -157,9 +176,11 @@
     "maxTeamSize": 2,
     "POC": "Brikchana Karki",
     "Number": 8967408943,
+    "price": 299,
     "description": "A structured debate competition where teams argue for and against thought-provoking topics. Logic, clarity, and persuasive communication determine victory."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/FacePainting.png",
     "id": 11,
     "name": "Face Painting",
@@ -173,9 +194,11 @@
     "maxTeamSize": 2,
     "POC": "Jagdeep Kaur",
     "Number": 9770701605,
+    "price": 199,
     "description": "A colorful artistic battle where teams transform faces into living canvases. Creativity, precision, and theme interpretation are key."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/BGMI.png",
     "id": 12,
     "name": "BGMI",
@@ -189,9 +212,12 @@
     "maxTeamSize": 4,
     "POC": "Priyanshu",
     "Number": 9508103597,
+    "price": 0,
+    "note": "Sponsored Event",
     "description": "An intense e-sports tournament where squads battle it out in strategic survival matches. Skill, teamwork, and tactical gameplay define the champions."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/RealCricket.png",
     "id": 13,
     "name": "Real Cricket",
@@ -205,9 +231,13 @@
     "maxTeamSize": 2,
     "POC": "Priyanshu",
     "Number": 9508103597,
+    "price": 0,
+    "note": "Sponsored Event",
     "description": "A fast-paced cricket challenge testing reflexes, coordination, and sportsmanship. Participants compete in exciting mini-match formats."
   },
+
   {
+    "isFull": 0,
     "img": "/eventsImages/WesternDanceSolo.png",
     "id": 14,
     "name": "Western Dance (SOLO)",
@@ -221,9 +251,11 @@
     "maxTeamSize": 1,
     "POC": "Afsa Zafreen Ansari",
     "Number": 9064951567,
+    "price": 299,
     "description": "A solo dance stage where individual performers showcase their unique western dance style, energy, and charisma."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/EasternDanceSolo.png",
     "id": 15,
     "name": "Eastern Dance (SOLO)",
@@ -237,25 +269,29 @@
     "maxTeamSize": 1,
     "POC": "Afsa Zafreen Ansari",
     "Number": 9064951567,
+    "price": 299,
     "description": "A solo performance highlighting traditional grace, expressions, and intricate eastern dance techniques."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/WesternSingingSolo.png",
     "id": 16,
     "name": "Western Singing (SOLO)",
     "category": "Solo",
     "eventType": "Music",
     "date": "2026-02-07",
-    "time": "9:00 AM - 10:00 AM",
+    "time": "9:00 AM - 10:00 PM",
     "venue": "Main Stage",
     "maxParticipants": 10,
     "minTeamSize": 1,
     "maxTeamSize": 1,
     "POC": "Anirban Deb",
     "Number": 9394879501,
+    "price": 299,
     "description": "A solo vocal competition featuring western genres like pop, rock, and indie."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/EasternSingingSolo.png",
     "id": 17,
     "name": "Eastern Singing (SOLO)",
@@ -269,9 +305,11 @@
     "maxTeamSize": 1,
     "POC": "Anirban Deb",
     "Number": 9394879501,
+    "price": 299,
     "description": "A melodious solo singing contest celebrating classical and regional vocal traditions."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/RapBattle.png",
     "id": 18,
     "name": "Rap Battle (SOLO)",
@@ -285,9 +323,11 @@
     "maxTeamSize": 1,
     "POC": "Adrij Paul",
     "Number": 9609919536,
+    "price": 199,
     "description": "A high-energy lyrical face-off showcasing flow, rhythm, and freestyle creativity."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/Cosplay.png",
     "id": 19,
     "name": "Cosplay",
@@ -301,9 +341,11 @@
     "maxTeamSize": 1,
     "POC": "Afsa Zafreen Ansari",
     "Number": 9064951567,
+    "price": 199,
     "description": "A creative character showcase where participants transform into fictional icons."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/Photography.png",
     "id": 20,
     "name": "Photography (SOLO)",
@@ -317,9 +359,11 @@
     "maxTeamSize": 1,
     "POC": "Shahid Irfan Hussain",
     "Number": 9954618183,
+    "price": 199,
     "description": "A visual storytelling competition capturing compelling photographs."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/SpellOQuest.png",
     "id": 21,
     "name": "Spell O Quest",
@@ -333,9 +377,11 @@
     "maxTeamSize": 1,
     "POC": "Brikchana Karki",
     "Number": 8967408943,
+    "price": 199,
     "description": "A fast-paced spelling competition testing vocabulary and pronunciation."
   },
   {
+    "isFull": 0,
     "img": "/eventsImages/MrandMrs.png",
     "id": 22,
     "name": "Mr & Ms Kaalrav",
@@ -347,6 +393,7 @@
     "genderLimits": { "boys": 7, "girls": 7 },
     "POC": "Afsa Zafreen Ansari",
     "Number": 9064951567,
+    "price": 599,
     "description": "A personality and talent contest celebrating confidence, intellect, style, and stage presence."
   }
 ]
