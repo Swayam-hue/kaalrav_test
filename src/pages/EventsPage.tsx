@@ -280,7 +280,6 @@ const EventsPage = () => {
                 </div>
               </AnimatedContent>
             </div>
-<<<<<<< HEAD
             {(() => {
               const currentCount = allEventCounts[selectedEvent.id] || 0;
               const isEventFull = selectedEvent.maxParticipants
@@ -306,15 +305,6 @@ const EventsPage = () => {
                 </Link>
               );
             })()}
-=======
-
-            <Link
-              to={`/register?eventId=${selectedEvent.id}`}
-              className="bg-secondaryText text-sm font-bold absolute bottom-10 right-10 px-5 py-2 rounded-full "
-            >
-              Register Now
-            </Link>
->>>>>>> b4afa2b (kuch tho kiya)
           </div>
         )}
       </Modal>
