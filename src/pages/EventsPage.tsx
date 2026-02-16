@@ -5,6 +5,8 @@ import { useState } from "react";
 import { Phone, User, Clock, Calendar } from "lucide-react";
 import { Link } from "react-router-dom";
 import eventsData from "../assets/json/events.json";
+import { useEffect } from "react";
+import { supabase } from "@/lib/supabase";
 
 interface EventType {
   id: number;
@@ -12,6 +14,7 @@ interface EventType {
   eventType: string;
   minTeamSize?: number;
   maxTeamSize?: number | null;
+  maxParticipants?: number; // Added maxParticipants
   POC: string;
   Number: number;
   description: string;
@@ -24,6 +27,28 @@ interface EventType {
 
 const EventsPage = () => {
   const [selectedEvent, setSelectedEvent] = useState<EventType | null>(null);
+  const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>({});
+
+  // Fetch ALL registration counts on mount
+  useEffect(() => {
+    const fetchAllCounts = async () => {
+      const { data, error } = await supabase
+        .from("registrations")
+        .select("event_id");
+
+      if (error) {
+        console.error("Error fetching all registrations:", error);
+      } else if (data) {
+        const counts: Record<number, number> = {};
+        data.forEach((r) => {
+          counts[r.event_id] = (counts[r.event_id] || 0) + 1;
+        });
+        setAllEventCounts(counts);
+      }
+    };
+
+    fetchAllCounts();
+  }, []);
 
   const openModal = (event: EventType) => {
     setSelectedEvent(event);
@@ -220,12 +245,25 @@ const EventsPage = () => {
                 </div>
               </AnimatedContent>
             </div>
-            <Link
-              to={`/register?eventId=${selectedEvent.id}`}
-              className="bg-secondaryText text-sm font-bold absolute bottom-10 right-10 px-5 py-2 rounded-full "
-            >
-              Register Now
-            </Link>
+            {(() => {
+              const currentCount = allEventCounts[selectedEvent.id] || 0;
+              const isEventFull = selectedEvent.maxParticipants ? currentCount >= (selectedEvent.maxParticipants - 1) : false;
+
+              return (
+                <Link
+                  to={!isEventFull ? `/register?eventId=${selectedEvent.id}` : "#"}
+                  className={`text-sm font-bold absolute bottom-10 right-10 px-5 py-2 rounded-full transition-all
+                  ${isEventFull
+                      ? "bg-red-500/20 text-red-500 cursor-not-allowed border border-red-500/50"
+                      : "bg-secondaryText text-primaryText hover:bg-secondaryText/80"}`}
+                  onClick={(e) => {
+                    if (isEventFull) e.preventDefault();
+                  }}
+                >
+                  {isEventFull ? "Slots Full" : "Register Now"}
+                </Link>
+              );
+            })()}
           </div>
         )}
       </Modal>
