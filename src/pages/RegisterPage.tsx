@@ -49,7 +49,7 @@ const MerchBanner = ({ large = false }: { large?: boolean }) => (
       transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
     >
       <span>🛍️</span>
-      Kaalrav official Merchandise will be releasing from 18th February!
+      Kaalrav Official Merchandise releases on 18th February!
     </motion.div>
   </motion.div>
 );
