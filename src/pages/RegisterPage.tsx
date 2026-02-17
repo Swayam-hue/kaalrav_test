@@ -261,11 +261,11 @@ const RegisterPage = () => {
     <div className="min-h-screen w-full flex justify-center pt-30 md:pt-40 relative">
       {/* decoration images */}
       <img
-        src="/images/CornerAsset.png"
+        src="/images/CornerAsset.webp"
         className="absolute size-80 rotate-90 bottom-0 left-0 pointer-events-none opacity-50"
       />
       <img
-        src="/images/CornerAsset.png"
+        src="/images/CornerAsset.webp"
         className="absolute size-80 rotate-270 top-0 right-0 pointer-events-none opacity-50"
       />
 
