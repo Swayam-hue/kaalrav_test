@@ -257,6 +257,7 @@ const EventsPage = () => {
               </AnimatedContent>
 
               {/* pricing */}
+              {/* pricing */}
               <AnimatedContent
                 distance={50}
                 direction="horizontal"
@@ -279,32 +280,33 @@ const EventsPage = () => {
                   </div>
                 </div>
               </AnimatedContent>
-            </div>
-            {(() => {
-              const currentCount = allEventCounts[selectedEvent.id] || 0;
-              const isEventFull = selectedEvent.maxParticipants
-                ? currentCount >= selectedEvent.maxParticipants - 1
-                : false;
 
-              return (
-                <Link
-                  to={
-                    !isEventFull ? `/register?eventId=${selectedEvent.id}` : "#"
-                  }
-                  className={`text-sm font-bold absolute bottom-10 right-10 px-5 py-2 rounded-full transition-all
-                  ${
-                    isEventFull
-                      ? "bg-red-500/20 text-red-500 cursor-not-allowed border border-red-500/50"
-                      : "bg-secondaryText text-primaryText hover:bg-secondaryText/80"
-                  }`}
-                  onClick={(e) => {
-                    if (isEventFull) e.preventDefault();
-                  }}
-                >
-                  {isEventFull ? "Slots Full" : "Register Now"}
-                </Link>
-              );
-            })()}
+              {/* Register Button - Moved into flow */}
+              {(() => {
+                const currentCount = allEventCounts[selectedEvent.id] || 0;
+                const isEventFull = selectedEvent.maxParticipants
+                  ? currentCount >= selectedEvent.maxParticipants - 1
+                  : false;
+
+                return (
+                  <Link
+                    to={
+                      !isEventFull ? `/register?eventId=${selectedEvent.id}` : "#"
+                    }
+                    className={`text-sm font-bold block w-fit mt-8 ml-auto px-5 py-2 rounded-full transition-all
+                  ${isEventFull
+                        ? "bg-red-500/20 text-red-500 cursor-not-allowed border border-red-500/50"
+                        : "bg-secondaryText text-primaryText hover:bg-secondaryText/80"
+                      }`}
+                    onClick={(e) => {
+                      if (isEventFull) e.preventDefault();
+                    }}
+                  >
+                    {isEventFull ? "Slots Full" : "Register Now"}
+                  </Link>
+                );
+              })()}
+            </div>
           </div>
         )}
       </Modal>
