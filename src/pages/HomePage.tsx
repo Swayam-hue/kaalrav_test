@@ -294,8 +294,7 @@ const Home: React.FC = () => {
           />
           <div
             onMouseEnter={() => {
-              console.log("momos");
-              console.log("momos");
+              console.log("deewaarein neele rang se sajaau");
             }}
           >
             <Card image={artistReveal} reveal={isRevealed} />
