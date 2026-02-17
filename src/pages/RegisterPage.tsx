@@ -207,6 +207,7 @@ const RegisterPage = () => {
         event_id: event.id,
         event_name: event.name,
         team_members: members,
+        total_fees: totalPrice,
       }),
     );
 
@@ -538,8 +539,8 @@ const RegisterPage = () => {
                   type="submit"
                   disabled={loading || selectedEvents.size === 0}
                   className={`w-full py-3 rounded-lg text-white font-semibold shadow-lg transition-shadow outline-none ${loading || selectedEvents.size === 0
-                      ? "bg-gray-500 cursor-not-allowed"
-                      : "bg-blue-600 hover:shadow-blue-500/30"
+                    ? "bg-gray-500 cursor-not-allowed"
+                    : "bg-blue-600 hover:shadow-blue-500/30"
                     }`}
                 >
                   {loading
