@@ -5,7 +5,6 @@ import ScrambleScroll from "@/components/ui/scramble-scroll"
 import { ParallaxScroll } from "@/components/ui/parallaxScroll";
 import GradientText from "../components/GradientText";
 import GradientText2 from "@/components/GradientText2";
-import footerBg from "../assets/footer_bg_3.jpeg";
 import Card from "@/components/ui/card";
 import { Button } from "@/components/ui/stateful_button";
 import AmbientLight from "@/components/AmbientLight";
