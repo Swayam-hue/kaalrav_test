@@ -1,7 +1,7 @@
 "use client";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, Info } from "lucide-react";
 import { useEffect, useState, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
 
@@ -188,6 +188,29 @@ const Navbar = () => {
     };
   }, [isMobileMenuOpen]);
 
+  // Info Button Logic
+  const [isInfoOpen, setIsInfoOpen] = useState(false);
+  const infoDropdownRef = useRef<HTMLDivElement>(null);
+  const infoButtonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const handleClickOutsideInfo = (event: MouseEvent) => {
+      if (
+        isInfoOpen &&
+        infoDropdownRef.current &&
+        !infoDropdownRef.current.contains(event.target as Node) &&
+        !infoButtonRef.current?.contains(event.target as Node)
+      ) {
+        setIsInfoOpen(false);
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutsideInfo);
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutsideInfo);
+    };
+  }, [isInfoOpen]);
+
   return (
     <>
       <nav className="hidden lg:flex fixed top-0 left-0 w-full z-50 justify-center transition-all duration-300">
@@ -352,6 +375,49 @@ const Navbar = () => {
           </AnimatePresence>
         </>,
         document.getElementById("mobile-nav-portal") || document.body
+      )}
+
+      {/* Info Floating Button (Home Page Only) */}
+      {location.pathname === "/" && createPortal(
+        <div className="fixed z-[60] top-20 right-4 lg:top-6 lg:right-10">
+          <div className="relative">
+            <motion.button
+              ref={infoButtonRef}
+              onClick={() => setIsInfoOpen(!isInfoOpen)}
+              className="p-3 lg:p-2.5 text-white rounded-full border border-white/10 hover:bg-white/10 transition-colors shadow-lg backdrop-blur-md"
+              style={{
+                background: "linear-gradient(135deg, rgba(255, 180, 180, 0.4) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%), rgba(80, 0, 0, 0.25)",
+              }}
+              animate={{ scale: [1, 1.1, 1] }}
+              transition={{
+                duration: 2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            >
+              {isInfoOpen ? <X size={24} /> : <Info size={24} />}
+            </motion.button>
+
+            <AnimatePresence>
+              {isInfoOpen && (
+                <motion.div
+                  ref={infoDropdownRef}
+                  initial={{ opacity: 0, scale: 0.9, y: 10 }}
+                  animate={{ opacity: 1, scale: 1, y: 0 }}
+                  exit={{ opacity: 0, scale: 0.9, y: 10 }}
+                  transition={{ duration: 0.2 }}
+                  className="absolute right-0 mt-2 w-54 p-3 text-xs rounded-xl border border-white/10 text-white text-center shadow-xl backdrop-blur-md bg-black/40"
+                  style={{
+                    background: "rgba(30, 30, 35, 0.6)",
+                  }}
+                >
+                  Kaalrav Official Merchandise will be releasing from 18th February!
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>,
+        document.body
       )}
     </>
   );
