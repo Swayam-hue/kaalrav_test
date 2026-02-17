@@ -20,10 +20,16 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
 
     if (isOpen) {
       window.addEventListener("keydown", handleEsc);
+      // Lock scroll on both body and html for robustness
+      document.body.classList.add("no-scroll");
+      document.documentElement.classList.add("no-scroll");
     }
 
     return () => {
       window.removeEventListener("keydown", handleEsc);
+      // Unlock scroll
+      document.body.classList.remove("no-scroll");
+      document.documentElement.classList.remove("no-scroll");
     };
   }, [isOpen, onClose]);
 
