@@ -293,7 +293,7 @@ const Home: React.FC = () => {
             imageScale={1}
           />
           <div
-            onMouseEnter={() => {
+            onClick={() => {
               console.log("deewaarein neele rang se sajaau");
             }}
           >
