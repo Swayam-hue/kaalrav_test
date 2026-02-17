@@ -11,7 +11,7 @@ import AmbientLight from "@/components/AmbientLight";
 import CircularGallery from "@/components/ui/circularGallery";
 import Countdown from "@/components/Countdown";
 
-import artistReveal from '../assets/artistReveal.png';
+import artistReveal from '../assets/artistReveal.webp';
 import img1 from '../assets/gallery/177A0796.JPG';
 import img2 from '../assets/gallery/IMG_1819.JPG';
 import img3 from '../assets/gallery/177A0699.JPG';
@@ -273,7 +273,7 @@ const Home: React.FC = () => {
 
       <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-12 relative overflow-hidden">
         <img
-          src="/images/HeroImageBottom.png"
+          src="/images/HeroImageBottom.webp"
           alt="Decorative Element"
           className="absolute left-0 top-1/2 -translate-y-1/2 w-[300px] md:w-[500px] -translate-x-[50%] opacity-80 pointer-events-none z-0"
           style={{ filter: "drop-shadow(0 0 20px rgba(34, 211, 238, 0.4))" }}
