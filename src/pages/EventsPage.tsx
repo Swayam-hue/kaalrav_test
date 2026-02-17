@@ -114,7 +114,7 @@ const EventsPage = () => {
       {/* Modal wala section */}
       <Modal isOpen={!!selectedEvent} onClose={() => setSelectedEvent(null)}>
         {selectedEvent && (
-          <div className=" flex flex-col md:flex-row z-150">
+          <div className=" flex flex-col md:flex-row z-[150]">
             {/* image section */}
             <div className="flex-1 bg-secondaryText/20 rounded-xl">
               <img
@@ -124,188 +124,192 @@ const EventsPage = () => {
               />
             </div>
             {/* text section */}
-            <div className=" flex-1 text-primaryText p-10">
-              {/* main title */}
-              <AnimatedContent
-                distance={50}
-                direction="vertical"
-                reverse={false}
-                duration={0.8}
-                ease="power3.out"
-                initialOpacity={0}
-                animateOpacity
-                scale={1}
-                threshold={0.05}
-                delay={0.1}
-              >
-                <p className="font-bold text-3xl tracking-tighter mb-2">
-                  {selectedEvent.name}
-                </p>
+            <div className="flex-1 text-primaryText relative flex flex-col h-full overflow-hidden">
 
-                {/* time and date */}
+              {/* Scrollable Content */}
+              <div className="flex-1 overflow-y-auto p-5 md:p-10 custom-scrollbar">
+                {/* main title */}
+                <AnimatedContent
+                  distance={50}
+                  direction="vertical"
+                  reverse={false}
+                  duration={0.8}
+                  ease="power3.out"
+                  initialOpacity={0}
+                  animateOpacity
+                  scale={1}
+                  threshold={0.05}
+                  delay={0.1}
+                >
+                  <p className="font-bold text-2xl md:text-3xl tracking-tighter mb-2 break-words">
+                    {selectedEvent.name}
+                  </p>
 
-                <div className="flex gap-5 mb-2 text-sm">
-                  <div className="flex gap-2 items-center ">
-                    <Calendar size={16} />
-                    <p>{selectedEvent.date}</p>
+                  {/* time and date */}
+                  <div className="flex flex-wrap gap-x-5 gap-y-2 mb-2 text-sm z-10 relative">
+                    <div className="flex gap-2 items-center">
+                      <Calendar size={16} />
+                      <p>{selectedEvent.date}</p>
+                    </div>
+                    <div className="flex gap-2 items-center">
+                      <Clock size={16} />
+                      <p>{selectedEvent.time}</p>
+                    </div>
                   </div>
-                  <div className="flex gap-2 items-center ">
-                    <Clock size={16} />
-                    <p>{selectedEvent.time}</p>
+
+                  <p className="mb-2 tracking-tight text-sm text-secondaryText/60">
+                    {selectedEvent.description}
+                  </p>
+                </AnimatedContent>
+
+                {/* Venue */}
+                <AnimatedContent
+                  distance={50}
+                  direction="horizontal"
+                  reverse={false}
+                  duration={0.8}
+                  ease="power3.out"
+                  initialOpacity={0}
+                  animateOpacity
+                  scale={1}
+                  threshold={0.05}
+                  delay={0.1}
+                >
+                  <div className=" flex items-center gap-5 mb-2">
+                    <MapPin size={18} />
+                    <div className="">
+                      <p>Venue</p>
+                      <p className="text-sm text-secondaryText">
+                        {selectedEvent.venue}
+                      </p>
+                    </div>
                   </div>
-                </div>
+                </AnimatedContent>
 
-                <p className="mb-2 tracking-tight text-sm text-secondaryText/60">
-                  {selectedEvent.description}
-                </p>
-              </AnimatedContent>
-
-              {/* Venue */}
-              <AnimatedContent
-                distance={50}
-                direction="horizontal"
-                reverse={false}
-                duration={0.8}
-                ease="power3.out"
-                initialOpacity={0}
-                animateOpacity
-                scale={1}
-                threshold={0.05}
-                delay={0.1}
-              >
-                <div className=" flex items-center gap-5 mb-2">
-                  <MapPin size={18} />
-                  <div className="">
-                    <p>Venue</p>
-                    <p className="text-sm text-secondaryText">
-                      {selectedEvent.venue}
-                    </p>
+                {/* Min Team Size */}
+                <AnimatedContent
+                  distance={50}
+                  direction="horizontal"
+                  reverse={false}
+                  duration={0.8}
+                  ease="power3.out"
+                  initialOpacity={0}
+                  animateOpacity
+                  scale={1}
+                  threshold={0.05}
+                  delay={0.2}
+                >
+                  <div className=" flex items-center gap-5 mb-2 tracking-tighter">
+                    <Users size={18} />
+                    <div className="">
+                      <p>Team Size</p>
+                      <p className="text-sm text-secondaryText">
+                        {selectedEvent.minTeamSize} - {selectedEvent.maxTeamSize}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </AnimatedContent>
+                </AnimatedContent>
 
-              {/* Min Team Size */}
-              <AnimatedContent
-                distance={50}
-                direction="horizontal"
-                reverse={false}
-                duration={0.8}
-                ease="power3.out"
-                initialOpacity={0}
-                animateOpacity
-                scale={1}
-                threshold={0.05}
-                delay={0.2}
-              >
-                <div className=" flex items-center gap-5 mb-2 tracking-tighter">
-                  <Users size={18} />
-                  <div className="">
-                    <p>Team Size</p>
-                    <p className="text-sm text-secondaryText">
-                      {selectedEvent.minTeamSize} - {selectedEvent.maxTeamSize}
-                    </p>
+                {/* Person Of Contact */}
+                <AnimatedContent
+                  distance={50}
+                  direction="horizontal"
+                  reverse={false}
+                  duration={0.8}
+                  ease="power3.out"
+                  initialOpacity={0}
+                  animateOpacity
+                  scale={1}
+                  threshold={0.05}
+                  delay={0.3}
+                >
+                  <div className=" flex items-center gap-5 mb-2">
+                    <User size={18} />
+                    <div className="">
+                      <p>POC</p>
+                      <p className="text-sm text-secondaryText">
+                        {selectedEvent.POC}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </AnimatedContent>
+                </AnimatedContent>
 
-              {/* Person Of Contact */}
-              <AnimatedContent
-                distance={50}
-                direction="horizontal"
-                reverse={false}
-                duration={0.8}
-                ease="power3.out"
-                initialOpacity={0}
-                animateOpacity
-                scale={1}
-                threshold={0.05}
-                delay={0.3}
-              >
-                <div className=" flex items-center gap-5 mb-2">
-                  <User size={18} />
-                  <div className="">
-                    <p>POC</p>
-                    <p className="text-sm text-secondaryText">
-                      {selectedEvent.POC}
-                    </p>
+                {/* contact ka phjone */}
+                <AnimatedContent
+                  distance={50}
+                  direction="horizontal"
+                  reverse={false}
+                  duration={0.8}
+                  ease="power3.out"
+                  initialOpacity={0}
+                  animateOpacity
+                  scale={1}
+                  threshold={0.05}
+                  delay={0.4}
+                >
+                  <div className=" flex items-center gap-5 mb-2">
+                    <Phone size={18} />{" "}
+                    <div className="">
+                      <p>Phone</p>
+                      <p className="text-sm text-secondaryText">
+                        {selectedEvent.Number}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </AnimatedContent>
+                </AnimatedContent>
 
-              {/* contact ka phjone */}
-              <AnimatedContent
-                distance={50}
-                direction="horizontal"
-                reverse={false}
-                duration={0.8}
-                ease="power3.out"
-                initialOpacity={0}
-                animateOpacity
-                scale={1}
-                threshold={0.05}
-                delay={0.4}
-              >
-                <div className=" flex items-center gap-5 mb-2">
-                  <Phone size={18} />{" "}
-                  <div className="">
-                    <p>Phone</p>
-                    <p className="text-sm text-secondaryText">
-                      {selectedEvent.Number}
-                    </p>
+                {/* pricing */}
+                <AnimatedContent
+                  distance={50}
+                  direction="horizontal"
+                  reverse={false}
+                  duration={0.8}
+                  ease="power3.out"
+                  initialOpacity={0}
+                  animateOpacity
+                  scale={1}
+                  threshold={0.06}
+                  delay={0.4}
+                >
+                  <div className=" flex items-center gap-5 mb-2">
+                    <IndianRupee size={18} />{" "}
+                    <div className="">
+                      <p>Registration Fee</p>
+                      <p className="text-sm text-secondaryText">
+                        {selectedEvent.price}
+                      </p>
+                    </div>
                   </div>
-                </div>
-              </AnimatedContent>
+                </AnimatedContent>
+              </div>
 
-              {/* pricing */}
-              {/* pricing */}
-              <AnimatedContent
-                distance={50}
-                direction="horizontal"
-                reverse={false}
-                duration={0.8}
-                ease="power3.out"
-                initialOpacity={0}
-                animateOpacity
-                scale={1}
-                threshold={0.06}
-                delay={0.4}
-              >
-                <div className=" flex items-center gap-5 mb-2">
-                  <IndianRupee size={18} />{" "}
-                  <div className="">
-                    <p>Registration Fee</p>
-                    <p className="text-sm text-secondaryText">
-                      {selectedEvent.price}
-                    </p>
-                  </div>
-                </div>
-              </AnimatedContent>
+              {/* Static Footer (Register Button) */}
+              <div className="p-4 md:p-6 border-t border-white/10 bg-black/20 backdrop-blur-sm mt-auto">
+                {(() => {
+                  const currentCount = allEventCounts[selectedEvent.id] || 0;
+                  const isEventFull = selectedEvent.maxParticipants
+                    ? currentCount >= selectedEvent.maxParticipants - 1
+                    : false;
 
-              {/* Register Button - Moved into flow */}
-              {(() => {
-                const currentCount = allEventCounts[selectedEvent.id] || 0;
-                const isEventFull = selectedEvent.maxParticipants
-                  ? currentCount >= selectedEvent.maxParticipants - 1
-                  : false;
-
-                return (
-                  <Link
-                    to={
-                      !isEventFull ? `/register?eventId=${selectedEvent.id}` : "#"
-                    }
-                    className={`text-sm font-bold block w-fit mt-8 ml-auto px-5 py-2 rounded-full transition-all
-                  ${isEventFull
-                        ? "bg-red-500/20 text-red-500 cursor-not-allowed border border-red-500/50"
-                        : "bg-secondaryText text-primaryText hover:bg-secondaryText/80"
-                      }`}
-                    onClick={(e) => {
-                      if (isEventFull) e.preventDefault();
-                    }}
-                  >
-                    {isEventFull ? "Slots Full" : "Register Now"}
-                  </Link>
-                );
-              })()}
+                  return (
+                    <Link
+                      to={
+                        !isEventFull ? `/register?eventId=${selectedEvent.id}` : "#"
+                      }
+                      className={`text-sm font-bold block w-full text-center px-5 py-3 rounded-full transition-all
+                    ${isEventFull
+                          ? "bg-red-500/20 text-red-500 cursor-not-allowed border border-red-500/50"
+                          : "bg-[#3B82F6] hover:bg-[#2563EB] text-white shadow-lg shadow-blue-500/30 hover:shadow-blue-600/40"
+                        }`}
+                      onClick={(e) => {
+                        if (isEventFull) e.preventDefault();
+                      }}
+                    >
+                      {isEventFull ? "Slots Full" : "Register Now"}
+                    </Link>
+                  );
+                })()}
+              </div>
             </div>
           </div>
         )}
