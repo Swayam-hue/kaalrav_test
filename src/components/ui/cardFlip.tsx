@@ -36,6 +36,8 @@ const Card: React.FC<CardProps> = ({
   descriptionSize = "1em",
   descriptionPosition = "top"
 }) => {
+  const [isFlipped, setIsFlipped] = React.useState(false);
+
   return (
     <StyledWrapper
       width={width}
@@ -46,7 +48,10 @@ const Card: React.FC<CardProps> = ({
       descriptionSize={descriptionSize}
       descriptionPosition={descriptionPosition}
     >
-      <div className="flip-card">
+      <div
+        className={`flip-card ${isFlipped ? 'flipped' : ''}`}
+        onClick={() => setIsFlipped(!isFlipped)}
+      >
         <div className="flip-card-inner">
           <div className="flip-card-front" style={{ backgroundImage: image ? `url(${image})` : 'none', backgroundSize: 'cover', backgroundPosition: 'center' }}>
             <div className="front-content">
@@ -86,6 +91,7 @@ const StyledWrapper = styled.div<{
     height: ${props => props.height};
     perspective: 1000px;
     font-family: sans-serif;
+    cursor: pointer;
   }
 
   .title {
@@ -124,7 +130,13 @@ const StyledWrapper = styled.div<{
     transform-style: preserve-3d;
   }
 
-  .flip-card:hover .flip-card-inner {
+  @media (hover: hover) {
+    .flip-card:hover .flip-card-inner {
+      transform: rotate(180deg) rotateX(180deg);
+    }
+  }
+
+  .flip-card.flipped .flip-card-inner {
     transform: rotate(180deg) rotateX(180deg);
   }
 

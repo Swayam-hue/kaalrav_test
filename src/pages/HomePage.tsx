@@ -279,7 +279,7 @@ const Home: React.FC = () => {
           style={{ filter: "drop-shadow(0 0 20px rgba(34, 211, 238, 0.4))" }}
         />
         <img
-          src="/images/HeroImageTop.png"
+          src="/images/HeroImageTop.webp"
           alt="Decorative Element Top"
           className="absolute right-0 top-0 -translate-y-[40%] w-[200px] md:w-[300px] translate-x-[30%] opacity-80 pointer-events-none z-0"
         />
