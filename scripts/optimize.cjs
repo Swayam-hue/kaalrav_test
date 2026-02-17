@@ -18,6 +18,7 @@ const optimizeImage = async (filePath) => {
 
     try {
         await sharp(filePath)
+            .resize({ width: 500, withoutEnlargement: true })
             .webp({ quality: 80 })
             .toFile(output);
         console.log(`Optimized ${filePath}`);
@@ -83,11 +84,7 @@ const run = async () => {
 
     // Specific targets from plan
     const targets = [
-        { file: 'public/images/Chakri.png', type: 'image' },
-        { file: 'public/images/HeroImageBottom.png', type: 'image' },
-        { file: 'src/assets/artistReveal.png', type: 'image' },
-        { file: 'public/videos/homepage_1.mp4', type: 'video' },
-        { file: 'public/videos/homepage_vid_2.mp4', type: 'video' }
+        { file: 'src/assets/profile', type: 'dir_images' }
     ];
 
     for (const t of targets) {
@@ -95,6 +92,7 @@ const run = async () => {
         if (fs.existsSync(fullPath)) {
             if (t.type === 'image') await optimizeImage(fullPath);
             if (t.type === 'video') await optimizeVideo(fullPath);
+            if (t.type === 'dir_images') await walk(fullPath, 'image');
         } else {
             console.warn(`File not found: ${t.file}`);
         }
