@@ -9,15 +9,6 @@ import kraftonLogo from "../assets/krafton_sponsor_nxzhmv.webp";
 import FloatingLanterns from "../components/FloatingLanterns";
 import TwinklingStars from "../components/TwinklingStars";
 
-const sponsors = [
-  { id: 1, name: "Sponsor 1", logo: "/sponsors/1.png" },
-  { id: 2, name: "Sponsor 2", logo: "/sponsors/2.png" },
-  { id: 3, name: "Sponsor 3", logo: "/sponsors/3.png" },
-  { id: 4, name: "Sponsor 4", logo: "/sponsors/4.png" },
-  { id: 5, name: "Sponsor 5", logo: "/sponsors/5.png" },
-  { id: 6, name: "Sponsor 6", logo: "/sponsors/6.png" },
-];
-
 const previousSponsors = [
   { id: 11, name: "Coca-Cola", logo: cocaColaLogo, link: "https://www.coca-cola.com/in/en" },
   { id: 12, name: "KRAFTON India Esports", logo: kraftonLogo, link: "https://krafton.in/" },
@@ -169,27 +160,13 @@ const Sponsors = () => {
             : "translate-y-8 opacity-0"
             }`}
         >
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
-            {sponsors.map((sponsor, index) => {
-              // Calculate column index (0, 1, or 2) for lg screens
-              const colIndex = index % 3;
-              // Parallax offset: different speed per column
-              // col 0: slower, col 1: medium, col 2: faster
-              const parallaxOffset = -scrollY * (0.05 + colIndex * 0.03);
-
-              return (
-                <div
-                  key={sponsor.id}
-                  style={{ transform: !isMobile ? `translate3d(0, ${parallaxOffset}px, 0)` : undefined }}
-                  className="will-change-transform"
-                >
-                  <SponsorCard
-                    name={sponsor.name}
-                    logo={sponsor.logo}
-                  />
-                </div>
-              );
-            })}
+          <div className="flex flex-col items-center justify-center py-20">
+            <h2 className="text-3xl font-bold text-primaryText text-center tracking-[0.2em] md:tracking-[0.3em] uppercase opacity-80 animate-pulse drop-shadow-[0_0_15px_rgba(255,215,0,0.5)]">
+              New Sponsors
+            </h2>
+            <h2 className="text-xl md:text-2xl mt-4 font-semibold text-secondaryText text-center tracking-widest uppercase opacity-60">
+              will be revealed soon
+            </h2>
           </div>
         </div>
       </section>
