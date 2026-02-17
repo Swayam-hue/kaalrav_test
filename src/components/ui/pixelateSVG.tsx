@@ -12,7 +12,7 @@ export default function PixelateSvgFilter({
     const radius = Math.floor(safeSize / 2);
 
     return (
-        <svg className="absolute inset-0 pointer-events-none" style={{ position: 'absolute', width: 0, height: 0 }}>
+        <svg className="absolute inset-0 pointer-events-none" style={{ position: 'absolute', width: '100%', height: '100%', display: 'block' }}>
             <defs>
                 <filter id={id} x="-20%" y="-20%" width="140%" height="140%">
                     <feFlood x={radius} y={radius} width="1" height="1" />
