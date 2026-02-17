@@ -257,6 +257,41 @@ const RegisterPage = () => {
     0,
   );
 
+  // Toggle to control registration availability
+  const REGISTRATION_OPEN = false;
+
+  if (!REGISTRATION_OPEN) {
+    return (
+      <div className="min-h-screen w-full flex flex-col justify-center items-center relative overflow-hidden text-center px-4">
+        {/* decoration images */}
+        <img
+          src="/images/CornerAsset.webp"
+          className="absolute size-80 rotate-90 bottom-0 left-0 pointer-events-none opacity-50"
+          alt="decoration"
+        />
+        <img
+          src="/images/CornerAsset.webp"
+          className="absolute size-80 rotate-270 top-0 right-0 pointer-events-none opacity-50"
+          alt="decoration"
+        />
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8 }}
+          className="z-10 max-w-2xl"
+        >
+          <h2 className="text-4xl md:text-6xl font-bold mb-6 text-white">
+            Registration will start <GradientText>soon!</GradientText>
+          </h2>
+          <p className="text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
+            until then you can find <span className="text-pink-400 font-medium">easter eggs</span> on our site, you might unlock a hidden artist 😉
+          </p>
+        </motion.div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen w-full flex justify-center pt-30 md:pt-40 relative">
       {/* decoration images */}
