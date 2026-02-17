@@ -55,7 +55,7 @@ export default function Modal({ isOpen, onClose, children }: ModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ type: "spring", damping: 25, stiffness: 300, duration: 0.2 }}
-            className={`relative w-[90%] md:w-4xl h-[85vh] md:h-[70%] overflow-y-auto border-2 border-muted-foreground bg-background/95 rounded-2xl shadow-xl flex pointer-events-auto`}
+            className={`relative w-[90%] md:w-4xl h-[85vh] md:h-[70%] overflow-hidden border-2 border-muted-foreground bg-background/95 rounded-2xl shadow-xl flex pointer-events-auto`}
           >
             {children}
             <button
