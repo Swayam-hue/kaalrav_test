@@ -152,8 +152,7 @@ const TeamPage = () => {
               title="Sristy Paul"
               description={
                 <>
-                  Hello. <br />
-                  Sristy is here.
+                  Ayeee keede, zyada bak bak kiya nah....💢
                 </>
               }
               image={SristyP}

@@ -9,8 +9,28 @@ import TeamPage from "./pages/TeamPage";
 import RegisterPage from "./pages/RegisterPage";
 import Footer from "./components/footer"
 import NotFoundPage from "./pages/NotFoundPage";
+import Loader from "./components/Loader";
+import { useState, useEffect } from "react";
 
 function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 2500);
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-black">
+        <Loader />
+      </div>
+    );
+  }
+
   return (
     <>
       <ScrollToTop />
