@@ -177,7 +177,7 @@ const Home: React.FC = () => {
                 With high-energy events such as dance competitions, solo singing, beatboxing, rapping, battle of bands, street plays, e-sports tournaments, hackathons, and fashion shows, Kaalrav has evolved into a melting pot of art, passion, and youthful spirit.
               </p>
               <p>
-                Every edition of Kaalrav is centered around a unique theme that defines the festival's ambiance. In 2025, <b style={{ color: "#ec812aff" }}>"Bollywood Extravaganza"</b> celebrated the magic of Indian cinema with electrifying performances by Msonic and Twin Strings.
+                Every edition of Kaalrav is centered around a unique theme that defines the festival's ambiance. In 2025, <b style={{ color: "#ec812aff" }}>"Around the World"</b> celebrated the diversity of cultures across the globe with electrifying performances by Varun Jain, Alo The Band and Anurag Halder.
               </p>
               <p>
                 Looking ahead, Kaalrav 2026 will embrace the theme <GradientText>"Echoes of Asia"</GradientText>, promising an immersive celebration of Asian cultures and traditions. Over the years, the festival has hosted some of the biggest names in entertainment, including Ricky Kej (3x Grammy Winner), Twin Strings, Mantra, Euphoria, Naalayak, The Local Train, Ritviz, Julia Bliss, and Shirley Setia, along with comedians like Biswa Kalyan Rath, Rajat Chauhan, and Ashish Solanki.
@@ -215,7 +215,7 @@ const Home: React.FC = () => {
             <span className="stats-label">Footfall</span>
           </div>
           <div className="stats-item">
-            <span className="stats-number"><ScrambleScroll text="35+" scrambleSpeed={95} maxIterations={15} sequential={true} revealDirection="start" useOriginalCharsOnly={false} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+" className="" scrambledClassName="" threshold={1.0} /></span>
+            <span className="stats-number"><ScrambleScroll text="20+" scrambleSpeed={95} maxIterations={15} sequential={true} revealDirection="start" useOriginalCharsOnly={false} characters="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()_+" className="" scrambledClassName="" threshold={1.0} /></span>
             <span className="stats-label">Events</span>
           </div>
           <div className="stats-item">

@@ -9,7 +9,7 @@ import Ananya_Gupta from "../assets/profile/IMG-20250227-WA0010 - Ananya Gupta.w
 import Arka_Bera from "../assets/profile/WhatsApp Image 2026-02-11 at 23.17.14 - Arka Bera.webp";
 import Shourya_Basnett from "../assets/profile/Shourya_Basnett.webp";
 import Bhagyodaya_Rai from "../assets/profile/177A0653 - Bhagyodaya Rai.webp";
-import Darshan_Bhujel from "../assets/profile/20260212_001550 - Darshan Bhujel.webp";
+import Darsham_Bhujel from "../assets/profile/bhusan.webp";
 import Diya_Mallick from "../assets/profile/20260127_152608 - Diya Mallick.webp";
 import Dristanta_deb from "../assets/profile/IMG-20260213-WA0007 - Dristanta deb.webp";
 import Jay_Gang from "../assets/profile/IMG_20240716_142511067~2-min - Jay Gang.webp";
@@ -20,7 +20,7 @@ import Dennis_Ningombam from "../assets/profile/IMG_5196 - Dennis Ningombam.webp
 import Arushi from "../assets/profile/arushi - Swayam Ghosh.webp";
 import swayam_gosh from "../assets/profile/swayam2.webp";
 import Palak_Agarwal from "../assets/profile/759fdd88-7d17-4a10-9f5a-0ad8a88478cf - Palak Agarwal.webp";
-import Prachurjya_Ray from "../assets/profile/IMG-20251009-WA0012 - Prachurjya Ray.webp";
+import Prachurjya_Ray from "../assets/profile/prachul.webp";
 import Rohit_Saha from "../assets/profile/file_00000000f16071fa8cfcb21977d016e3 - Rohit Saha.webp";
 import Sanjeevni_Aryan from "../assets/profile/IMG-20241124-WA0171 - Sanjeevni Aryan.webp";
 import Shashank_kumar_saha from "../assets/profile/file_00000000b6147206b77045982dd66a8a - Shashank kumar saha.webp";
@@ -628,7 +628,7 @@ const TeamPage = () => {
           <Card
             title="Darshan Bhujel"
             description={<>With Responsibility Comes Authority!</>}
-            image={Darshan_Bhujel}
+            image={Darsham_Bhujel}
             width="200px"
             height="300px"
             titleColor="#ffffff"
