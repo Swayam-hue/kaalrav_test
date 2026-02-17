@@ -127,7 +127,7 @@ const EventsPage = () => {
             <div className="flex-1 text-primaryText relative flex flex-col h-full overflow-hidden">
 
               {/* Scrollable Content */}
-              <div className="flex-1 overflow-y-auto p-5 md:p-10 custom-scrollbar">
+              <div className="flex-1 overflow-y-auto overflow-x-hidden w-full max-w-full p-5 md:p-10 custom-scrollbar touch-pan-y" style={{ WebkitOverflowScrolling: 'touch' }}>
                 {/* main title */}
                 <AnimatedContent
                   distance={50}
