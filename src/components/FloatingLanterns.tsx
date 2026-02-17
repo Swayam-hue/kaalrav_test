@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 
 type Lantern = {
     id: number;
@@ -12,7 +12,7 @@ type Lantern = {
 
 const FloatingLanterns = () => {
     const [lanterns, setLanterns] = useState<Lantern[]>([]);
-    const [scrollY, setScrollY] = useState(0);
+    const lanternRefs = useRef<(HTMLDivElement | null)[]>([]);
 
     useEffect(() => {
         // Generate random lanterns
@@ -30,41 +30,52 @@ const FloatingLanterns = () => {
             });
         }
         setLanterns(newLanterns);
+        // Initialize refs array
+        lanternRefs.current = newLanterns.map(() => null);
     }, []);
 
-    // Update scroll position for parallax
+    // Update scroll position for parallax using direct DOM manipulation
     useEffect(() => {
         let ticking = false;
         const onScroll = () => {
             if (!ticking) {
                 window.requestAnimationFrame(() => {
-                    setScrollY(window.scrollY);
+                    const scrollY = window.scrollY;
+                    lanternRefs.current.forEach((ref: HTMLDivElement | null, index: number) => {
+                        if (ref && lanterns[index]) {
+                            const lantern = lanterns[index];
+                            const parallaxY = -scrollY * lantern.speed;
+                            ref.style.transform = `translate3d(0, ${parallaxY}px, 0) scale(${lantern.scale})`;
+                        }
+                    });
                     ticking = false;
                 });
                 ticking = true;
             }
         };
+
         window.addEventListener("scroll", onScroll, { passive: true });
+        // Initial update
+        onScroll();
+
         return () => window.removeEventListener("scroll", onScroll);
-    }, []);
+    }, [lanterns]);
 
     return (
         <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden">
-            {lanterns.map((lantern) => {
-                // Lanterns move UP as you scroll DOWN (negative parallax)
-                // We add a continuous floating animation via CSS as well for "aliveness"
-                const parallaxY = -scrollY * lantern.speed;
-
+            {lanterns.map((lantern, index) => {
                 return (
                     <div
                         key={lantern.id}
+                        ref={(el) => { lanternRefs.current[index] = el; }}
                         className="absolute will-change-transform"
                         style={{
                             left: `${lantern.left}%`,
                             top: `${lantern.top}%`,
-                            transform: `translate3d(0, ${parallaxY}px, 0) scale(${lantern.scale})`,
+                            // Initial transform will be set by the effect, but we can set a base here
+                            transform: `translate3d(0, 0, 0) scale(${lantern.scale})`,
                             opacity: lantern.opacity,
-                            transition: "transform 0.1s linear", // Smooth out scroll updates slightly
+                            // Removed transition to prevent conflict with JS updates
                         }}
                     >
                         <div className="animate-float-slow" style={{ animationDelay: `${lantern.delay}s` }}>
