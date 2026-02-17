@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { Check } from "lucide-react";
+import { Check, AlertCircle } from "lucide-react";
 import eventsData from "../assets/json/events.json";
 import EventRegisterCard from "@/components/EventRegisterCard";
 import GradientText from "@/components/GradientText";
@@ -17,12 +17,42 @@ interface EventType {
   maxParticipants?: number;
   img: string;
   price: number;
+  genderLimits?: { boys: number; girls: number };
+  googleFormLink?: string;
+}
+
+interface Member {
+  name: string;
+  phone: string;
 }
 
 interface SelectedEventData {
   event: EventType;
-  members: string[];
+  members: Member[];
 }
+
+const MerchBanner = ({ large = false }: { large?: boolean }) => (
+  <motion.div
+    initial={{ opacity: 0, y: -10 }}
+    animate={{ opacity: 1, y: 0 }}
+    className={`flex justify-center w-full mb-4 z-40 relative pointer-events-none px-4 ${large ? "mb-6" : "mb-4"
+      }`}
+  >
+    <motion.div
+      className={`backdrop-blur-md border border-white/20 text-white rounded-full shadow-lg font-bold drop-shadow-md flex items-center gap-2 text-center ${large ? "px-5 py-2 text-xs md:text-sm" : "px-4 py-1.5 text-[10px] md:text-xs"
+        }`}
+      style={{
+        background:
+          "linear-gradient(135deg, rgba(255, 180, 180, 0.15) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%), rgba(80, 0, 0, 0.10)",
+      }}
+      animate={{ opacity: [0.7, 1, 0.7] }}
+      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+    >
+      <span>🛍️</span>
+      Kaalrav official Merchandise will be releasing from 18th February!
+    </motion.div>
+  </motion.div>
+);
 
 const RegisterPage = () => {
   const [searchParams] = useSearchParams();
@@ -34,21 +64,31 @@ const RegisterPage = () => {
   >(new Map());
   const [loading, setLoading] = useState(false);
 
-  // const [registrationCount, setRegistrationCount] = useState<number>(0); // Removed as we use allEventCounts now
   const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>(
     {},
   ); // Map of eventId -> count
+  const [mrMsKaalravCounts, setMrMsKaalravCounts] = useState<{
+    male: number;
+    female: number;
+  }>({ male: 0, female: 0 });
 
   // Form states
   const [leaderName, setLeaderName] = useState("");
   const [leaderEmail, setLeaderEmail] = useState("");
   const [leaderPhone, setLeaderPhone] = useState("");
   const [collegeName, setCollegeName] = useState("");
+  const [leaderGender, setLeaderGender] = useState<"male" | "female" | "">("");
 
   // Validation State & Refs
   const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
+  const [showSuccessModal, setShowSuccessModal] = useState(false);
+  const [showErrorModal, setShowErrorModal] = useState(false);
+  const [duplicateEventNames, setDuplicateEventNames] = useState("");
   const emailRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
+
+  // Member validation state: Map<eventId, Map<memberIndex, errorString>>
+  const [memberErrors, setMemberErrors] = useState<Record<string, string>>({});
 
   // Fetch ALL registration counts on mount
   useEffect(() => {
@@ -68,7 +108,23 @@ const RegisterPage = () => {
       }
     };
 
+    const fetchMrMsKaalravCounts = async () => {
+      const { data, error } = await supabase
+        .from("registrations")
+        .select("is_male, is_female")
+        .eq("event_id", 21); // ID 21 is Mr & Ms Kaalrav
+
+      if (error) {
+        console.error("Error fetching Mr & Ms Kaalrav counts:", error);
+      } else if (data) {
+        const maleCount = data.filter((r) => r.is_male).length;
+        const femaleCount = data.filter((r) => r.is_female).length;
+        setMrMsKaalravCounts({ male: maleCount, female: femaleCount });
+      }
+    };
+
     fetchAllCounts();
+    fetchMrMsKaalravCounts();
   }, []);
 
   useEffect(() => {
@@ -80,14 +136,14 @@ const RegisterPage = () => {
         // Check if event is full before auto-selecting
         const currentCount = allEventCounts[found.id] || 0;
         const isEventFull = found.maxParticipants
-          ? currentCount >= found.maxParticipants - 1
+          ? currentCount >= found.maxParticipants
           : false;
 
         if (!isEventFull) {
           const minMembers = Math.max((found.minTeamSize ?? 1) - 1, 0);
           setSelectedEvents(
             new Map([
-              [found.id, { event: found, members: Array(minMembers).fill("") }],
+              [found.id, { event: found, members: Array(minMembers).fill({ name: "", phone: "" }) }],
             ]),
           );
         }
@@ -102,19 +158,19 @@ const RegisterPage = () => {
         next.delete(event.id);
       } else {
         const minMembers = Math.max((event.minTeamSize ?? 1) - 1, 0);
-        next.set(event.id, { event, members: Array(minMembers).fill("") });
+        next.set(event.id, { event, members: Array(minMembers).fill({ name: "", phone: "" }) });
       }
       return next;
     });
   };
 
-  const handleMemberChange = (eventId: number, i: number, value: string) => {
+  const handleMemberChange = (eventId: number, i: number, field: "name" | "phone", value: string) => {
     setSelectedEvents((prev) => {
       const next = new Map(prev);
       const data = next.get(eventId);
       if (data) {
         const updated = [...data.members];
-        updated[i] = value;
+        updated[i] = { ...updated[i], [field]: value };
         next.set(eventId, { ...data, members: updated });
       }
       return next;
@@ -128,7 +184,7 @@ const RegisterPage = () => {
       if (data) {
         const max = Math.max((data.event.maxTeamSize ?? 1) - 1, 0);
         if (data.members.length < max) {
-          next.set(eventId, { ...data, members: [...data.members, ""] });
+          next.set(eventId, { ...data, members: [...data.members, { name: "", phone: "" }] });
         }
       }
       return next;
@@ -194,7 +250,83 @@ const RegisterPage = () => {
         alert(`Registration full for ${event.name}. Please deselect it.`);
         return;
       }
+      // Check gender limits for Mr & Ms Kaalrav (ID 21)
+      if (id === 21 && event.genderLimits) {
+        if (!leaderGender) {
+          alert("Please select your gender for Mr & Ms Kaalrav.");
+          return;
+        }
+        if (
+          leaderGender === "male" &&
+          mrMsKaalravCounts.male >= event.genderLimits.boys
+        ) {
+          alert("Male slots are full for Mr & Ms Kaalrav.");
+          return;
+        }
+        if (
+          leaderGender === "female" &&
+          mrMsKaalravCounts.female >= event.genderLimits.girls
+        ) {
+          alert("Female slots are full for Mr & Ms Kaalrav.");
+          return;
+        }
+      }
     }
+
+
+    // Check for duplicate registrations
+    const { data: existingRegistrations, error: checkError } = await supabase
+      .from("registrations")
+      .select("event_name")
+      .eq("leader_email", leaderEmail)
+      .in("event_id", Array.from(selectedEvents.keys()));
+
+    if (checkError) {
+      console.error("Error checking for duplicate registrations:", checkError);
+      alert("Error checking registration status. Please try again.");
+      return;
+    }
+
+    if (existingRegistrations && existingRegistrations.length > 0) {
+      const registeredEventNames = existingRegistrations
+        .map((r) => r.event_name)
+        .join(", ");
+
+      setDuplicateEventNames(registeredEventNames);
+      setShowErrorModal(true);
+      return;
+    }
+
+    // Check for empty names and valid phones in members
+    let hasMemberError = false;
+    const newMemberErrors: Record<string, string> = {};
+
+    for (const [eventId, { members }] of selectedEvents.entries()) {
+      members.forEach((m, index) => {
+        // Name validation
+        if (!m.name.trim()) {
+          newMemberErrors[`${eventId}-${index}-name`] = "Name is required.";
+          hasMemberError = true;
+        }
+
+        // Phone validation
+        if (!m.phone.trim()) {
+          newMemberErrors[`${eventId}-${index}-phone`] = "Phone number is required.";
+          hasMemberError = true;
+        } else if (!/^\d{10}$/.test(m.phone.trim())) {
+          newMemberErrors[`${eventId}-${index}-phone`] = "Please enter a valid 10-digit phone number.";
+          hasMemberError = true;
+        }
+      });
+    }
+
+    if (hasMemberError) {
+      setMemberErrors(newMemberErrors);
+      // Optional: scroll to first error
+      return;
+    }
+
+    setMemberErrors({}); // Clear errors if passed
 
     setLoading(true);
 
@@ -206,8 +338,10 @@ const RegisterPage = () => {
         college_name: isSmit ? "SMIT" : collegeName,
         event_id: event.id,
         event_name: event.name,
-        team_members: members,
+        team_members: members, // Now verified to be array of objects
         total_fees: totalPrice,
+        is_male: event.id === 21 ? leaderGender === "male" : false,
+        is_female: event.id === 21 ? leaderGender === "female" : false,
       }),
     );
 
@@ -229,11 +363,11 @@ const RegisterPage = () => {
             ({ event, members }) => ({
               eventName: event.name,
               members: members
-                .map((m) => m.trim())
-                .filter(Boolean)
+                .map((m) => `${m.name.trim()} (${m.phone.trim()})`)
+                .filter(str => str.length > 3) // filter out empty ones roughly
                 .join(", "),
               memberCount:
-                members.map((m) => m.trim()).filter(Boolean).length + 1, // +1 for the leader
+                members.filter((m) => m.name.trim()).length + 1, // +1 for the leader
             }),
           ),
         });
@@ -241,7 +375,27 @@ const RegisterPage = () => {
         console.error("Email failed:", emailErr);
       }
 
-      alert("Registered Successfully");
+
+      setLoading(false);
+      // Update local state for remaining slots before clearing selected events
+      setAllEventCounts((prev) => {
+        const newCounts = { ...prev };
+        selectedEvents.forEach((_, eventId) => {
+          newCounts[eventId] = (newCounts[eventId] || 0) + 1;
+        });
+        return newCounts;
+      });
+
+      if (selectedEvents.has(21)) {
+        setMrMsKaalravCounts((prev) => ({
+          male: prev.male + (leaderGender === "male" ? 1 : 0),
+          female: prev.female + (leaderGender === "female" ? 1 : 0),
+        }));
+      }
+
+      // alert("Registered Successfully"); // Replaced by modal
+      setShowSuccessModal(true);
+      setLeaderGender("");
       setLeaderName("");
       setLeaderEmail("");
       setLeaderPhone("");
@@ -281,6 +435,7 @@ const RegisterPage = () => {
           transition={{ duration: 0.8 }}
           className="z-10 max-w-2xl"
         >
+          <MerchBanner large />
           <h2 className="text-4xl md:text-6xl font-bold mb-6 text-white">
             Registration will start <GradientText>soon!</GradientText>
           </h2>
@@ -308,6 +463,7 @@ const RegisterPage = () => {
         onSubmit={handleSubmit}
         className="text-primaryText w-full max-w-3xl px-6 mb-40 z-20"
       >
+        <MerchBanner />
         <h2 className="text-center text-4xl font-bold mb-10">
           Registration for <GradientText>KAALRAV'26</GradientText>
         </h2>
@@ -415,41 +571,132 @@ const RegisterPage = () => {
                   required
                 />
               </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-              {/* Event Grid */}
-              {!eventIdFromUrl && (
-                <>
-                  <p className="text-lg mb-3">Choose Events <span className="text-red-500">*</span></p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                    {(eventsData as EventType[]).map((item) => {
-                      const currentCount = allEventCounts[item.id] || 0;
-                      const isEventFull = item.maxParticipants
-                        ? currentCount >= item.maxParticipants - 1
-                        : false;
-                      const remainingSlots = item.maxParticipants
-                        ? Math.max(0, item.maxParticipants - 1 - currentCount)
-                        : null;
+        {/* Event Grid - Visible to ALL */}
+        {!eventIdFromUrl && (
+          <>
+            <p className="text-lg mb-3">Choose Events <span className="text-red-500">*</span></p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              {(eventsData as EventType[]).map((item) => {
+                const currentCount = allEventCounts[item.id] || 0;
+                const isEventFull = item.maxParticipants
+                  ? currentCount >= item.maxParticipants - 1
+                  : false;
+                const remainingSlots = !isSmit && item.maxParticipants
+                  ? Math.max(0, item.maxParticipants - 1 - currentCount)
+                  : null;
 
-                      return (
-                        <EventRegisterCard
-                          key={item.id}
-                          {...item}
-                          minTeamSize={item.minTeamSize ?? null}
-                          maxTeamSize={item.maxTeamSize ?? null}
-                          selected={selectedEvents.has(item.id)}
-                          disabled={isEventFull}
-                          isFull={isEventFull}
-                          remainingSlots={remainingSlots}
-                          onClick={() => {
-                            if (!isEventFull) {
-                              handleSelectEvent(item);
-                            }
-                          }}
-                        />
-                      );
-                    })}
+                // Calculate custom stats for Mr & Ms Kaalrav (ID 21)
+                let customStats: React.ReactNode = undefined;
+                if (!isSmit && item.id === 21 && item.genderLimits) {
+                  const maleAvailable = Math.max(0, item.genderLimits.boys - mrMsKaalravCounts.male);
+                  const femaleAvailable = Math.max(0, item.genderLimits.girls - mrMsKaalravCounts.female);
+
+                  customStats = (
+                    <div className="flex flex-col text-xs font-semibold gap-0.5">
+                      <span className={maleAvailable > 0 ? "text-blue-400" : "text-red-500"}>
+                        Male - {maleAvailable > 0 ? `${maleAvailable} seats available` : "Full"}
+                      </span>
+                      <span className={femaleAvailable > 0 ? "text-pink-400" : "text-red-500"}>
+                        Female - {femaleAvailable > 0 ? `${femaleAvailable} seats available` : "Full"}
+                      </span>
+                    </div>
+                  );
+                }
+
+                return (
+                  <EventRegisterCard
+                    key={item.id}
+                    {...item}
+                    minTeamSize={item.minTeamSize ?? null}
+                    maxTeamSize={item.maxTeamSize ?? null}
+                    selected={selectedEvents.has(item.id)}
+                    disabled={!isSmit && isEventFull} // SMIT students shouldn't be blocked by internal limits if they use GForms
+                    isFull={!isSmit && isEventFull}
+                    remainingSlots={remainingSlots}
+                    customStats={customStats}
+                    onClick={() => {
+                      if (isSmit || !isEventFull) {
+                        handleSelectEvent(item);
+                      }
+                    }}
+                  />
+                );
+              })}
+            </div>
+          </>
+        )}
+
+        {/* SMIT Specific: Show Google Form Links for Selected Events */}
+        {isSmit && selectedEvents.size > 0 && (
+          <motion.div
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: "auto" }}
+            className="mt-8 space-y-4"
+          >
+            <p className="text-lg font-semibold mb-3">Complete Registration</p>
+            <p className="text-sm text-gray-400 mb-4">Please submit the Google Form for each event you selected.</p>
+
+            {Array.from(selectedEvents.values()).map(({ event }) => (
+              <div key={event.id} className="border border-blue-500/30 bg-blue-500/10 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div>
+                  <p className="font-semibold text-lg">{event.name}</p>
+                  <p className="text-sm text-gray-400">Registration for SMIT Students</p>
+                </div>
+                <Link
+                  to={event.googleFormLink || "#"}
+                  target="_blank"
+                  className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors whitespace-nowrap"
+                >
+                  Go to Google Form →
+                </Link>
+              </div>
+            ))}
+          </motion.div>
+        )}
+
+        <AnimatePresence>
+          {!isSmit && (
+            <motion.div
+              initial={{ opacity: 0, height: 0, overflow: "hidden" }}
+              animate={{ opacity: 1, height: "auto", overflow: "visible" }}
+              exit={{ opacity: 0, height: 0, overflow: "hidden" }}
+            >
+
+              {/* Gender Selection for Mr & Ms Kaalrav - Only show if selected */}
+              {selectedEvents.has(21) && (
+                <div className="mb-6 mt-6">
+                  <p className="mb-2">Gender <span className="text-red-500">*</span></p>
+                  <div className="flex gap-6">
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="gender"
+                        value="male"
+                        checked={leaderGender === "male"}
+                        onChange={(e) => setLeaderGender(e.target.value as "male")}
+                        className="w-4 h-4 accent-blue-600"
+                        required
+                      />
+                      Male
+                    </label>
+                    <label className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="radio"
+                        name="gender"
+                        value="female"
+                        checked={leaderGender === "female"}
+                        onChange={(e) => setLeaderGender(e.target.value as "female")}
+                        className="w-4 h-4 accent-pink-500"
+                        required
+                      />
+                      Female
+                    </label>
                   </div>
-                </>
+                </div>
               )}
 
               {/* Team Members Sections — one per selected event */}
@@ -496,20 +743,55 @@ const RegisterPage = () => {
 
                           {/* Member Inputs */}
                           {members.map((m, i) => (
-                            <div key={i} className="flex gap-2 mb-3">
-                              <input
-                                value={m}
-                                onChange={(e) =>
-                                  handleMemberChange(eventId, i, e.target.value)
-                                }
-                                placeholder={`Member ${i + 1} Name *`}
-                                className="border w-full h-10 rounded-lg px-3 bg-transparent"
-                                required
-                              />
+                            <div key={i} className="flex gap-2 mb-3 items-start">
+                              <div className="flex-1 grid grid-cols-1 md:grid-cols-2 gap-2">
+                                <div>
+                                  <input
+                                    value={m.name}
+                                    onChange={(e) => {
+                                      handleMemberChange(eventId, i, "name", e.target.value);
+                                      if (memberErrors[`${eventId}-${i}-name`]) {
+                                        setMemberErrors(prev => {
+                                          const next = { ...prev };
+                                          delete next[`${eventId}-${i}-name`];
+                                          return next;
+                                        });
+                                      }
+                                    }}
+                                    placeholder={`Member ${i + 1} Name *`}
+                                    className={`border w-full h-10 rounded-lg px-3 bg-transparent transition-all ${memberErrors[`${eventId}-${i}-name`] ? "!border-red-500 !shadow-[0_0_15px_rgba(255,0,0,0.7)]" : ""}`}
+                                    required
+                                  />
+                                  {memberErrors[`${eventId}-${i}-name`] && <p className="text-red-500 text-xs mt-1">{memberErrors[`${eventId}-${i}-name`]}</p>}
+                                </div>
+                                <div>
+                                  <input
+                                    value={m.phone}
+                                    onChange={(e) => {
+                                      const val = e.target.value;
+                                      if (/^\d*$/.test(val) && val.length <= 10) {
+                                        handleMemberChange(eventId, i, "phone", val);
+                                        if (memberErrors[`${eventId}-${i}-phone`]) {
+                                          setMemberErrors(prev => {
+                                            const next = { ...prev };
+                                            delete next[`${eventId}-${i}-phone`];
+                                            return next;
+                                          });
+                                        }
+                                      }
+                                    }}
+                                    type="tel"
+                                    placeholder={`Member ${i + 1} Phone *`}
+                                    className={`border w-full h-10 rounded-lg px-3 bg-transparent transition-all ${memberErrors[`${eventId}-${i}-phone`] ? "!border-red-500 !shadow-[0_0_15px_rgba(255,0,0,0.7)]" : ""}`}
+                                    required
+                                  />
+                                  {memberErrors[`${eventId}-${i}-phone`] && <p className="text-red-500 text-xs mt-1">{memberErrors[`${eventId}-${i}-phone`]}</p>}
+                                </div>
+                              </div>
                               <button
                                 type="button"
                                 onClick={() => removeMember(eventId, i)}
-                                className="px-3 bg-red-500 text-white rounded-lg"
+                                className="px-3 py-2 bg-red-500 text-white rounded-lg self-start"
                               >
                                 ✕
                               </button>
@@ -538,31 +820,15 @@ const RegisterPage = () => {
         </AnimatePresence>
 
         {/*price batata hai  */}
-        <div className=" flex gap-5 text-3xl tracking-tighter font-semibold mt-5">
-          <p>Registration Fee : ₹</p>
-          <p>{totalPrice}</p>
+        <div className="text-2xl tracking-tighter font-semibold mt-5">
+          Registration Fee : ₹ {isSmit ? 0 : totalPrice}
         </div>
 
-        {/* Submit Button */}
+
+        {/* Submit Button - Only for non-SMIT */}
         <div className="mt-10 h-14 relative">
           <AnimatePresence mode="wait">
-            {isSmit ? (
-              <motion.div
-                key="smit-btn"
-                initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                transition={{ duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }}
-              >
-                <Link
-                  to="https://docs.google.com/forms/u/0/d/e/1FAIpQLScwfaJinriZTWAXokH32XbMIrtHqqQjJ8lV1XsdzojFo2qEKw/formResponse"
-                  target="_blank"
-                  className="block w-full text-center bg-blue-600 py-3 rounded-lg text-white font-semibold shadow-lg hover:shadow-blue-500/30 transition-shadow"
-                >
-                  Google Form Register
-                </Link>
-              </motion.div>
-            ) : (
+            {!isSmit && (
               <motion.div
                 key="register-btn"
                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
@@ -587,7 +853,98 @@ const RegisterPage = () => {
           </AnimatePresence>
         </div>
       </form>
-    </div>
+
+      {/* Success Modal */}
+      <AnimatePresence>
+        {showSuccessModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setShowSuccessModal(false)}
+            />
+
+            {/* Modal Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="relative bg-[#1a1a1a] border border-gray-700 p-8 rounded-2xl shadow-2xl max-w-md w-full text-center z-10 overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500" />
+
+              <div className="mx-auto w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mb-6">
+                <Check className="text-green-500 w-8 h-8" />
+              </div>
+
+              <h3 className="text-2xl font-bold text-white mb-4">
+                Registration Successful!
+              </h3>
+
+              <p className="text-gray-300 mb-8 leading-relaxed">
+                Thank you for registering in the event, please check the email sent on your registered mail id for further process.
+              </p>
+
+              <button
+                onClick={() => setShowSuccessModal(false)}
+                className="w-full py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-blue-500/25"
+              >
+                Close
+              </button>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Error Modal */}
+      <AnimatePresence>
+        {showErrorModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+              onClick={() => setShowErrorModal(false)}
+            />
+
+            {/* Modal Card */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.9, y: 20 }}
+              className="relative bg-[#1a1a1a] border border-red-500/50 p-8 rounded-2xl shadow-2xl max-w-md w-full text-center z-10 overflow-hidden"
+            >
+              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-orange-500 to-red-500" />
+
+              <div className="mx-auto w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mb-6">
+                <AlertCircle className="text-red-500 w-8 h-8" />
+              </div>
+
+              <h3 className="text-2xl font-bold text-white mb-4">
+                Registration Failed
+              </h3>
+
+              <p className="text-gray-300 mb-8 leading-relaxed">
+                This email is already registered for the event(s): <br />
+                <span className="text-red-400 font-semibold">{duplicateEventNames}</span>
+              </p>
+
+              <button
+                onClick={() => setShowErrorModal(false)}
+                className="w-full py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-red-500/25"
+              >
+                Close
+              </button>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+    </div >
   );
 };
 

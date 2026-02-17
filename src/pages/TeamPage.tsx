@@ -77,6 +77,119 @@ const TeamPage = () => {
           for all this talent.
         </p>
       </div>
+        <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
+          Chief Coordinator
+        </h2>
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
+          <Card
+            title="Dennis Ningombam"
+            description={<>Attracting all the dramas.</>}
+            image={Dennis_Ningombam}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="Vice President"
+            gmailEmail="dennisningombam02@gmail.com"
+            phoneNumber="+91 9612752502"
+            descriptionAlign="left"
+            descriptionSize="1.5em"
+            descriptionPosition="bottom"
+          />
+        </div>
+      </div>
+
+      <div className="mt-16">
+        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
+          Overall Coordinators
+        </h2>
+        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
+          <Card
+            title="Kasturi Indrani Konwar"
+            description={
+              <>
+                Lights on, game strong, energy unmatched.Perform like legends,
+                leave like heartthrobs
+              </>
+            }
+            image={kasturi_indrani_konwar}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="General Secretary"
+            gmailEmail="Kasturi_202300412@smit.smu.edu.in"
+            phoneNumber="+91 7002382495"
+            descriptionAlign="left"
+            descriptionSize="1.3em"
+            descriptionPosition="bottom"
+          />
+          <Card
+              title="Afsa Zafreen Ansari"
+              description={
+                <>
+                  "When creativity leads and unity follows, Kaalrav becomes
+                  unstoppable."
+                </>
+              }
+              image={Afsa_Zafreen_Ansari}
+              width="200px"
+              height="300px"
+              titleColor="#ffffff"
+              post="Cultural Secretary (Girls)"
+              gmailEmail="afsazafreenansari@gmail.com"
+              phoneNumber="+91 9064951567"
+              descriptionAlign="left"
+              descriptionSize="1.4em"
+              descriptionPosition="bottom"
+            />
+            <Card
+              title="Jay Gang"
+              description={
+                <>
+                  Humans are lazy , affectionate, and most attractive on Earth
+                </>
+              }
+              image={Jay_Gang}
+              width="200px"
+              height="300px"
+              titleColor="#ffffff"
+              post="Cultural Secretary (Boys)"
+              gmailEmail="JAYKUMAR.GANG@GMAIL.COM"
+              phoneNumber="+91 9394068535"
+              descriptionAlign="left"
+              descriptionSize="1.4em"
+              descriptionPosition="bottom"
+            />
+            <Card
+              title="Rohit Kumar Saha"
+              description={<>“Powering the fest—one connection at a time.”</>}
+              image={Rohit_Saha}
+              width="200px"
+              height="300px"
+              titleColor="#ffffff"
+              post="Technical Secretary"
+              gmailEmail="saharohit293@gmail.com"
+              phoneNumber="+91 7407182456"
+              descriptionAlign="left"
+              descriptionSize="1.3em"
+              descriptionPosition="bottom"
+            />
+            <Card
+            title="Darshan Bhujel"
+            description={<>With Responsibility Comes Authority!</>}
+            image={Darsham_Bhujel}
+            width="200px"
+            height="300px"
+            titleColor="#ffffff"
+            post="Conduct Member"
+            gmailEmail="darshan_202300519@smit.smu.edu.in"
+            phoneNumber="+91 9647123212"
+            descriptionAlign="left"
+            descriptionSize="1.5em"
+            descriptionPosition="bottom"
+          />
+        </div>
+      </div>
 
       <div className="mt-16" id="web-developers">
         <h2
@@ -214,7 +327,7 @@ const TeamPage = () => {
           <Card
             title="Tanisha Mahato"
             description={
-              <>Welcome to the world where it might welcome you back.</>
+              <>Let me answer my phone before it starts ringing.</>
             }
             image={Tanisha_T}
             width="200px"
@@ -467,48 +580,6 @@ const TeamPage = () => {
             phoneNumber="+91 7320069797"
             descriptionAlign="left"
             descriptionSize="1.4em"
-            descriptionPosition="bottom"
-          />
-        </div>
-      </div>
-
-      <div className="mt-16">
-        <h2 className="text-center text-2xl md:text-3xl font-bold text-white mb-8">
-          Finance
-        </h2>
-        <div className="flex flex-wrap justify-center gap-8 md:gap-16">
-          <Card
-            title="Dennis Ningombam"
-            description={<>Attracting all the dramas.</>}
-            image={Dennis_Ningombam}
-            width="200px"
-            height="300px"
-            titleColor="#ffffff"
-            post="Vice President"
-            gmailEmail="dennisningombam02@gmail.com"
-            phoneNumber="+91 9612752502"
-            descriptionAlign="left"
-            descriptionSize="1.5em"
-            descriptionPosition="bottom"
-          />
-
-          <Card
-            title="Kasturi Indrani Konwar"
-            description={
-              <>
-                Lights on, game strong, energy unmatched.Perform like legends,
-                leave like heartthrobs
-              </>
-            }
-            image={kasturi_indrani_konwar}
-            width="200px"
-            height="300px"
-            titleColor="#ffffff"
-            post="General Secretary"
-            gmailEmail="Kasturi_202300412@smit.smu.edu.in"
-            phoneNumber="+91 7002382495"
-            descriptionAlign="left"
-            descriptionSize="1.3em"
             descriptionPosition="bottom"
           />
         </div>
@@ -796,7 +867,7 @@ const TeamPage = () => {
           />
 
           <Card
-            title="Drishta Deb"
+            title="Dristanta Deb"
             description={<>All-rounder energy with unstoppable vibes.</>}
             image={Dristanta_deb}
             width="200px"
@@ -836,7 +907,7 @@ const TeamPage = () => {
           />
 
           <Card
-            title="Abhisek Rai"
+            title="Abhishek Rai"
             description={<>Hi !</>}
             image={Abhisek_Rai}
             width="200px"
@@ -860,8 +931,8 @@ const TeamPage = () => {
             title="Arve Mohan Garg"
             description={
               <>
-                Designer by vibe, Data Science by grind mixing pixels, Python,
-                and big-brain energy{" "}
+                "It's gonna be legend <br />Wait for it......<br />Dary!!
+                <br />Legendary!!"
               </>
             }
             image={arve_garg}
