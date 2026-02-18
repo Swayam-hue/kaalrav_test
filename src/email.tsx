@@ -32,7 +32,11 @@ const sendConfirmationEmail = async (details: EmailDetails) => {
         .map((ev) => {
             const membersText =
                 ev.memberCount > 0 ? ev.members : "Individual participation";
-            return `<tr><td>${ev.eventName}</td><td>${ev.memberCount}</td><td>${membersText}</td></tr>`;
+            return `<tr style="border-bottom:1px solid #333;">
+              <td style="padding:12px 15px; color:#ffffff;">${ev.eventName}</td>
+              <td style="padding:12px 15px; text-align:center; color:#c084fc; font-weight:600;">${ev.memberCount}</td>
+              <td style="padding:12px 15px; color:#d0d0d0; font-size:13px;">${membersText}</td>
+            </tr>`;
         })
         .join("");
 
