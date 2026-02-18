@@ -39,7 +39,7 @@ const MerchBanner = ({ large = false }: { large?: boolean }) => (
       }`}
   >
     <motion.div
-      className={`backdrop-blur-md border border-white/20 text-white rounded-full shadow-lg font-bold drop-shadow-md flex items-center gap-2 text-center ${large ? "px-5 py-2 text-xs md:text-sm" : "px-4 py-1.5 text-[10px] md:text-xs"
+      className={`backdrop-blur-md border border-white/20 text-white rounded-full shadow-lg font-bold drop-shadow-md flex items-center gap-2 text-center md:whitespace-nowrap ${large ? "px-5 py-2 text-xs md:text-sm lg:px-8 lg:py-3 lg:text-lg" : "px-4 py-1.5 text-[10px] md:text-xs"
         }`}
       style={{
         background:
@@ -246,7 +246,7 @@ const RegisterPage = () => {
     // Double check if any selected event is full
     for (const [id, { event }] of selectedEvents.entries()) {
       const currentCount = allEventCounts[id] || 0;
-      if (event.maxParticipants && currentCount >= event.maxParticipants - 1) {
+      if (event.maxParticipants && currentCount >= event.maxParticipants - (event.id === 21 ? 1 : 0)) {
         alert(`Registration full for ${event.name}. Please deselect it.`);
         return;
       }
@@ -440,7 +440,7 @@ const RegisterPage = () => {
             Registration will start <GradientText>soon!</GradientText>
           </h2>
           <p className="text-xl md:text-2xl text-gray-300 font-light leading-relaxed">
-            until then you can find <span className="text-pink-400 font-medium">easter eggs</span> on our site, you might unlock a hidden artist 😉
+            until then you can find <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer" className="text-pink-400 font-medium">easter eggs</a> on our site, you might unlock a hidden artist 😉
           </p>
         </motion.div>
       </div>
@@ -583,10 +583,10 @@ const RegisterPage = () => {
               {(eventsData as EventType[]).map((item) => {
                 const currentCount = allEventCounts[item.id] || 0;
                 const isEventFull = item.maxParticipants
-                  ? currentCount >= item.maxParticipants - 1
+                  ? currentCount >= item.maxParticipants - (item.id === 21 ? 1 : 0)
                   : false;
                 const remainingSlots = !isSmit && item.maxParticipants
-                  ? Math.max(0, item.maxParticipants - 1 - currentCount)
+                  ? Math.max(0, item.maxParticipants - (item.id === 21 ? 1 : 0) - currentCount)
                   : null;
 
                 // Calculate custom stats for Mr & Ms Kaalrav (ID 21)
@@ -666,38 +666,7 @@ const RegisterPage = () => {
               exit={{ opacity: 0, height: 0, overflow: "hidden" }}
             >
 
-              {/* Gender Selection for Mr & Ms Kaalrav - Only show if selected */}
-              {selectedEvents.has(21) && (
-                <div className="mb-6 mt-6">
-                  <p className="mb-2">Gender <span className="text-red-500">*</span></p>
-                  <div className="flex gap-6">
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="gender"
-                        value="male"
-                        checked={leaderGender === "male"}
-                        onChange={(e) => setLeaderGender(e.target.value as "male")}
-                        className="w-4 h-4 accent-blue-600"
-                        required
-                      />
-                      Male
-                    </label>
-                    <label className="flex items-center gap-2 cursor-pointer">
-                      <input
-                        type="radio"
-                        name="gender"
-                        value="female"
-                        checked={leaderGender === "female"}
-                        onChange={(e) => setLeaderGender(e.target.value as "female")}
-                        className="w-4 h-4 accent-pink-500"
-                        required
-                      />
-                      Female
-                    </label>
-                  </div>
-                </div>
-              )}
+
 
               {/* Team Members Sections — one per selected event */}
               {selectedEvents.size > 0 && (
@@ -707,7 +676,7 @@ const RegisterPage = () => {
                       // Calculate remaining slots for this specific event to show in the details
                       const currentCount = allEventCounts[eventId] || 0;
                       const remainingSlots = event.maxParticipants
-                        ? Math.max(0, event.maxParticipants - 1 - currentCount)
+                        ? Math.max(0, event.maxParticipants - (event.id === 21 ? 1 : 0) - currentCount)
                         : null;
 
                       return (
@@ -736,10 +705,43 @@ const RegisterPage = () => {
                                 This is an individual event. No additional team
                                 members needed.
                                 <br />
-                                Please click on Register Button to Register
                               </>
+
                             )}
                           </p>
+
+                          {/* Gender Selection for Mr & Ms Kaalrav - inside the card */}
+                          {eventId === 21 && event.genderLimits && (
+                            <div className="mt-4 border-t pt-4 border-white/10">
+                              <p className="mb-2 font-semibold">Please select your Gender <span className="text-red-500">*</span></p>
+                              <div className="flex gap-6">
+                                <label className="flex items-center gap-2 cursor-pointer hover:text-blue-400 transition-colors">
+                                  <input
+                                    type="radio"
+                                    name="gender"
+                                    value="male"
+                                    checked={leaderGender === "male"}
+                                    onChange={(e) => setLeaderGender(e.target.value as "male")}
+                                    className="w-4 h-4 accent-blue-600"
+                                    required
+                                  />
+                                  Male
+                                </label>
+                                <label className="flex items-center gap-2 cursor-pointer hover:text-pink-400 transition-colors">
+                                  <input
+                                    type="radio"
+                                    name="gender"
+                                    value="female"
+                                    checked={leaderGender === "female"}
+                                    onChange={(e) => setLeaderGender(e.target.value as "female")}
+                                    className="w-4 h-4 accent-pink-500"
+                                    required
+                                  />
+                                  Female
+                                </label>
+                              </div>
+                            </div>
+                          )}
 
                           {/* Member Inputs */}
                           {members.map((m, i) => (

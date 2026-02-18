@@ -4,6 +4,7 @@ interface EventRegistration {
     eventName: string;
     members: string;
     memberCount: number;
+    gender?: "male" | "female";
 }
 
 interface EmailDetails {
@@ -21,7 +22,8 @@ const sendConfirmationEmail = async (details: EmailDetails) => {
         .map((ev) => {
             const memberInfo =
                 ev.memberCount > 0 ? `\n  Team Members: ${ev.members}` : "";
-            return `• ${ev.eventName} (${ev.memberCount} member${ev.memberCount !== 1 ? "s" : ""})${memberInfo}`;
+            const genderInfo = ev.gender ? ` | Gender: ${ev.gender === "male" ? "Male" : "Female"}` : "";
+            return `• ${ev.eventName} (${ev.memberCount} member${ev.memberCount !== 1 ? "s" : ""})${genderInfo}${memberInfo}`;
         })
         .join("\n");
 
@@ -32,8 +34,11 @@ const sendConfirmationEmail = async (details: EmailDetails) => {
         .map((ev) => {
             const membersText =
                 ev.memberCount > 0 ? ev.members : "Individual participation";
+            const genderBadge = ev.gender
+                ? `<br/><span style="font-size:13px; color:#a0a0a0;">Gender: ${ev.gender === "male" ? "Male" : "Female"}</span>`
+                : "";
             return `<tr style="border-bottom:1px solid #333;">
-              <td style="padding:12px 15px; color:#ffffff;">${ev.eventName}</td>
+              <td style="padding:12px 15px; color:#ffffff;">${ev.eventName}${genderBadge}</td>
               <td style="padding:12px 15px; text-align:center; color:#c084fc; font-weight:600;">${ev.memberCount}</td>
               <td style="padding:12px 15px; color:#d0d0d0; font-size:13px;">${membersText}</td>
             </tr>`;
