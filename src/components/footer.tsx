@@ -1,7 +1,8 @@
 import React from "react"
-import logo from "../assets/KAALRAV ‘26_footer.png"
-import smitLogo from "../assets/smitLogo.png"
-import bg from "../assets/footer_bg_3.jpeg"
+const IK_RANDOM = "https://ik.imagekit.io/aursh/assets/random";
+const logo = `${IK_RANDOM}/KAALRAV%20_26_footer.webp`;
+const smitLogo = `${IK_RANDOM}/smitLogo.webp`;
+const bg = `${IK_RANDOM}/footer_bg_3.webp`;
 import InstagramIcon from "./ui/instagram-icon"
 import FacebookIcon from "./ui/facebook-icon"
 import GmailIcon from "./ui/gmail-icon"

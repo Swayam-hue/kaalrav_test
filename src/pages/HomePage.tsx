@@ -1,6 +1,5 @@
-import React, { useState, useRef, useEffect, useCallback } from "react";
+import React, { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { motion } from "motion/react";
-import logo from "../assets/KAALRAV ‘26 (1).png";
 import ScrambleScroll from "@/components/ui/scramble-scroll"
 import { ParallaxScroll } from "@/components/ui/parallaxScroll";
 import GradientText from "../components/GradientText";
@@ -10,35 +9,30 @@ import { Button } from "@/components/ui/stateful_button";
 import AmbientLight from "@/components/AmbientLight";
 import CircularGallery from "@/components/ui/circularGallery";
 import Countdown from "@/components/Countdown";
+import DragElements from "@/components/ui/drag-elements-demo";
 
-import artistReveal from '../assets/artistReveal.webp';
-import img1 from '../assets/gallery/177A0796.JPG';
-import img2 from '../assets/gallery/IMG_1819.JPG';
-import img3 from '../assets/gallery/177A0699.JPG';
-import img5 from '../assets/gallery/177A0998.JPG';
-import img6 from '../assets/gallery/177A1028.JPG';
-import img7 from '../assets/gallery/177A1560.JPG';
-import img8 from '../assets/gallery/177A1903.JPG';
-import img9 from '../assets/gallery/177A1917.JPG';
-import img10 from '../assets/gallery/177A2154.JPG';
-import img11 from '../assets/gallery/177A2374.JPG';
-import img12 from '../assets/gallery/177A2389.JPG';
-import img13 from '../assets/gallery/177A2403.JPG';
+const IK = "https://ik.imagekit.io/aursh/assets";
+const logo = `${IK}/random/KAALRAV%20_26%20(1).webp`;
+const artistReveal = `${IK}/random/artistReveal.webp`;
 
 const images = [
-  img1,
-  img2,
-  img5,
-  img3,
-  img7,
-  img6,
-  img8,
-  img9,
-  img10,
-  img11,
-  img12,
-  img13,
+  `${IK}/gallery/177A0796.webp`,
+  `${IK}/gallery/IMG_1819.webp`,
+  `${IK}/gallery/177A0998.webp`,
+  `${IK}/gallery/177A0699.webp`,
+  `${IK}/gallery/177A1560.webp`,
+  `${IK}/gallery/177A1028.webp`,
+  `${IK}/gallery/177A1903.webp`,
+  `${IK}/gallery/177A1917.webp`,
+  `${IK}/gallery/177A2154.webp`,
+  `${IK}/gallery/177A2374.webp`,
+  `${IK}/gallery/177A2389.webp`,
+  `${IK}/gallery/177A2403.webp`,
 ];
+
+const randomInt = (min: number, max: number) => {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+};
 
 const Home: React.FC = () => {
   // Upstream state for Pixel and Reveal
@@ -47,6 +41,7 @@ const Home: React.FC = () => {
   const [isRevealing, setIsRevealing] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const revealResolveRef = React.useRef<(() => void) | null>(null);
+  const dragAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -55,6 +50,16 @@ const Home: React.FC = () => {
     checkMobile();
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
+  }, []);
+
+  // Memoize random values for cards to prevent re-renders causing jumps
+  const cardsData = useMemo(() => {
+    return Array(6).fill(artistReveal).map((image) => ({
+      src: image,
+      rotation: randomInt(-12, 12),
+      widthOffsets: [140, 200], // [mobile, desktop]
+      heightOffsets: [200, 300],
+    }));
   }, []);
 
   // User refs for Video and Parallax
@@ -130,7 +135,7 @@ const Home: React.FC = () => {
             playsInline
             className="hero-video"
           >
-            <source src="/videos/homepage_1.mp4" type="video/mp4" />
+            <source src="https://ik.imagekit.io/aursh/homepage_1%20(2).mp4" type="video/mp4" />
           </video>
         </div>
 
@@ -199,7 +204,7 @@ const Home: React.FC = () => {
           playsInline
           className="stats-video"
         >
-          <source src="/videos/homepage_vid_2.mp4" type="video/mp4" />
+          <source src="https://ik.imagekit.io/aursh/assets/videos/homepage_2.mp4?updatedAt=1771493454540" type="video/mp4" />
         </video>
 
         {/* Ambient light glow from video edges */}
@@ -247,7 +252,6 @@ const Home: React.FC = () => {
         )}
       </div>
 
-      {/* Artist Reveal Section (From Upstream) */}
       <div className="flex flex-col items-center justify-center pt-10 pb-12 px-4 text-center">
         <motion.h2
           animate={{
@@ -270,53 +274,55 @@ const Home: React.FC = () => {
           Artist Reveal
         </motion.h2>
       </div>
+      <div ref={dragAreaRef} className="relative isolate w-full min-h-[40vh] md:h-screen overflow-clip flex flex-col md:flex-row items-center justify-center gap-6 md:gap-32 px-4 md:px-20 py-8 pb-12 md:py-0" style={{ clipPath: 'inset(0)' }}>
+        {/* Cards */}
+        <div className="relative w-[160px] h-[220px] md:w-[220px] md:h-[340px] shrink-0">
+          <DragElements dragMomentum={false} dragElastic={0} dragConstraints={dragAreaRef} dragTransition={{ bounceStiffness: 0, bounceDamping: 0 }} className="w-full h-full relative z-10">
+            {cardsData.map((card, index) => {
+              const width = isMobile ? card.widthOffsets[0] : card.widthOffsets[1];
+              const height = isMobile ? card.heightOffsets[0] : card.heightOffsets[1];
 
-      <div className="flex flex-col items-center justify-center gap-8 pt-10 pb-12 relative overflow-hidden">
-        <img
-          src="/images/HeroImageBottom.webp"
-          alt="Decorative Element"
-          className="absolute left-0 top-1/2 -translate-y-1/2 w-[300px] md:w-[500px] -translate-x-[50%] opacity-80 pointer-events-none z-0"
-          style={{ filter: "drop-shadow(0 0 20px rgba(34, 211, 238, 0.4))" }}
-        />
-        <img
-          src="/images/HeroImageTop.webp"
-          alt="Decorative Element Top"
-          className="absolute right-0 top-0 -translate-y-[40%] w-[200px] md:w-[300px] translate-x-[30%] opacity-80 pointer-events-none z-0"
-        />
-        <div className="flex flex-col lg:flex-row gap-8 md:gap-14 relative z-10">
-          <Card
-            image={artistReveal}
-            reveal={isRevealed}
-            onRevealComplete={() => {
-              if (revealResolveRef.current) revealResolveRef.current();
-            }}
-            imageScale={1}
-          />
-          <div
-            onClick={() => {
-              console.log("deewaarein neele rang se sajaau");
-            }}
-          >
-            <Card image={artistReveal} reveal={isRevealed} />
-          </div>
+              // Control padding inside the card
+              const padding = isMobile ? 6 : 10;
+              const bottomPadding = isMobile ? 12 : 20;
+
+              return (
+                <div
+                  key={index}
+                  className="flex items-start justify-center bg-white shadow-2xl absolute"
+                  style={{
+                    transform: `rotate(${card.rotation}deg)`,
+                    width: `${width}px`,
+                    height: `${height}px`,
+                    padding: `${padding}px`,
+                    paddingBottom: `${bottomPadding}px`,
+                    left: "0px",
+                    top: "0px",
+                  }}
+                >
+                  <div className="relative overflow-hidden w-full h-full">
+                    <img
+                      src={card.src}
+                      alt={`Memory ${index + 1}`}
+                      className="object-cover w-full h-full pointer-events-none select-none"
+                      draggable={false}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </DragElements>
         </div>
-        <div className="cursor-pointer transition-transform hover:scale-105 flex items-center justify-center pt-8 relative z-10">
-          <Button onClick={handleReveal} disabled={isRevealed || isRevealing}>
-            {isRevealing ? "Revealing..." : isRevealed ? "Revealed" : "Reveal Artist"}
-          </Button>
+
+        {/* Guide text */}
+        <div className="pointer-events-none select-none">
+          <h2 className="text-lg md:text-5xl font-bold text-white/20 text-center md:text-right uppercase tracking-[0.15em] md:tracking-[0.2em] leading-relaxed">
+            Move the cards <br />
+            <span className="text-white/40">to reveal</span> <br />
+            the <GradientText>artist</GradientText>
+          </h2>
         </div>
       </div>
-
-      {/* Pixelated Image Section (From Upstream) */}
-      <div
-        className="relative w-full h-[15vh] flex items-center justify-center overflow-hidden mt-2 mb-2 cursor-crosshair group"
-      >
-        {/* Intentionally empty for pixel effect or missing image? Upstream had this empty div structure in conflict. 
-            Checking upstream code in conflict: yes, it was empty div with handlers. 
-            Probably relies on CSS or background? Or maybe incomplete in upstream. 
-            Retaining strictly what was in upstream conflict block. */}
-      </div>
-
     </>
   );
 };

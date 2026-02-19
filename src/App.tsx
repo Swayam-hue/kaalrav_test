@@ -41,7 +41,7 @@ function App() {
         {/*all the main pages section - relative + z-10 so it slides over the sticky footer*/}
         <div className="relative z-10 min-h-screen bg-background">
           <img
-            src="/images/bgPattern.png"
+            src="https://ik.imagekit.io/aursh/assets/images/bgPattern.webp"
             className="opacity-2 fixed top-0 left-0 z-0 pointer-events-none"
           />
           <div className="relative z-10">
