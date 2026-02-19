@@ -419,12 +419,12 @@ const RegisterPage = () => {
       <div className="min-h-screen w-full flex flex-col justify-center items-center relative overflow-hidden text-center px-4">
         {/* decoration images */}
         <img
-          src="/images/CornerAsset.webp"
+          src="https://ik.imagekit.io/aursh/assets/images/CornerAsset.webp"
           className="absolute size-80 rotate-90 bottom-0 left-0 pointer-events-none opacity-50"
           alt="decoration"
         />
         <img
-          src="/images/CornerAsset.webp"
+          src="https://ik.imagekit.io/aursh/assets/images/CornerAsset.webp"
           className="absolute size-80 rotate-270 top-0 right-0 pointer-events-none opacity-50"
           alt="decoration"
         />
@@ -451,11 +451,11 @@ const RegisterPage = () => {
     <div className="min-h-screen w-full flex justify-center pt-30 md:pt-40 relative">
       {/* decoration images */}
       <img
-        src="/images/CornerAsset.webp"
+        src="https://ik.imagekit.io/aursh/assets/images/CornerAsset.webp"
         className="absolute size-80 rotate-90 bottom-0 left-0 pointer-events-none opacity-50"
       />
       <img
-        src="/images/CornerAsset.webp"
+        src="https://ik.imagekit.io/aursh/assets/images/CornerAsset.webp"
         className="absolute size-80 rotate-270 top-0 right-0 pointer-events-none opacity-50"
       />
 

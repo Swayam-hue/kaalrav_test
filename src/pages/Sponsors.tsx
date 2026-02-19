@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import SponsorCard from "../components/SponsorCard";
-import swaglokLogo from "../assets/swaglok.webp";
-import ffeastskmLogo from "../assets/ffeastskm.webp";
-import skcabLogo from "../assets/sikkimCab.webp";
-import bharatPetroleumLogo from "../assets/3_dsxjf3.webp";
-import cocaColaLogo from "../assets/coca_cola_sponsor_gprgws.webp";
-import kraftonLogo from "../assets/krafton_sponsor_nxzhmv.webp";
+const IK = "https://ik.imagekit.io/aursh/assets/random";
+const swaglokLogo = `${IK}/swaglok.webp`;
+const ffeastskmLogo = `${IK}/ffeastskm.webp`;
+const skcabLogo = `${IK}/sikkimCab.webp`;
+const bharatPetroleumLogo = `${IK}/3_dsxjf3.webp`;
+const cocaColaLogo = `${IK}/coca_cola_sponsor_gprgws.webp`;
+const kraftonLogo = `${IK}/krafton_sponsor_nxzhmv.webp`;
 import FloatingLanterns from "../components/FloatingLanterns";
 import TwinklingStars from "../components/TwinklingStars";
 
