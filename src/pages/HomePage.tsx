@@ -4,8 +4,6 @@ import ScrambleScroll from "@/components/ui/scramble-scroll"
 import { ParallaxScroll } from "@/components/ui/parallaxScroll";
 import GradientText from "../components/GradientText";
 import GradientText2 from "@/components/GradientText2";
-import Card from "@/components/ui/card";
-import { Button } from "@/components/ui/stateful_button";
 import AmbientLight from "@/components/AmbientLight";
 import CircularGallery from "@/components/ui/circularGallery";
 import Countdown from "@/components/Countdown";
@@ -37,10 +35,7 @@ const randomInt = (min: number, max: number) => {
 const Home: React.FC = () => {
   // Upstream state for Pixel and Reveal
   // const [pixelSize, setPixelSize] = useState(12); // Unused
-  const [isRevealed, setIsRevealed] = useState(false);
-  const [isRevealing, setIsRevealing] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const revealResolveRef = React.useRef<(() => void) | null>(null);
   const dragAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -72,15 +67,7 @@ const Home: React.FC = () => {
   const rafId = useRef<number>(0);
 
   // Upstream Reveal Handler
-  const handleReveal = async () => {
-    setIsRevealing(true);
-    setIsRevealed(true);
-    // Wait for card animation to signal completion via ref
-    await new Promise<void>((resolve) => {
-      revealResolveRef.current = resolve;
-    });
-    setIsRevealing(false);
-  };
+  
 
   // User Parallax Handler
   const handleParallax = useCallback(() => {
