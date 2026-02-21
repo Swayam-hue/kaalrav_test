@@ -7,7 +7,7 @@ type EventRegisterCardProp = {
   maxTeamSize: number | null;
   selected?: boolean;
   isFull?: boolean;
-  remainingSlots?: number | null;
+  remainingSlots?: number | string | null;
   disabled?: boolean;
   img: string;
   onClick: () => void;
@@ -69,9 +69,15 @@ const EventRegisterCard = ({
         selected &&
         remainingSlots !== null &&
         remainingSlots !== undefined && (
-          <p className="absolute bottom-3 right-5 text-green-400 font-bold text-xl drop-shadow-[0_0_10px_rgba(74,222,128,0.8)]">
-            {remainingSlots}
-          </p>
+          typeof remainingSlots === "string" ? (
+            <p className="absolute bottom-3 right-5 text-cyan-400 font-semibold text-xs bg-cyan-500/10 px-2 py-1 rounded-md drop-shadow-[0_0_8px_rgba(34,211,238,0.5)]">
+              {remainingSlots}
+            </p>
+          ) : (
+            <p className="absolute bottom-3 right-5 text-green-400 font-bold text-xl drop-shadow-[0_0_10px_rgba(74,222,128,0.8)]">
+              {remainingSlots}
+            </p>
+          )
         )}
     </div>
   );
