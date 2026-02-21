@@ -868,6 +868,24 @@ const RegisterPage = () => {
             )}
           </AnimatePresence>
         </div>
+
+        {/* Payment & Confirmation Notices */}
+        {!isSmit && (
+          <div className="mt-6 space-y-3">
+            <div className="flex items-start gap-3 px-4 py-3 rounded-lg border border-amber-500/20 bg-amber-500/5">
+              <span className="text-amber-400 text-lg leading-none mt-0.5">💳</span>
+              <p className="text-sm text-amber-200/90 leading-relaxed">
+                Final payment to be done at the <span className="font-semibold text-amber-300">reception desk</span> before the event.
+              </p>
+            </div>
+            <div className="flex items-start gap-3 px-4 py-3 rounded-lg border border-blue-500/20 bg-blue-500/5">
+              <span className="text-blue-400 text-lg leading-none mt-0.5">✉️</span>
+              <p className="text-sm text-blue-200/90 leading-relaxed">
+                Email confirmation will <span className="font-semibold text-blue-300">finalise the registration</span> only.
+              </p>
+            </div>
+          </div>
+        )}
       </form>
 
       {/* Success Modal */}
