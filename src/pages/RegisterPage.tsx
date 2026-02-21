@@ -15,6 +15,7 @@ interface EventType {
   minTeamSize?: number;
   maxTeamSize?: number | null;
   maxParticipants?: number;
+  slotDisplay?: string;
   img: string;
   price: number;
   genderLimits?: { boys: number; girls: number };
@@ -412,7 +413,7 @@ const RegisterPage = () => {
   );
 
   // Toggle to control registration availability
-  const REGISTRATION_OPEN = false;
+  const REGISTRATION_OPEN = true;
 
   if (!REGISTRATION_OPEN) {
     return (
@@ -585,8 +586,14 @@ const RegisterPage = () => {
                 const isEventFull = item.maxParticipants
                   ? currentCount >= item.maxParticipants - (item.id === 21 ? 1 : 0)
                   : false;
-                const remainingSlots = !isSmit && item.maxParticipants
-                  ? Math.max(0, item.maxParticipants - (item.id === 21 ? 1 : 0) - currentCount)
+                const remainingSlots = !isSmit
+                  ? (item.slotDisplay
+                    ? item.slotDisplay
+                    : item.maxParticipants
+                      ? Math.max(0, item.maxParticipants - (item.id === 21 ? 1 : 0) - currentCount)
+                      : item.genderLimits
+                        ? null
+                        : "∞")
                   : null;
 
                 // Calculate custom stats for Mr & Ms Kaalrav (ID 21)
@@ -675,9 +682,11 @@ const RegisterPage = () => {
                     ([eventId, { event, members }]) => {
                       // Calculate remaining slots for this specific event to show in the details
                       const currentCount = allEventCounts[eventId] || 0;
-                      const remainingSlots = event.maxParticipants
-                        ? Math.max(0, event.maxParticipants - (event.id === 21 ? 1 : 0) - currentCount)
-                        : null;
+                      const remainingSlots = event.slotDisplay
+                        ? event.slotDisplay
+                        : event.maxParticipants
+                          ? Math.max(0, event.maxParticipants - (event.id === 21 ? 1 : 0) - currentCount)
+                          : "∞";
 
                       return (
                         <div
@@ -688,11 +697,16 @@ const RegisterPage = () => {
                             <p className="font-semibold">{event.name}</p>
                             {remainingSlots !== null && (
                               <p
-                                className={`text-sm font-semibold ${remainingSlots > 0 ? "text-green-400" : "text-red-500"}`}
+                                className={`text-sm font-semibold ${typeof remainingSlots === "string"
+                                  ? "text-cyan-400"
+                                  : remainingSlots > 0 ? "text-green-400" : "text-red-500"
+                                  }`}
                               >
-                                {remainingSlots > 0
-                                  ? `${remainingSlots} slots remaining`
-                                  : "Slot Full"}
+                                {typeof remainingSlots === "string"
+                                  ? remainingSlots
+                                  : remainingSlots > 0
+                                    ? `${remainingSlots} slots remaining`
+                                    : "Slot Full"}
                               </p>
                             )}
                           </div>
