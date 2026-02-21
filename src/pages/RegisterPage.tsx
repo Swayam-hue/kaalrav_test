@@ -413,7 +413,7 @@ const RegisterPage = () => {
   );
 
   // Toggle to control registration availability
-  const REGISTRATION_OPEN = true;
+  const REGISTRATION_OPEN = false;
 
   if (!REGISTRATION_OPEN) {
     return (
