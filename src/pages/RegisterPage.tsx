@@ -413,7 +413,7 @@ const RegisterPage = () => {
   );
 
   // Toggle to control registration availability
-  const REGISTRATION_OPEN = false;
+  const REGISTRATION_OPEN = true;
 
   if (!REGISTRATION_OPEN) {
     return (
@@ -841,8 +841,24 @@ const RegisterPage = () => {
         </div>
 
 
+        {/* Terms & Conditions Notice */}
+        {!isSmit && (
+          <p className="mt-8 text-center text-sm md:text-base text-gray-200 leading-relaxed font-medium">
+            📋 Please read the{" "}
+            <a
+              href="/KAALRAV 2026 RULEBOOK (3)_final.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-pink-400 underline underline-offset-4 decoration-pink-400/50 hover:text-pink-300 hover:decoration-pink-300 transition-colors font-semibold"
+            >
+              terms and conditions
+            </a>{" "}
+            before registering for the event(s).
+          </p>
+        )}
+
         {/* Submit Button - Only for non-SMIT */}
-        <div className="mt-10 h-14 relative">
+        <div className="mt-6 h-14 relative">
           <AnimatePresence mode="wait">
             {!isSmit && (
               <motion.div
