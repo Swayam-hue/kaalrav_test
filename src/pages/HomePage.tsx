@@ -48,8 +48,9 @@ const Home: React.FC = () => {
   }, []);
 
   // Memoize random values for cards to prevent re-renders causing jumps
+  const cardImages = [artistReveal, artistReveal, artistReveal, artistReveal, `${IK}/random/ash.webp`];
   const cardsData = useMemo(() => {
-    return Array(6).fill(artistReveal).map((image) => ({
+    return cardImages.map((image) => ({
       src: image,
       rotation: randomInt(-12, 12),
       widthOffsets: [140, 200], // [mobile, desktop]
@@ -67,7 +68,7 @@ const Home: React.FC = () => {
   const rafId = useRef<number>(0);
 
   // Upstream Reveal Handler
-  
+
 
   // User Parallax Handler
   const handleParallax = useCallback(() => {

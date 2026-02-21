@@ -422,3 +422,8 @@ html {
 .no-scroll {
   overflow: hidden !important;
 }
+
+/* Hide mobile nav hamburger when a modal is open */
+body.no-scroll>#mobile-nav-portal {
+  display: none !important;
+}
