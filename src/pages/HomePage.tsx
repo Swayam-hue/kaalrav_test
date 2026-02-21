@@ -48,7 +48,7 @@ const Home: React.FC = () => {
   }, []);
 
   // Memoize random values for cards to prevent re-renders causing jumps
-  const cardImages = [artistReveal, artistReveal, artistReveal, artistReveal, `${IK}/random/ash.webp`];
+  const cardImages = [artistReveal, artistReveal, artistReveal, `${IK}/random/ash.webp`];
   const cardsData = useMemo(() => {
     return cardImages.map((image) => ({
       src: image,
