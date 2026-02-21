@@ -843,7 +843,7 @@ const RegisterPage = () => {
 
         {/* Terms & Conditions Notice */}
         {!isSmit && (
-          <p className="mt-8 text-center text-sm md:text-base text-gray-200 leading-relaxed font-medium whitespace-nowrap">
+          <p className="mt-8 text-center text-sm md:text-base text-gray-200 leading-relaxed font-medium">
             📋 Please read the{" "}
             <a
               href="/KAALRAV 2026 RULEBOOK (3)_final.pdf"
