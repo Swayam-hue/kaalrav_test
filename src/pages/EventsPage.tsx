@@ -288,7 +288,7 @@ const EventsPage = () => {
                 {(() => {
                   const currentCount = allEventCounts[selectedEvent.id] || 0;
                   const isEventFull = selectedEvent.maxParticipants
-                    ? currentCount >= selectedEvent.maxParticipants - 1
+                    ? currentCount >= selectedEvent.maxParticipants
                     : false;
 
                   return (
