@@ -6,6 +6,7 @@ type EventCardProps = {
   date: string;
   time: string;
   img: string;
+  isFull?: boolean;
   onOpen: () => void;
 };
 
@@ -15,16 +16,25 @@ const EventCard = ({
   date,
   time,
   img,
+  isFull,
   onOpen,
 }: EventCardProps) => {
   return (
-    <div className="rounded-lg mb-10">
+    <div className="rounded-lg mb-10 relative">
+      {/* status badge */}
+      {isFull && (
+        <div className="absolute top-2 right-2 z-20 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-lg animate-pulse">
+          SLOTS FULL
+        </div>
+      )}
       {/* image of the event */}
-      <img
-        src={img || ""}
-        alt="image"
-        className="h-69 w-full bg-secondaryText rounded-lg object-cover"
-      />
+      <div className="overflow-hidden rounded-lg">
+        <img
+          src={img || ""}
+          alt="image"
+          className={`h-69 w-full bg-secondaryText object-cover transition-transform duration-500 hover:scale-105 ${isFull ? 'grayscale opacity-60' : ''}`}
+        />
+      </div>
 
       {/* text cont */}
       <div className="px-5 py-3">
