@@ -411,7 +411,7 @@ const Navbar = () => {
                     background: "rgba(30, 30, 35, 0.6)",
                   }}
                 >
-                  Kaalrav Official Merchandise releases on 18th February!
+                  We are aware of the registration revert email issue, we are working on it!
                 </motion.div>
               )}
             </AnimatePresence>
