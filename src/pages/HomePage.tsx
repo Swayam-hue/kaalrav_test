@@ -121,6 +121,7 @@ const Home: React.FC = () => {
             loop
             muted
             playsInline
+            crossOrigin="anonymous"
             className="hero-video"
           >
             <source src="https://ik.imagekit.io/aursh/homepage_1%20(2).mp4" type="video/mp4" />
@@ -190,6 +191,7 @@ const Home: React.FC = () => {
           loop
           muted
           playsInline
+          crossOrigin="anonymous"
           className="stats-video"
         >
           <source src="https://ik.imagekit.io/aursh/assets/videos/homepage_2.mp4?updatedAt=1771493454540" type="video/mp4" />

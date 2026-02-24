@@ -27,6 +27,7 @@ function sampleEdgeColors(
     try {
         ctx.drawImage(video, 0, 0, w, h);
     } catch {
+        // drawImage can fail if video is cross-origin or not ready
         return { top: "transparent", bottom: "transparent", left: "transparent", right: "transparent" };
     }
 
@@ -42,18 +43,24 @@ function sampleEdgeColors(
         return `${Math.round(r / count)}, ${Math.round(g / count)}, ${Math.round(b / count)}`;
     };
 
-    // Sample edge strips
-    const topData = ctx.getImageData(0, 0, w, 3).data;
-    const bottomData = ctx.getImageData(0, h - 3, w, 3).data;
-    const leftData = ctx.getImageData(0, 0, 3, h).data;
-    const rightData = ctx.getImageData(w - 3, 0, 3, h).data;
+    // getImageData() throws SecurityError on tainted (cross-origin) canvas.
+    // Wrap to prevent uncaught errors from crashing the React tree.
+    try {
+        const topData = ctx.getImageData(0, 0, w, 3).data;
+        const bottomData = ctx.getImageData(0, h - 3, w, 3).data;
+        const leftData = ctx.getImageData(0, 0, 3, h).data;
+        const rightData = ctx.getImageData(w - 3, 0, 3, h).data;
 
-    return {
-        top: getAvg(topData),
-        bottom: getAvg(bottomData),
-        left: getAvg(leftData),
-        right: getAvg(rightData),
-    };
+        return {
+            top: getAvg(topData),
+            bottom: getAvg(bottomData),
+            left: getAvg(leftData),
+            right: getAvg(rightData),
+        };
+    } catch {
+        // Canvas tainted by cross-origin video — gracefully degrade
+        return { top: "transparent", bottom: "transparent", left: "transparent", right: "transparent" };
+    }
 }
 
 export default function AmbientLight({

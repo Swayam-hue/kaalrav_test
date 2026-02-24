@@ -36,25 +36,48 @@ interface EventType {
 
 const EventsPage = () => {
   const [selectedEvent, setSelectedEvent] = useState<EventType | null>(null);
+  const [fetchingCounts, setFetchingCounts] = useState(true);
   const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>(
     {},
   );
+  const [mrMsKaalravCounts, setMrMsKaalravCounts] = useState<{
+    male: number;
+    female: number;
+  }>({ male: 0, female: 0 });
 
   // Fetch ALL registration counts on mount
   useEffect(() => {
     const fetchAllCounts = async () => {
-      const { data, error } = await supabase
-        .from("registrations")
-        .select("event_id");
+      setFetchingCounts(true);
+      try {
+        const { data, error } = await supabase
+          .from("registrations")
+          .select("event_id");
 
-      if (error) {
-        console.error("Error fetching all registrations:", error);
-      } else if (data) {
-        const counts: Record<number, number> = {};
-        data.forEach((r) => {
-          counts[r.event_id] = (counts[r.event_id] || 0) + 1;
-        });
-        setAllEventCounts(counts);
+        if (error) {
+          console.error("Error fetching all registrations:", error);
+        } else if (data) {
+          const counts: Record<number, number> = {};
+          data.forEach((r) => {
+            counts[r.event_id] = (counts[r.event_id] || 0) + 1;
+          });
+          setAllEventCounts(counts);
+        }
+
+        const { data: mrMsData, error: mrMsError } = await supabase
+          .from("registrations")
+          .select("is_male, is_female")
+          .eq("event_id", 21); // ID 21 is Mr & Ms Kaalrav
+
+        if (mrMsError) {
+          console.error("Error fetching Mr & Ms Kaalrav counts:", mrMsError);
+        } else if (mrMsData) {
+          const maleCount = mrMsData.filter((r) => r.is_male).length;
+          const femaleCount = mrMsData.filter((r) => r.is_female).length;
+          setMrMsKaalravCounts({ male: maleCount, female: femaleCount });
+        }
+      } finally {
+        setFetchingCounts(false);
       }
     };
 
@@ -92,23 +115,43 @@ const EventsPage = () => {
 
       {/* Event Grid */}
       <div className="z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 w-[80%] gap-5">
-        {(eventsData as EventType[]).map((item, index) => (
-          <AnimatedContent
-            key={item.id}
-            distance={50}
-            direction="vertical"
-            reverse={false}
-            duration={0.8}
-            ease="power3.out"
-            initialOpacity={0}
-            animateOpacity
-            scale={1}
-            threshold={0}
-            delay={0.03 * index}
-          >
-            <EventCard {...item} onOpen={() => openModal(item)} />
-          </AnimatedContent>
-        ))}
+        {(eventsData as any[]).map((item, index) => {
+          const currentCount = allEventCounts[item.id] || 0;
+          let isEventFull = (item as any).isFull === 1;
+
+          if (!isEventFull && item.maxParticipants) {
+            isEventFull = currentCount >= item.maxParticipants;
+          }
+
+          // Special check for Mr & Ms Kaalrav
+          if (!isEventFull && item.id === 21 && item.genderLimits) {
+            isEventFull =
+              mrMsKaalravCounts.male >= item.genderLimits.boys &&
+              mrMsKaalravCounts.female >= item.genderLimits.girls;
+          }
+
+          return (
+            <AnimatedContent
+              key={item.id}
+              distance={50}
+              direction="vertical"
+              reverse={false}
+              duration={0.8}
+              ease="power3.out"
+              initialOpacity={0}
+              animateOpacity
+              scale={1}
+              threshold={0}
+              delay={0.03 * index}
+            >
+              <EventCard
+                {...item}
+                isFull={!fetchingCounts ? isEventFull : (item as any).isFull === 1}
+                onOpen={() => openModal(item)}
+              />
+            </AnimatedContent>
+          );
+        })}
       </div>
 
       {/* Modal wala section */}
@@ -287,9 +330,18 @@ const EventsPage = () => {
               <div className="p-4 md:p-6 border-t border-white/10 bg-black/20 backdrop-blur-sm mt-auto">
                 {(() => {
                   const currentCount = allEventCounts[selectedEvent.id] || 0;
-                  const isEventFull = selectedEvent.maxParticipants
-                    ? currentCount >= selectedEvent.maxParticipants
-                    : false;
+                  let isEventFull = (selectedEvent as any).isFull === 1;
+
+                  if (!isEventFull && selectedEvent.maxParticipants) {
+                    isEventFull = currentCount >= selectedEvent.maxParticipants;
+                  }
+
+                  // Special check for Mr & Ms Kaalrav
+                  if (!isEventFull && selectedEvent.id === 21 && (selectedEvent as any).genderLimits) {
+                    isEventFull =
+                      mrMsKaalravCounts.male >= (selectedEvent as any).genderLimits.boys &&
+                      mrMsKaalravCounts.female >= (selectedEvent as any).genderLimits.girls;
+                  }
 
                   return (
                     <Link
