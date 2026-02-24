@@ -32,28 +32,7 @@ interface SelectedEventData {
   members: Member[];
 }
 
-const MerchBanner = ({ large = false }: { large?: boolean }) => (
-  <motion.div
-    initial={{ opacity: 0, y: -10 }}
-    animate={{ opacity: 1, y: 0 }}
-    className={`flex justify-center w-full mb-4 z-40 relative pointer-events-none px-4 ${large ? "mb-6" : "mb-4"
-      }`}
-  >
-    <motion.div
-      className={`backdrop-blur-md border border-white/20 text-white rounded-full shadow-lg font-bold drop-shadow-md flex items-center gap-2 text-center md:whitespace-nowrap ${large ? "px-5 py-2 text-xs md:text-sm lg:px-8 lg:py-3 lg:text-lg" : "px-4 py-1.5 text-[10px] md:text-xs"
-        }`}
-      style={{
-        background:
-          "linear-gradient(135deg, rgba(255, 180, 180, 0.15) 0%, rgba(255, 255, 255, 0.05) 50%, rgba(255, 255, 255, 0) 100%), rgba(80, 0, 0, 0.10)",
-      }}
-      animate={{ opacity: [0.7, 1, 0.7] }}
-      transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-    >
-      <span>🛍️</span>
-      We are aware of the registration revert email issue, we are working on it!
-    </motion.div>
-  </motion.div>
-);
+
 
 const RegisterPage = () => {
   const [searchParams] = useSearchParams();
@@ -460,7 +439,7 @@ const RegisterPage = () => {
           transition={{ duration: 0.8 }}
           className="z-10 max-w-2xl"
         >
-          <MerchBanner large />
+
           <h2 className="text-4xl md:text-6xl font-bold mb-6 text-white">
             Registration will start <GradientText>soon!</GradientText>
           </h2>
@@ -488,7 +467,7 @@ const RegisterPage = () => {
         onSubmit={handleSubmit}
         className="text-primaryText w-full max-w-3xl px-6 mb-40 z-20"
       >
-        <MerchBanner />
+
         <h2 className="text-center text-4xl font-bold mb-10">
           Registration for <GradientText>KAALRAV'26</GradientText>
         </h2>
