@@ -1,6 +1,6 @@
 [
   {
-    "isFull": 1,
+    "isFull": 0,
     "img": "https://ik.imagekit.io/aursh/assets/eventsImages/BattleOfBands.webp?updatedAt=1771495656997",
     "id": 1,
     "name": "Battle of Bands",
@@ -19,7 +19,7 @@
     "googleFormLink": "https://forms.gle/w8AWHcRcmDsVh2VL6"
   },
   {
-    "isFull": 1,
+    "isFull": 0,
     "img": "https://ik.imagekit.io/aursh/assets/eventsImages/FashionShow.webp",
     "id": 2,
     "name": "Fashion Show",
