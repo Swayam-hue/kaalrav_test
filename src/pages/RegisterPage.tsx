@@ -42,6 +42,7 @@ const RegisterPage = () => {
   const [selectedEvents, setSelectedEvents] = useState<
     Map<number, SelectedEventData>
   >(new Map());
+  const [fetchingCounts, setFetchingCounts] = useState(true);
   const [loading, setLoading] = useState(false);
 
   const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>(
@@ -78,38 +79,40 @@ const RegisterPage = () => {
   // Fetch ALL registration counts on mount
   useEffect(() => {
     const fetchAllCounts = async () => {
-      const { data, error } = await supabase
-        .from("registrations")
-        .select("event_id");
+      setFetchingCounts(true);
+      try {
+        const { data, error } = await supabase
+          .from("registrations")
+          .select("event_id");
 
-      if (error) {
-        console.error("Error fetching all registrations:", error);
-      } else if (data) {
-        const counts: Record<number, number> = {};
-        data.forEach((r) => {
-          counts[r.event_id] = (counts[r.event_id] || 0) + 1;
-        });
-        setAllEventCounts(counts);
-      }
-    };
+        if (error) {
+          console.error("Error fetching all registrations:", error);
+        } else if (data) {
+          const counts: Record<number, number> = {};
+          data.forEach((r) => {
+            counts[r.event_id] = (counts[r.event_id] || 0) + 1;
+          });
+          setAllEventCounts(counts);
+        }
 
-    const fetchMrMsKaalravCounts = async () => {
-      const { data, error } = await supabase
-        .from("registrations")
-        .select("is_male, is_female")
-        .eq("event_id", 21); // ID 21 is Mr & Ms Kaalrav
+        const { data: mrMsData, error: mrMsError } = await supabase
+          .from("registrations")
+          .select("is_male, is_female")
+          .eq("event_id", 21); // ID 21 is Mr & Ms Kaalrav
 
-      if (error) {
-        console.error("Error fetching Mr & Ms Kaalrav counts:", error);
-      } else if (data) {
-        const maleCount = data.filter((r) => r.is_male).length;
-        const femaleCount = data.filter((r) => r.is_female).length;
-        setMrMsKaalravCounts({ male: maleCount, female: femaleCount });
+        if (mrMsError) {
+          console.error("Error fetching Mr & Ms Kaalrav counts:", mrMsError);
+        } else if (mrMsData) {
+          const maleCount = mrMsData.filter((r) => r.is_male).length;
+          const femaleCount = mrMsData.filter((r) => r.is_female).length;
+          setMrMsKaalravCounts({ male: maleCount, female: femaleCount });
+        }
+      } finally {
+        setFetchingCounts(false);
       }
     };
 
     fetchAllCounts();
-    fetchMrMsKaalravCounts();
   }, []);
 
   useEffect(() => {
@@ -120,11 +123,12 @@ const RegisterPage = () => {
       if (found) {
         // Check if event is full before auto-selecting
         const currentCount = allEventCounts[found.id] || 0;
-        const isEventFull = found.maxParticipants
-          ? currentCount >= found.maxParticipants
-          : false;
+        let isEventFull = (found as any).isFull === 1;
+        if (!isEventFull && found.maxParticipants) {
+          isEventFull = currentCount >= found.maxParticipants;
+        }
 
-        if (!isEventFull) {
+        if (!fetchingCounts && !isEventFull) {
           const minMembers = Math.max((found.minTeamSize ?? 1) - 1, 0);
           setSelectedEvents(
             new Map([
@@ -241,7 +245,12 @@ const RegisterPage = () => {
       // Double check if any selected event is full
       for (const [id, { event }] of selectedEvents.entries()) {
         const currentCount = allEventCounts[id] || 0;
-        if (event.maxParticipants && currentCount >= event.maxParticipants - (event.id === 21 ? 1 : 0)) {
+        let isEventFull = (event as any).isFull === 1;
+        if (!isEventFull && event.maxParticipants) {
+          isEventFull = currentCount >= event.maxParticipants - (event.id === 21 ? 1 : 0);
+        }
+
+        if (isEventFull) {
           alert(`Registration full for ${event.name}. Please deselect it.`);
           return;
         }
@@ -584,11 +593,21 @@ const RegisterPage = () => {
           <>
             <p className="text-lg mb-3">Choose Events <span className="text-red-500">*</span></p>
             <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {(eventsData as EventType[]).map((item) => {
+              {(eventsData as any[]).map((item) => {
                 const currentCount = allEventCounts[item.id] || 0;
-                const isEventFull = item.maxParticipants
-                  ? currentCount >= item.maxParticipants - (item.id === 21 ? 1 : 0)
-                  : false;
+                let isEventFull = item.isFull === 1;
+
+                if (!isEventFull && item.maxParticipants) {
+                  isEventFull = currentCount >= item.maxParticipants - (item.id === 21 ? 1 : 0);
+                }
+
+                // Special check for Mr & Ms Kaalrav
+                if (!isEventFull && item.id === 21 && item.genderLimits) {
+                  isEventFull =
+                    mrMsKaalravCounts.male >= item.genderLimits.boys &&
+                    mrMsKaalravCounts.female >= item.genderLimits.girls;
+                }
+
                 const remainingSlots = !isSmit
                   ? (item.slotDisplay
                     ? item.slotDisplay
@@ -624,12 +643,12 @@ const RegisterPage = () => {
                     minTeamSize={item.minTeamSize ?? null}
                     maxTeamSize={item.maxTeamSize ?? null}
                     selected={selectedEvents.has(item.id)}
-                    disabled={!isSmit && isEventFull} // SMIT students shouldn't be blocked by internal limits if they use GForms
-                    isFull={!isSmit && isEventFull}
+                    disabled={!isSmit && (item.isFull === 1 || (!fetchingCounts && isEventFull))} // SMIT students shouldn't be blocked by internal limits if they use GForms
+                    isFull={!isSmit && (item.isFull === 1 || (!fetchingCounts && isEventFull))}
                     remainingSlots={remainingSlots}
                     customStats={customStats}
                     onClick={() => {
-                      if (isSmit || !isEventFull) {
+                      if (isSmit || (item.isFull !== 1 && (!fetchingCounts && !isEventFull))) {
                         handleSelectEvent(item);
                       }
                     }}
