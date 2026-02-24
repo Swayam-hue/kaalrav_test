@@ -868,7 +868,7 @@ const RegisterPage = () => {
           <p className="mt-8 text-center text-sm md:text-base text-gray-200 leading-relaxed font-medium">
             📋 Please read the{" "}
             <a
-              href="/KAALRAV 2026 RULEBOOK (3)_final.pdf"
+              href="/KAALRAV_2026_RULEBOOK.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="text-pink-400 underline underline-offset-4 decoration-pink-400/50 hover:text-pink-300 hover:decoration-pink-300 transition-colors font-semibold"
