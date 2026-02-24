@@ -411,7 +411,7 @@ const Navbar = () => {
                     background: "rgba(30, 30, 35, 0.6)",
                   }}
                 >
-                  We are aware of the registration revert email issue, we are working on it!
+                Kaalrav 2026 Registrations are open!
                 </motion.div>
               )}
             </AnimatePresence>
