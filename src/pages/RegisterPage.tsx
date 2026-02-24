@@ -50,7 +50,7 @@ const MerchBanner = ({ large = false }: { large?: boolean }) => (
       transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
     >
       <span>🛍️</span>
-      Kaalrav Official Merchandise releases on 18th February!
+      We are aware of the registration revert email issue, we are working on it!
     </motion.div>
   </motion.div>
 );
@@ -87,6 +87,11 @@ const RegisterPage = () => {
   const [duplicateEventNames, setDuplicateEventNames] = useState("");
   const emailRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
+
+  // ─── SUBMISSION LOCK (useRef) ─────────────────────────────────────
+  // useRef is synchronous — checked at the very top of handleSubmit.
+  // This prevents double submissions even if React batches state updates.
+  const isSubmittingRef = useRef(false);
 
   // Member validation state: Map<eventId, Map<memberIndex, errorString>>
   const [memberErrors, setMemberErrors] = useState<Record<string, string>>({});
@@ -209,200 +214,219 @@ const RegisterPage = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (selectedEvents.size === 0) {
-      alert("Please select at least one event");
+    // ── Ref-based lock: prevents double submissions from
+    // double-clicks, Strict Mode, or rapid re-renders ──
+    if (isSubmittingRef.current) {
+      console.warn("⚠️ Submission blocked: already in progress");
       return;
     }
+    isSubmittingRef.current = true;
 
-    // Input Validation
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    const phoneRegex = /^\d{10}$/;
-    let newErrors: { email?: string; phone?: string } = {};
-    let hasError = false;
+    try {
 
-    if (!isSmit) {
-      if (!emailRegex.test(leaderEmail)) {
-        newErrors.email = "Please enter a valid email address.";
-        hasError = true;
-      }
-      if (!phoneRegex.test(leaderPhone)) {
-        newErrors.phone = "Please enter a valid 10-digit phone number.";
-        hasError = true;
-      }
-    }
-
-    setErrors(newErrors);
-
-    if (hasError) {
-      if (newErrors.email && emailRef.current) {
-        emailRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
-        emailRef.current.focus();
-      } else if (newErrors.phone && phoneRef.current) {
-        phoneRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
-        phoneRef.current.focus();
-      }
-      return;
-    }
-
-    // Double check if any selected event is full
-    for (const [id, { event }] of selectedEvents.entries()) {
-      const currentCount = allEventCounts[id] || 0;
-      if (event.maxParticipants && currentCount >= event.maxParticipants - (event.id === 21 ? 1 : 0)) {
-        alert(`Registration full for ${event.name}. Please deselect it.`);
+      if (selectedEvents.size === 0) {
+        alert("Please select at least one event");
         return;
       }
-      // Check gender limits for Mr & Ms Kaalrav (ID 21)
-      if (id === 21 && event.genderLimits) {
-        if (!leaderGender) {
-          alert("Please select your gender for Mr & Ms Kaalrav.");
-          return;
+
+      // Input Validation
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const phoneRegex = /^\d{10}$/;
+      let newErrors: { email?: string; phone?: string } = {};
+      let hasError = false;
+
+      if (!isSmit) {
+        if (!emailRegex.test(leaderEmail)) {
+          newErrors.email = "Please enter a valid email address.";
+          hasError = true;
         }
-        if (
-          leaderGender === "male" &&
-          mrMsKaalravCounts.male >= event.genderLimits.boys
-        ) {
-          alert("Male slots are full for Mr & Ms Kaalrav.");
-          return;
-        }
-        if (
-          leaderGender === "female" &&
-          mrMsKaalravCounts.female >= event.genderLimits.girls
-        ) {
-          alert("Female slots are full for Mr & Ms Kaalrav.");
-          return;
+        if (!phoneRegex.test(leaderPhone)) {
+          newErrors.phone = "Please enter a valid 10-digit phone number.";
+          hasError = true;
         }
       }
-    }
 
+      setErrors(newErrors);
 
-    // Check for duplicate registrations
-    const { data: existingRegistrations, error: checkError } = await supabase
-      .from("registrations")
-      .select("event_name")
-      .eq("leader_email", leaderEmail)
-      .in("event_id", Array.from(selectedEvents.keys()));
-
-    if (checkError) {
-      console.error("Error checking for duplicate registrations:", checkError);
-      alert("Error checking registration status. Please try again.");
-      return;
-    }
-
-    if (existingRegistrations && existingRegistrations.length > 0) {
-      const registeredEventNames = existingRegistrations
-        .map((r) => r.event_name)
-        .join(", ");
-
-      setDuplicateEventNames(registeredEventNames);
-      setShowErrorModal(true);
-      return;
-    }
-
-    // Check for empty names and valid phones in members
-    let hasMemberError = false;
-    const newMemberErrors: Record<string, string> = {};
-
-    for (const [eventId, { members }] of selectedEvents.entries()) {
-      members.forEach((m, index) => {
-        // Name validation
-        if (!m.name.trim()) {
-          newMemberErrors[`${eventId}-${index}-name`] = "Name is required.";
-          hasMemberError = true;
+      if (hasError) {
+        if (newErrors.email && emailRef.current) {
+          emailRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+          emailRef.current.focus();
+        } else if (newErrors.phone && phoneRef.current) {
+          phoneRef.current.scrollIntoView({ behavior: "smooth", block: "center" });
+          phoneRef.current.focus();
         }
+        return;
+      }
 
-        // Phone validation
-        if (!m.phone.trim()) {
-          newMemberErrors[`${eventId}-${index}-phone`] = "Phone number is required.";
-          hasMemberError = true;
-        } else if (!/^\d{10}$/.test(m.phone.trim())) {
-          newMemberErrors[`${eventId}-${index}-phone`] = "Please enter a valid 10-digit phone number.";
-          hasMemberError = true;
+      // Double check if any selected event is full
+      for (const [id, { event }] of selectedEvents.entries()) {
+        const currentCount = allEventCounts[id] || 0;
+        if (event.maxParticipants && currentCount >= event.maxParticipants - (event.id === 21 ? 1 : 0)) {
+          alert(`Registration full for ${event.name}. Please deselect it.`);
+          return;
         }
-      });
-    }
+        // Check gender limits for Mr & Ms Kaalrav (ID 21)
+        if (id === 21 && event.genderLimits) {
+          if (!leaderGender) {
+            alert("Please select your gender for Mr & Ms Kaalrav.");
+            return;
+          }
+          if (
+            leaderGender === "male" &&
+            mrMsKaalravCounts.male >= event.genderLimits.boys
+          ) {
+            alert("Male slots are full for Mr & Ms Kaalrav.");
+            return;
+          }
+          if (
+            leaderGender === "female" &&
+            mrMsKaalravCounts.female >= event.genderLimits.girls
+          ) {
+            alert("Female slots are full for Mr & Ms Kaalrav.");
+            return;
+          }
+        }
+      }
 
-    if (hasMemberError) {
-      setMemberErrors(newMemberErrors);
-      // Optional: scroll to first error
-      return;
-    }
 
-    setMemberErrors({}); // Clear errors if passed
+      // Check for duplicate registrations
+      const { data: existingRegistrations, error: checkError } = await supabase
+        .from("registrations")
+        .select("event_name")
+        .eq("leader_email", leaderEmail)
+        .in("event_id", Array.from(selectedEvents.keys()));
 
-    setLoading(true);
+      if (checkError) {
+        console.error("Error checking for duplicate registrations:", checkError);
+        alert("Error checking registration status. Please try again.");
+        return;
+      }
 
-    const payloads = Array.from(selectedEvents.values()).map(
-      ({ event, members }) => ({
-        leader_name: leaderName,
-        leader_email: leaderEmail,
-        leader_phone: leaderPhone,
-        college_name: isSmit ? "SMIT" : collegeName,
-        event_id: event.id,
-        event_name: event.name,
-        team_members: members, // Now verified to be array of objects
-        total_fees: totalPrice,
-        is_male: event.id === 21 ? leaderGender === "male" : false,
-        is_female: event.id === 21 ? leaderGender === "female" : false,
-      }),
-    );
+      if (existingRegistrations && existingRegistrations.length > 0) {
+        const registeredEventNames = existingRegistrations
+          .map((r) => r.event_name)
+          .join(", ");
 
-    const { error } = await supabase.from("registrations").insert(payloads);
+        setDuplicateEventNames(registeredEventNames);
+        setShowErrorModal(true);
+        return;
+      }
 
-    setLoading(false);
+      // Check for empty names and valid phones in members
+      let hasMemberError = false;
+      const newMemberErrors: Record<string, string> = {};
 
-    if (error) {
-      alert("Registration failed");
-    } else {
-      // Send confirmation email
-      try {
-        await sendConfirmationEmail({
-          name: leaderName,
-          email: leaderEmail,
-          phone: leaderPhone,
-          college: isSmit ? "SMIT" : collegeName,
-          events: Array.from(selectedEvents.values()).map(
-            ({ event, members }) => ({
-              eventName: event.name,
-              members: members
-                .map((m) => `${m.name.trim()} (${m.phone.trim()})`)
-                .filter(str => str.length > 3) // filter out empty ones roughly
-                .join(", "),
-              memberCount:
-                members.filter((m) => m.name.trim()).length + 1, // +1 for the leader
-            }),
-          ),
+      for (const [eventId, { members }] of selectedEvents.entries()) {
+        members.forEach((m, index) => {
+          // Name validation
+          if (!m.name.trim()) {
+            newMemberErrors[`${eventId}-${index}-name`] = "Name is required.";
+            hasMemberError = true;
+          }
+
+          // Phone validation
+          if (!m.phone.trim()) {
+            newMemberErrors[`${eventId}-${index}-phone`] = "Phone number is required.";
+            hasMemberError = true;
+          } else if (!/^\d{10}$/.test(m.phone.trim())) {
+            newMemberErrors[`${eventId}-${index}-phone`] = "Please enter a valid 10-digit phone number.";
+            hasMemberError = true;
+          }
         });
-      } catch (emailErr) {
-        console.error("Email failed:", emailErr);
       }
 
+      if (hasMemberError) {
+        setMemberErrors(newMemberErrors);
+        // Optional: scroll to first error
+        return;
+      }
+
+      setMemberErrors({}); // Clear errors if passed
+
+      setLoading(true);
+
+      const payloads = Array.from(selectedEvents.values()).map(
+        ({ event, members }) => ({
+          leader_name: leaderName,
+          leader_email: leaderEmail,
+          leader_phone: leaderPhone,
+          college_name: isSmit ? "SMIT" : collegeName,
+          event_id: event.id,
+          event_name: event.name,
+          team_members: members, // Now verified to be array of objects
+          total_fees: totalPrice,
+          is_male: event.id === 21 ? leaderGender === "male" : false,
+          is_female: event.id === 21 ? leaderGender === "female" : false,
+        }),
+      );
+
+      const { error } = await supabase.from("registrations").insert(payloads);
 
       setLoading(false);
-      // Update local state for remaining slots before clearing selected events
-      setAllEventCounts((prev) => {
-        const newCounts = { ...prev };
-        selectedEvents.forEach((_, eventId) => {
-          newCounts[eventId] = (newCounts[eventId] || 0) + 1;
-        });
-        return newCounts;
-      });
 
-      if (selectedEvents.has(21)) {
-        setMrMsKaalravCounts((prev) => ({
-          male: prev.male + (leaderGender === "male" ? 1 : 0),
-          female: prev.female + (leaderGender === "female" ? 1 : 0),
-        }));
+      if (error) {
+        alert("Registration failed");
+      } else {
+        // Send confirmation email
+        try {
+          await sendConfirmationEmail({
+            name: leaderName,
+            email: leaderEmail,
+            phone: leaderPhone,
+            college: isSmit ? "SMIT" : collegeName,
+            events: Array.from(selectedEvents.values()).map(
+              ({ event, members }) => ({
+                eventName: event.name,
+                members: members
+                  .map((m) => `${m.name.trim()} (${m.phone.trim()})`)
+                  .filter(str => str.length > 3)
+                  .join(", "),
+                memberCount:
+                  members.filter((m) => m.name.trim()).length + 1,
+                // Pass gender for Mr & Ms Kaalrav
+                ...(event.id === 21 && leaderGender ? { gender: leaderGender as "male" | "female" } : {}),
+              }),
+            ),
+          });
+        } catch (emailErr) {
+          console.error("❌ Confirmation email failed:", emailErr);
+          // Registration is already saved in Supabase — email failure
+          // should not block the success flow.
+        }
+
+
+        setLoading(false);
+        // Update local state for remaining slots before clearing selected events
+        setAllEventCounts((prev) => {
+          const newCounts = { ...prev };
+          selectedEvents.forEach((_, eventId) => {
+            newCounts[eventId] = (newCounts[eventId] || 0) + 1;
+          });
+          return newCounts;
+        });
+
+        if (selectedEvents.has(21)) {
+          setMrMsKaalravCounts((prev) => ({
+            male: prev.male + (leaderGender === "male" ? 1 : 0),
+            female: prev.female + (leaderGender === "female" ? 1 : 0),
+          }));
+        }
+
+        // alert("Registered Successfully"); // Replaced by modal
+        setShowSuccessModal(true);
+        setLeaderGender("");
+        setLeaderName("");
+        setLeaderEmail("");
+        setLeaderPhone("");
+        setCollegeName("");
+        setSelectedEvents(new Map());
+        setErrors({});
       }
 
-      // alert("Registered Successfully"); // Replaced by modal
-      setShowSuccessModal(true);
-      setLeaderGender("");
-      setLeaderName("");
-      setLeaderEmail("");
-      setLeaderPhone("");
-      setCollegeName("");
-      setSelectedEvents(new Map());
-      setErrors({});
+    } finally {
+      // ── Release submission lock ──
+      isSubmittingRef.current = false;
     }
   };
 
@@ -413,7 +437,7 @@ const RegisterPage = () => {
   );
 
   // Toggle to control registration availability
-  const REGISTRATION_OPEN = true;
+  const REGISTRATION_OPEN = false;
 
   if (!REGISTRATION_OPEN) {
     return (
