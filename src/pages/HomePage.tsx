@@ -10,7 +10,7 @@ import Countdown from "@/components/Countdown";
 import DragElements from "@/components/ui/drag-elements-demo";
 
 const IK = "https://ik.imagekit.io/aursh/assets";
-const logo = `${IK}/random/KAALRAV%20_26%20(1).webp`;
+const logo = `${IK}/random/kaalrav2026_final.webp`;
 const artistReveal = `${IK}/random/artistReveal.webp`;
 
 const images = [

@@ -31,11 +31,14 @@ const Footer: React.FC = () => {
             className="h-24 sm:h-36 object-contain opacity-90 drop-shadow-[0_0_10px_rgba(0,0,0,0.5)]"
           />
         </a>
-        <img
-          src={logo}
-          alt="KAALRAV Logo"
-          className="relative lg:absolute lg:top-1/2 lg:left-10 lg:-translate-y-1/2 h-24 sm:h-44 object-contain opacity-100 drop-shadow-[0_0_7px_rgba(0,0,0,1.2)] order-first lg:order-last"
-        />
+        <div className="relative lg:absolute lg:top-1/2 lg:left-10 lg:-translate-y-1/2 flex flex-col items-center order-first lg:order-last">
+          <img
+            src={logo}
+            alt="KAALRAV Logo"
+            className="h-24 sm:h-44 object-contain opacity-100 drop-shadow-[0_0_7px_rgba(0,0,0,1.2)]"
+          />
+          <span className="text-[#c9a84c] text-[10px] sm:text-xs font-semibold tracking-[0.25em] -mt-6 drop-shadow-[0_0_4px_rgba(0,0,0,0.9)]">2026</span>
+        </div>
       </div>
 
       {/* Copyright content */}
