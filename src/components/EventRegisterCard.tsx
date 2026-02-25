@@ -67,7 +67,6 @@ const EventRegisterCard = ({
         )}
         {!disabled &&
           !isFull &&
-          selected &&
           remainingSlots !== null &&
           remainingSlots !== undefined && (
             typeof remainingSlots === "string" ? (
@@ -75,7 +74,7 @@ const EventRegisterCard = ({
                 {remainingSlots}
               </p>
             ) : (
-              <p className="text-green-400 font-bold text-xl drop-shadow-[0_0_10px_rgba(74,222,128,0.8)]">
+              <p className={`font-bold text-xl drop-shadow-[0_0_10px_rgba(74,222,128,0.8)] ${remainingSlots <= 3 ? "text-orange-400" : "text-green-400"}`}>
                 {remainingSlots}
               </p>
             )
