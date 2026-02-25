@@ -2,13 +2,28 @@ import { useEffect, useRef, useState } from "react";
 import SponsorCard from "../components/SponsorCard";
 import FloatingLanterns from "../components/FloatingLanterns";
 const IK = "https://ik.imagekit.io/aursh/assets";
+const IK_SPONSORS = `${IK}/sponsors/currentSponsors`;
 const kraftonLogo = `${IK}/sponsors/krafton_sponsor_nxzhmv.webp`;
 const ffeastskmLogo = `${IK}/sponsors/ffeastskm.webp`;
 const bharatPetroleumLogo = `${IK}/sponsors/3_dsxjf3.webp`;
 const swaglokLogo = `${IK}/random/swaglok.webp`;
 const skcabLogo = `${IK}/random/sikkimCab.webp`;
 const cocaColaLogo = `${IK}/random/coca_cola_sponsor_gprgws.webp`;
+
+// Current sponsor logos
+const eastmojoLogo = new URL("../assets/currentSponsors/webp/LONG LOGO TRANSPARENCY.webp", import.meta.url).href;
+const sikkimChronicleLogo = `${IK_SPONSORS}/IMG_0423.webp`;
+const sikkimExpressLogo = `${IK_SPONSORS}/logo%20+%20SIKKIM%20EXPRESS.webp`;
 import TwinklingStars from "../components/TwinklingStars";
+
+const mediaPartners = [
+  { id: 101, name: "EastMojo", logo: eastmojoLogo, link: "https://www.eastmojo.com", className: "!max-w-[280px]" },
+  { id: 102, name: "Sikkim Chronicle", logo: sikkimChronicleLogo, link: "https://www.sikkimchronicle.com" },
+];
+
+const printMediaPartners = [
+  { id: 201, name: "Sikkim Express", logo: sikkimExpressLogo, link: "https://www.sikkimexpress.com" },
+];
 
 const previousSponsors = [
   { id: 11, name: "Coca-Cola", logo: cocaColaLogo, link: "https://www.coca-cola.com/in/en" },
@@ -26,9 +41,11 @@ const previousSponsors = [
 const Sponsors = () => {
   const [scrollY, setScrollY] = useState(0);
   const [firstVisible, setFirstVisible] = useState(false);
+  const [printMediaVisible, setPrintMediaVisible] = useState(false);
   const [secondVisible, setSecondVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const firstSectionRef = useRef<HTMLElement>(null);
+  const printMediaSectionRef = useRef<HTMLElement>(null);
   const secondSectionRef = useRef<HTMLElement>(null);
 
   // Start at top when opening Sponsors (e.g. from navbar)
@@ -67,6 +84,8 @@ const Sponsors = () => {
         entries.forEach((entry) => {
           if (entry.target === firstSectionRef.current && entry.isIntersecting)
             setFirstVisible(true);
+          if (entry.target === printMediaSectionRef.current && entry.isIntersecting)
+            setPrintMediaVisible(true);
           if (entry.target === secondSectionRef.current && entry.isIntersecting)
             setSecondVisible(true);
         });
@@ -74,6 +93,7 @@ const Sponsors = () => {
       { threshold: 0.15, rootMargin: "0px 0px -5% 0px" }
     );
     if (firstSectionRef.current) observer.observe(firstSectionRef.current);
+    if (printMediaSectionRef.current) observer.observe(printMediaSectionRef.current);
     if (secondSectionRef.current) observer.observe(secondSectionRef.current);
     return () => observer.disconnect();
   }, []);
@@ -149,11 +169,11 @@ const Sponsors = () => {
         </div>
       </section>
 
-      {/* Our Sponsors grid – parallax wrapper + reveal on scroll */}
+      {/* Media Partners section – reveal on scroll */}
       <section
         ref={firstSectionRef}
         className="mx-auto max-w-5xl px-4 py-12 sm:py-16"
-        aria-label="Sponsor logos"
+        aria-label="Media partner logos"
       >
         <div
           className={`transition-all duration-700 ease-out ${firstVisible
@@ -161,13 +181,67 @@ const Sponsors = () => {
             : "translate-y-8 opacity-0"
             }`}
         >
-          <div className="flex flex-col items-center justify-center py-20">
-            <h2 className="text-3xl font-bold text-primaryText text-center tracking-[0.2em] md:tracking-[0.3em] uppercase opacity-80 animate-pulse drop-shadow-[0_0_15px_rgba(255,215,0,0.5)]">
-              New Sponsors
-            </h2>
-            <h2 className="text-xl md:text-2xl mt-4 font-semibold text-secondaryText text-center tracking-widest uppercase opacity-60">
-              will be revealed soon
-            </h2>
+          <h2
+            className="text-2xl font-bold text-primaryText sm:text-3xl text-center mb-12 sm:mb-16 will-change-transform"
+            style={{
+              transform: !isMobile ? `translate3d(0, ${(scrollY - 600) * 0.15}px, 0)` : undefined,
+            }}
+          >
+            Media Partners
+          </h2>
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 max-w-2xl mx-auto">
+            {mediaPartners.map((sponsor, index) => {
+              const parallaxOffset = !isMobile ? -scrollY * (0.04 + index * 0.02) + 80 : 0;
+              return (
+                <div
+                  key={sponsor.id}
+                  style={{ transform: !isMobile ? `translate3d(0, ${parallaxOffset}px, 0)` : undefined }}
+                  className="will-change-transform"
+                >
+                  <SponsorCard
+                    name={sponsor.name}
+                    logo={sponsor.logo}
+                    link={sponsor.link}
+                    className={(sponsor as any).className}
+                  />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* Print Media Partner section – reveal on scroll */}
+      <section
+        ref={printMediaSectionRef}
+        className="mx-auto max-w-5xl px-4 py-12 sm:py-16"
+        aria-label="Print media partner logos"
+      >
+        <div
+          className={`transition-all duration-700 ease-out delay-100 ${printMediaVisible
+            ? "translate-y-0 opacity-100"
+            : "translate-y-8 opacity-0"
+            }`}
+        >
+          <h2
+            className="text-2xl font-bold text-primaryText sm:text-3xl text-center mb-12 sm:mb-16 will-change-transform"
+            style={{
+              transform: !isMobile ? `translate3d(0, ${(scrollY - 900) * 0.15}px, 0)` : undefined,
+            }}
+          >
+            Print Media Partner
+          </h2>
+          <div className="flex justify-center max-w-md mx-auto">
+            {printMediaPartners.map((sponsor) => (
+              <div key={sponsor.id} className="w-full">
+                <SponsorCard
+                  name={sponsor.name}
+                  logo={sponsor.logo}
+                  link={sponsor.link}
+                  className="!max-w-[300px]"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>
