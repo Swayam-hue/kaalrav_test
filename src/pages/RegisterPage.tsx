@@ -132,7 +132,7 @@ const RegisterPage = () => {
           const minMembers = Math.max((found.minTeamSize ?? 1) - 1, 0);
           setSelectedEvents(
             new Map([
-              [found.id, { event: found, members: Array(minMembers).fill({ name: "", phone: "" }) }],
+              [found.id, { event: found, members: Array.from({ length: minMembers }, () => ({ name: "", phone: "" })) }],
             ]),
           );
         }
@@ -147,7 +147,7 @@ const RegisterPage = () => {
         next.delete(event.id);
       } else {
         const minMembers = Math.max((event.minTeamSize ?? 1) - 1, 0);
-        next.set(event.id, { event, members: Array(minMembers).fill({ name: "", phone: "" }) });
+        next.set(event.id, { event, members: Array.from({ length: minMembers }, () => ({ name: "", phone: "" })) });
       }
       return next;
     });
@@ -219,6 +219,10 @@ const RegisterPage = () => {
       let hasError = false;
 
       if (!isSmit) {
+        if (!leaderName.trim()) {
+          alert("Please enter your full name.");
+          hasError = true;
+        }
         if (!emailRegex.test(leaderEmail)) {
           newErrors.email = "Please enter a valid email address.";
           hasError = true;
@@ -242,16 +246,54 @@ const RegisterPage = () => {
         return;
       }
 
-      // Double check if any selected event is full
+      // ── Live server-side slot re-check before inserting ──────────────────
+      // Re-fetch the CURRENT counts from Supabase so we never rely on
+      // potentially stale local state (fixes mobile race condition).
+      const selectedEventIds = Array.from(selectedEvents.keys());
+      const { data: liveCountsData, error: liveCountsError } = await supabase
+        .from("registrations")
+        .select("event_id")
+        .in("event_id", selectedEventIds);
+
+      if (liveCountsError) {
+        console.error("Error fetching live slot counts:", liveCountsError);
+        alert("Could not verify slot availability. Please try again.");
+        return;
+      }
+
+      // Build a fresh counts map from the live data
+      const liveCounts: Record<number, number> = {};
+      (liveCountsData || []).forEach((r) => {
+        liveCounts[r.event_id] = (liveCounts[r.event_id] || 0) + 1;
+      });
+
+      // Also fetch live gender counts for Mr & Ms Kaalrav if selected
+      let liveMrMsCounts = { male: mrMsKaalravCounts.male, female: mrMsKaalravCounts.female };
+      if (selectedEvents.has(21)) {
+        const { data: mrMsLive, error: mrMsLiveErr } = await supabase
+          .from("registrations")
+          .select("is_male, is_female")
+          .eq("event_id", 21);
+        if (!mrMsLiveErr && mrMsLive) {
+          liveMrMsCounts = {
+            male: mrMsLive.filter((r) => r.is_male).length,
+            female: mrMsLive.filter((r) => r.is_female).length,
+          };
+        }
+      }
+
+      // Double check if any selected event is full using live counts
       for (const [id, { event }] of selectedEvents.entries()) {
-        const currentCount = allEventCounts[id] || 0;
+        const currentCount = liveCounts[id] || 0;
         let isEventFull = (event as any).isFull === 1;
         if (!isEventFull && event.maxParticipants) {
           isEventFull = currentCount >= event.maxParticipants - (event.id === 21 ? 1 : 0);
         }
 
         if (isEventFull) {
-          alert(`Registration full for ${event.name}. Please deselect it.`);
+          alert(`Slots just filled up for "${event.name}". Please deselect it and try again.`);
+          // Sync local state with fresh counts so UI updates immediately
+          setAllEventCounts((prev) => ({ ...prev, ...liveCounts }));
           return;
         }
         // Check gender limits for Mr & Ms Kaalrav (ID 21)
@@ -262,16 +304,18 @@ const RegisterPage = () => {
           }
           if (
             leaderGender === "male" &&
-            mrMsKaalravCounts.male >= event.genderLimits.boys
+            liveMrMsCounts.male >= event.genderLimits.boys
           ) {
             alert("Male slots are full for Mr & Ms Kaalrav.");
+            setMrMsKaalravCounts(liveMrMsCounts);
             return;
           }
           if (
             leaderGender === "female" &&
-            mrMsKaalravCounts.female >= event.genderLimits.girls
+            liveMrMsCounts.female >= event.genderLimits.girls
           ) {
             alert("Female slots are full for Mr & Ms Kaalrav.");
+            setMrMsKaalravCounts(liveMrMsCounts);
             return;
           }
         }
@@ -350,8 +394,6 @@ const RegisterPage = () => {
       );
 
       const { error } = await supabase.from("registrations").insert(payloads);
-
-      setLoading(false);
 
       if (error) {
         alert("Registration failed");
@@ -592,70 +634,92 @@ const RegisterPage = () => {
         {!eventIdFromUrl && (
           <>
             <p className="text-lg mb-3">Choose Events <span className="text-red-500">*</span></p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              {(eventsData as any[]).map((item) => {
-                const currentCount = allEventCounts[item.id] || 0;
-                let isEventFull = item.isFull === 1;
 
-                if (!isEventFull && item.maxParticipants) {
-                  isEventFull = currentCount >= item.maxParticipants - (item.id === 21 ? 1 : 0);
-                }
 
-                // Special check for Mr & Ms Kaalrav
-                if (!isEventFull && item.id === 21 && item.genderLimits) {
-                  isEventFull =
-                    mrMsKaalravCounts.male >= item.genderLimits.boys &&
-                    mrMsKaalravCounts.female >= item.genderLimits.girls;
-                }
-
-                const remainingSlots = !isSmit
-                  ? (item.slotDisplay
-                    ? item.slotDisplay
-                    : item.maxParticipants
-                      ? Math.max(0, item.maxParticipants - (item.id === 21 ? 1 : 0) - currentCount)
-                      : item.genderLimits
-                        ? null
-                        : "∞")
-                  : null;
-
-                // Calculate custom stats for Mr & Ms Kaalrav (ID 21)
-                let customStats: React.ReactNode = undefined;
-                if (!isSmit && item.id === 21 && item.genderLimits) {
-                  const maleAvailable = Math.max(0, item.genderLimits.boys - mrMsKaalravCounts.male);
-                  const femaleAvailable = Math.max(0, item.genderLimits.girls - mrMsKaalravCounts.female);
-
-                  customStats = (
-                    <div className="flex flex-col text-xs font-semibold gap-0.5">
-                      <span className={maleAvailable > 0 ? "text-blue-400" : "text-red-500"}>
-                        Male - {maleAvailable > 0 ? `${maleAvailable} seats available` : "Full"}
-                      </span>
-                      <span className={femaleAvailable > 0 ? "text-pink-400" : "text-red-500"}>
-                        Female - {femaleAvailable > 0 ? `${femaleAvailable} seats available` : "Full"}
-                      </span>
-                    </div>
-                  );
-                }
-
-                return (
-                  <EventRegisterCard
+            {/* Loading skeleton — shown while slot counts are being fetched */}
+            {fetchingCounts ? (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                {(eventsData as any[]).map((item) => (
+                  <div
                     key={item.id}
-                    {...item}
-                    minTeamSize={item.minTeamSize ?? null}
-                    maxTeamSize={item.maxTeamSize ?? null}
-                    selected={selectedEvents.has(item.id)}
-                    disabled={!isSmit && (item.isFull === 1 || (!fetchingCounts && isEventFull))} // SMIT students shouldn't be blocked by internal limits if they use GForms
-                    isFull={!isSmit && (item.isFull === 1 || (!fetchingCounts && isEventFull))}
-                    remainingSlots={remainingSlots}
-                    customStats={customStats}
-                    onClick={() => {
-                      if (isSmit || (item.isFull !== 1 && (!fetchingCounts && !isEventFull))) {
-                        handleSelectEvent(item);
-                      }
-                    }}
-                  />
-                );
-              })}
-            </div>
+                    className="border border-secondaryText/30 bg-background/50 rounded-xl px-5 py-3 animate-pulse"
+                  >
+                    <div className="h-5 bg-white/10 rounded mb-3 w-3/4" />
+                    <div className="h-4 bg-white/10 rounded w-1/3 mb-3" />
+                    <div className="h-4 bg-white/10 rounded w-1/2" />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                {(eventsData as any[]).map((item) => {
+                  const currentCount = allEventCounts[item.id] || 0;
+                  let isEventFull = item.isFull === 1;
+
+                  if (!isEventFull && item.maxParticipants) {
+                    isEventFull = currentCount >= item.maxParticipants - (item.id === 21 ? 1 : 0);
+                  }
+
+                  // Special check for Mr & Ms Kaalrav
+                  if (!isEventFull && item.id === 21 && item.genderLimits) {
+                    isEventFull =
+                      mrMsKaalravCounts.male >= item.genderLimits.boys &&
+                      mrMsKaalravCounts.female >= item.genderLimits.girls;
+                  }
+
+                  const remainingSlots = !isSmit
+                    ? (item.slotDisplay
+                      ? item.slotDisplay
+                      : item.maxParticipants
+                        ? Math.max(0, item.maxParticipants - (item.id === 21 ? 1 : 0) - currentCount)
+                        : item.genderLimits
+                          ? null
+                          : "∞")
+                    : null;
+
+                  // Calculate custom stats for Mr & Ms Kaalrav (ID 21)
+                  let customStats: React.ReactNode = undefined;
+                  if (!isSmit && item.id === 21 && item.genderLimits) {
+                    const maleAvailable = Math.max(0, item.genderLimits.boys - mrMsKaalravCounts.male);
+                    const femaleAvailable = Math.max(0, item.genderLimits.girls - mrMsKaalravCounts.female);
+
+                    customStats = (
+                      <div className="flex flex-col text-xs font-semibold gap-0.5">
+                        <span className={maleAvailable > 0 ? "text-blue-400" : "text-red-500"}>
+                          Male - {maleAvailable > 0 ? `${maleAvailable} seats available` : "Full"}
+                        </span>
+                        <span className={femaleAvailable > 0 ? "text-pink-400" : "text-red-500"}>
+                          Female - {femaleAvailable > 0 ? `${femaleAvailable} seats available` : "Full"}
+                        </span>
+                      </div>
+                    );
+                  }
+
+                  // isEventFull is now only evaluated AFTER fetchingCounts is false,
+                  // so these guards are always based on confirmed server data.
+                  const cardDisabled = !isSmit && (item.isFull === 1 || isEventFull);
+
+                  return (
+                    <EventRegisterCard
+                      key={item.id}
+                      {...item}
+                      minTeamSize={item.minTeamSize ?? null}
+                      maxTeamSize={item.maxTeamSize ?? null}
+                      selected={selectedEvents.has(item.id)}
+                      disabled={cardDisabled}
+                      isFull={cardDisabled}
+                      remainingSlots={remainingSlots}
+                      customStats={customStats}
+                      onClick={() => {
+                        if (!cardDisabled) {
+                          handleSelectEvent(item);
+                        }
+                      }}
+                    />
+                  );
+                })}
+              </div>
+            )}
           </>
         )}
 
@@ -868,7 +932,7 @@ const RegisterPage = () => {
           <p className="mt-8 text-center text-sm md:text-base text-gray-200 leading-relaxed font-medium">
             📋 Please read the{" "}
             <a
-              href="/KAALRAV 2026 RULEBOOK (3)_final.pdf"
+              href="/KAALRAV_2026_RULEBOOK.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="text-pink-400 underline underline-offset-4 decoration-pink-400/50 hover:text-pink-300 hover:decoration-pink-300 transition-colors font-semibold"

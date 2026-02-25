@@ -25,3 +25,9 @@ dist-ssr
 *_original.*
 
 .env
+
+# Large files - host on CDN instead
+*.pdf
+public/KAALRAV_2026_RULEBOOK.pdf
+
+
