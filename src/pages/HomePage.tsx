@@ -142,8 +142,10 @@ const Home: React.FC = () => {
           <img
             src={logo}
             alt="KAALRAV Logo"
-            className="w-[85%] sm:w-3/4 md:w-2/3 lg:w-1/2 h-auto object-contain drop-shadow-[0_0_50px_rgba(0,0,0,0.8)]"
+            className="w-full sm:w-5/6 md:w-3/4 lg:w-3/5 h-auto object-contain drop-shadow-[0_0_50px_rgba(0,0,0,0.8)]"
           />
+        </div>
+        <div className="absolute bottom-8 sm:bottom-12 left-0 right-0 z-10 flex justify-center">
           <div ref={countdownRef} className="will-change-opacity transition-opacity duration-100 ease-out">
             <Countdown />
           </div>
