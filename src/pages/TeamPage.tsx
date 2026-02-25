@@ -1,5 +1,6 @@
 import React from "react";
 
+
 const IK = "https://ik.imagekit.io/aursh/assets/profile";
 const arve_garg = `${IK}/IMG-20260212-WA0061%20-%20Arve%20Garg.webp`;
 const Afsa_Zafreen_Ansari = `${IK}/IMG_20260207_122157%20-%20Afsa%20Zafreen%20Ansari.webp`;
@@ -75,6 +76,7 @@ const TeamPage = () => {
       <div className="p-2">
         <p className="text-center text-sm md:text-base font-light text-white max-w-xl mx-auto">
           "WE ARE GOING TO NEED A BIGGER SERVER...."
+
           <br />
           for all this talent.
         </p>

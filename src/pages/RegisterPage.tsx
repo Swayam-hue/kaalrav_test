@@ -635,6 +635,7 @@ const RegisterPage = () => {
           <>
             <p className="text-lg mb-3">Choose Events <span className="text-red-500">*</span></p>
 
+
             {/* Loading skeleton — shown while slot counts are being fetched */}
             {fetchingCounts ? (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
