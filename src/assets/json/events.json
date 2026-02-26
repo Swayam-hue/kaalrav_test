@@ -247,7 +247,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/BGMI.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/bgmi.webp",
     "id": 12,
     "name": "BGMI",
     "category": "Group",
@@ -267,7 +267,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/RealCricket.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/rc.webp",
     "id": 13,
     "name": "Real Cricket",
     "category": "Group",
@@ -410,10 +410,7 @@
     "venue": "Main Stage",
     "minTeamSize": 1,
     "maxTeamSize": 1,
-    "genderLimits": {
-      "boys": 6,
-      "girls": 6
-    },
+    "maxParticipants": 6,
     "POC": "Afsa Zafreen Ansari",
     "Number": 9064951567,
     "price": 599,

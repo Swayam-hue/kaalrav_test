@@ -19,7 +19,7 @@ const Footer: React.FC = () => {
             <li className="text-white mt-4 font-semibold tracking-wide">Follow us</li>
             <li className="inline-flex items-center gap-4 justify-center lg:justify-end">
               <InstagramIcon size={24} color="#ffffff" link="https://www.instagram.com/kaalrav" />
-              <FacebookIcon size={24} color="#ffffff" link="https://www.facebook.com/SMIT.StudentCouncil.SMIT?rdid=Nf3594Iplr2848Hp&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F17Xn79xxPg%2F#" />
+              <FacebookIcon size={24} color="#ffffff" link="https://www.facebook.com/kaalravsmit/" />
               <GmailIcon size={24} color="#ffffff" email="kaalrav2026@gmail.com" />
             </li>
           </ul>

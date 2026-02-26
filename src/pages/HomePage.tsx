@@ -11,7 +11,8 @@ import DragElements from "@/components/ui/drag-elements-demo";
 
 const IK = "https://ik.imagekit.io/aursh/assets";
 const logo = `${IK}/random/kaalrav2026_final.webp`;
-const artistReveal = `${IK}/random/artistReveal.webp`;
+const artistCard1 = `${IK}/random/website%20card%20(1).webp`;
+const artistCard2 = `${IK}/random/website%20card%20(2).webp`;
 
 const images = [
   `${IK}/gallery/177A0796.webp`,
@@ -48,7 +49,7 @@ const Home: React.FC = () => {
   }, []);
 
   // Memoize random values for cards to prevent re-renders causing jumps
-  const cardImages = [artistReveal, artistReveal, artistReveal, `${IK}/random/ash.webp`];
+  const cardImages = [artistCard2, artistCard1, `${IK}/random/ash.webp`];
   const cardsData = useMemo(() => {
     return cardImages.map((image) => ({
       src: image,
