@@ -3,12 +3,6 @@ import SponsorCard from "../components/SponsorCard";
 import FloatingLanterns from "../components/FloatingLanterns";
 const IK = "https://ik.imagekit.io/aursh/assets";
 const IK_SPONSORS = `${IK}/sponsors/currentSponsors`;
-const kraftonLogo = `${IK}/sponsors/krafton_sponsor_nxzhmv.webp`;
-const ffeastskmLogo = `${IK}/sponsors/ffeastskm.webp`;
-const bharatPetroleumLogo = `${IK}/sponsors/3_dsxjf3.webp`;
-const swaglokLogo = `${IK}/random/swaglok.webp`;
-const skcabLogo = `${IK}/random/sikkimCab.webp`;
-const cocaColaLogo = `${IK}/random/coca_cola_sponsor_gprgws.webp`;
 
 // Current sponsor logos
 const eastmojoLogo = new URL("../assets/currentSponsors/webp/LONG LOGO TRANSPARENCY.webp", import.meta.url).href;
@@ -18,21 +12,14 @@ import TwinklingStars from "../components/TwinklingStars";
 
 const mediaPartners = [
   { id: 101, name: "EastMojo", logo: eastmojoLogo, link: "https://www.eastmojo.com", className: "!max-w-[280px]" },
-  { id: 102, name: "Sikkim Chronicle", logo: sikkimChronicleLogo, link: "https://www.sikkimchronicle.com" },
+  { id: 102, name: "Sikkim Chronicle", logo: sikkimChronicleLogo, link: "https://www.thesikkimchronicle.com/" },
 ];
 
 const printMediaPartners = [
   { id: 201, name: "Sikkim Express", logo: sikkimExpressLogo, link: "https://www.sikkimexpress.com" },
 ];
 
-const previousSponsors = [
-  { id: 11, name: "Coca-Cola", logo: cocaColaLogo, link: "https://www.coca-cola.com/in/en" },
-  { id: 12, name: "KRAFTON India Esports", logo: kraftonLogo, link: "https://krafton.in/" },
-  { id: 10, name: "Bharat Petroleum", logo: bharatPetroleumLogo, link: "https://www.bharatpetroleum.in/index" },
-  { id: 9, name: "SK Cab", logo: skcabLogo, link: "https://cab.sntd.in/" },
-  { id: 8, name: "Fastest Fast Sikkim", logo: ffeastskmLogo, link: "https://www.facebook.com/Fastestfastsikkim/" },
-  { id: 7, name: "SwaGlok", logo: swaglokLogo, link: "" },
-];
+
 
 /**
  * Sponsors page: hero with title + scroll hint, then parallax sponsor sections
@@ -42,11 +29,9 @@ const Sponsors = () => {
   const [scrollY, setScrollY] = useState(0);
   const [firstVisible, setFirstVisible] = useState(false);
   const [printMediaVisible, setPrintMediaVisible] = useState(false);
-  const [secondVisible, setSecondVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const firstSectionRef = useRef<HTMLElement>(null);
   const printMediaSectionRef = useRef<HTMLElement>(null);
-  const secondSectionRef = useRef<HTMLElement>(null);
 
   // Start at top when opening Sponsors (e.g. from navbar)
   useEffect(() => {
@@ -86,15 +71,12 @@ const Sponsors = () => {
             setFirstVisible(true);
           if (entry.target === printMediaSectionRef.current && entry.isIntersecting)
             setPrintMediaVisible(true);
-          if (entry.target === secondSectionRef.current && entry.isIntersecting)
-            setSecondVisible(true);
         });
       },
       { threshold: 0.15, rootMargin: "0px 0px -5% 0px" }
     );
     if (firstSectionRef.current) observer.observe(firstSectionRef.current);
     if (printMediaSectionRef.current) observer.observe(printMediaSectionRef.current);
-    if (secondSectionRef.current) observer.observe(secondSectionRef.current);
     return () => observer.disconnect();
   }, []);
 
@@ -185,6 +167,7 @@ const Sponsors = () => {
             className="text-2xl font-bold text-primaryText sm:text-3xl text-center mb-12 sm:mb-16 will-change-transform"
             style={{
               transform: !isMobile ? `translate3d(0, ${(scrollY - 600) * 0.15}px, 0)` : undefined,
+              textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
             }}
           >
             Media Partners
@@ -227,6 +210,7 @@ const Sponsors = () => {
             className="text-2xl font-bold text-primaryText sm:text-3xl text-center mb-12 sm:mb-16 will-change-transform"
             style={{
               transform: !isMobile ? `translate3d(0, ${(scrollY - 900) * 0.15}px, 0)` : undefined,
+              textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
             }}
           >
             Print Media Partner
@@ -246,53 +230,6 @@ const Sponsors = () => {
         </div>
       </section>
 
-      {/* Our Previous Sponsors – parallax wrapper + reveal on scroll */}
-      <section
-        ref={secondSectionRef}
-        className="mx-auto max-w-5xl px-4 pt-6 pb-20 sm:pt-10 sm:pb-24 relative z-10"
-        aria-label="Previous sponsor logos"
-      >
-        <div
-          className={`transition-all duration-700 ease-out delay-150 ${secondVisible
-            ? "translate-y-0 opacity-100"
-            : "translate-y-8 opacity-0"
-            }`}
-        >
-          <h2
-            className={`text-2xl font-bold text-primaryText sm:text-3xl text-center ${isMobile ? "mb-12" : "mb-28 sm:mb-40"} will-change-transform`}
-            style={{
-              transform: !isMobile ? `translate3d(0, ${(scrollY - 1100) * 0.15}px, 0)` : undefined,
-            }}
-          >
-            Our Previous Sponsors
-          </h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
-            {previousSponsors.map((sponsor, index) => {
-              const colIndex = index % 3;
-              // Reduced speed and added positive 'offset' to prevent overlap with header
-              // Since scrollY is large here, we need to compensate.
-              const parallaxOffset = -scrollY * (0.04 + colIndex * 0.02) + 120;
-
-              return (
-                <div
-                  key={sponsor.id}
-                  style={{ transform: !isMobile ? `translate3d(0, ${parallaxOffset}px, 0)` : undefined }}
-                  className="will-change-transform"
-                >
-                  <SponsorCard
-                    name={sponsor.name}
-                    logo={sponsor.logo}
-                    // @ts-ignore
-                    className={sponsor.className}
-                    // @ts-ignore
-                    link={sponsor.link}
-                  />
-                </div>
-              );
-            })}
-          </div>
-        </div>
-      </section>
     </div>
   );
 };

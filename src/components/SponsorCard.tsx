@@ -15,7 +15,7 @@ const SponsorCard = ({ name, logo, className = "", link }: SponsorCardProps) => 
       <img
         src={logo}
         alt={`${name} logo`}
-        className={`max-w-[200px] w-full h-auto object-contain md:grayscale md:hover:grayscale-0 md:hover:scale-105 transition-all duration-300 ${className}`}
+        className={`max-w-[200px] w-full h-auto object-contain transition-all duration-300 ${className}`}
       />
     </div>
   );

@@ -48,10 +48,7 @@ const RegisterPage = () => {
   const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>(
     {},
   ); // Map of eventId -> count
-  const [mrMsKaalravCounts, setMrMsKaalravCounts] = useState<{
-    male: number;
-    female: number;
-  }>({ male: 0, female: 0 });
+
 
   // Form states
   const [leaderName, setLeaderName] = useState("");
@@ -95,18 +92,7 @@ const RegisterPage = () => {
           setAllEventCounts(counts);
         }
 
-        const { data: mrMsData, error: mrMsError } = await supabase
-          .from("registrations")
-          .select("is_male, is_female")
-          .eq("event_id", 21); // ID 21 is Mr & Ms Kaalrav
 
-        if (mrMsError) {
-          console.error("Error fetching Mr & Ms Kaalrav counts:", mrMsError);
-        } else if (mrMsData) {
-          const maleCount = mrMsData.filter((r) => r.is_male).length;
-          const femaleCount = mrMsData.filter((r) => r.is_female).length;
-          setMrMsKaalravCounts({ male: maleCount, female: femaleCount });
-        }
       } finally {
         setFetchingCounts(false);
       }
@@ -267,27 +253,13 @@ const RegisterPage = () => {
         liveCounts[r.event_id] = (liveCounts[r.event_id] || 0) + 1;
       });
 
-      // Also fetch live gender counts for Mr & Ms Kaalrav if selected
-      let liveMrMsCounts = { male: mrMsKaalravCounts.male, female: mrMsKaalravCounts.female };
-      if (selectedEvents.has(21)) {
-        const { data: mrMsLive, error: mrMsLiveErr } = await supabase
-          .from("registrations")
-          .select("is_male, is_female")
-          .eq("event_id", 21);
-        if (!mrMsLiveErr && mrMsLive) {
-          liveMrMsCounts = {
-            male: mrMsLive.filter((r) => r.is_male).length,
-            female: mrMsLive.filter((r) => r.is_female).length,
-          };
-        }
-      }
 
       // Double check if any selected event is full using live counts
       for (const [id, { event }] of selectedEvents.entries()) {
         const currentCount = liveCounts[id] || 0;
         let isEventFull = (event as any).isFull === 1;
         if (!isEventFull && event.maxParticipants) {
-          isEventFull = currentCount >= event.maxParticipants - (event.id === 21 ? 1 : 0);
+          isEventFull = currentCount >= event.maxParticipants;
         }
 
         if (isEventFull) {
@@ -296,28 +268,10 @@ const RegisterPage = () => {
           setAllEventCounts((prev) => ({ ...prev, ...liveCounts }));
           return;
         }
-        // Check gender limits for Mr & Ms Kaalrav (ID 21)
-        if (id === 21 && event.genderLimits) {
-          if (!leaderGender) {
-            alert("Please select your gender for Mr & Ms Kaalrav.");
-            return;
-          }
-          if (
-            leaderGender === "male" &&
-            liveMrMsCounts.male >= event.genderLimits.boys
-          ) {
-            alert("Male slots are full for Mr & Ms Kaalrav.");
-            setMrMsKaalravCounts(liveMrMsCounts);
-            return;
-          }
-          if (
-            leaderGender === "female" &&
-            liveMrMsCounts.female >= event.genderLimits.girls
-          ) {
-            alert("Female slots are full for Mr & Ms Kaalrav.");
-            setMrMsKaalravCounts(liveMrMsCounts);
-            return;
-          }
+        // For Mr & Ms Kaalrav, gender selection is required for DB tracking
+        if (id === 21 && !leaderGender) {
+          alert("Please select your gender for Mr & Ms Kaalrav.");
+          return;
         }
       }
 
@@ -436,12 +390,7 @@ const RegisterPage = () => {
           return newCounts;
         });
 
-        if (selectedEvents.has(21)) {
-          setMrMsKaalravCounts((prev) => ({
-            male: prev.male + (leaderGender === "male" ? 1 : 0),
-            female: prev.female + (leaderGender === "female" ? 1 : 0),
-          }));
-        }
+
 
         // alert("Registered Successfully"); // Replaced by modal
         setShowSuccessModal(true);
@@ -657,43 +606,18 @@ const RegisterPage = () => {
                   let isEventFull = item.isFull === 1;
 
                   if (!isEventFull && item.maxParticipants) {
-                    isEventFull = currentCount >= item.maxParticipants - (item.id === 21 ? 1 : 0);
-                  }
-
-                  // Special check for Mr & Ms Kaalrav
-                  if (!isEventFull && item.id === 21 && item.genderLimits) {
-                    isEventFull =
-                      mrMsKaalravCounts.male >= item.genderLimits.boys &&
-                      mrMsKaalravCounts.female >= item.genderLimits.girls;
+                    isEventFull = currentCount >= item.maxParticipants;
                   }
 
                   const remainingSlots = !isSmit
                     ? (item.slotDisplay
                       ? item.slotDisplay
                       : item.maxParticipants
-                        ? Math.max(0, item.maxParticipants - (item.id === 21 ? 1 : 0) - currentCount)
-                        : item.genderLimits
-                          ? null
-                          : "∞")
+                        ? Math.max(0, item.maxParticipants - currentCount)
+                        : "∞")
                     : null;
 
-                  // Calculate custom stats for Mr & Ms Kaalrav (ID 21)
                   let customStats: React.ReactNode = undefined;
-                  if (!isSmit && item.id === 21 && item.genderLimits) {
-                    const maleAvailable = Math.max(0, item.genderLimits.boys - mrMsKaalravCounts.male);
-                    const femaleAvailable = Math.max(0, item.genderLimits.girls - mrMsKaalravCounts.female);
-
-                    customStats = (
-                      <div className="flex flex-col text-xs font-semibold gap-0.5">
-                        <span className={maleAvailable > 0 ? "text-blue-400" : "text-red-500"}>
-                          Male - {maleAvailable > 0 ? `${maleAvailable} seats available` : "Full"}
-                        </span>
-                        <span className={femaleAvailable > 0 ? "text-pink-400" : "text-red-500"}>
-                          Female - {femaleAvailable > 0 ? `${femaleAvailable} seats available` : "Full"}
-                        </span>
-                      </div>
-                    );
-                  }
 
                   // isEventFull is now only evaluated AFTER fetchingCounts is false,
                   // so these guards are always based on confirmed server data.
@@ -771,7 +695,7 @@ const RegisterPage = () => {
                       const remainingSlots = event.slotDisplay
                         ? event.slotDisplay
                         : event.maxParticipants
-                          ? Math.max(0, event.maxParticipants - (event.id === 21 ? 1 : 0) - currentCount)
+                          ? Math.max(0, event.maxParticipants - currentCount)
                           : "∞";
 
                       return (
@@ -811,7 +735,7 @@ const RegisterPage = () => {
                           </p>
 
                           {/* Gender Selection for Mr & Ms Kaalrav - inside the card */}
-                          {eventId === 21 && event.genderLimits && (
+                          {eventId === 21 && (
                             <div className="mt-4 border-t pt-4 border-white/10">
                               <p className="mb-2 font-semibold">Please select your Gender <span className="text-red-500">*</span></p>
                               <div className="flex gap-6">

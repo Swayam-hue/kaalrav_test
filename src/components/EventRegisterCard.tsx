@@ -57,7 +57,9 @@ const EventRegisterCard = ({
         ) : (
           <div className="flex gap-2 items-center text-sm">
             <Users size={16} />
-            {minTeamSize ?? 1} - {maxTeamSize ?? "∞"}
+            {minTeamSize != null && maxTeamSize != null && minTeamSize === maxTeamSize
+              ? `Fixed Size - ${minTeamSize}`
+              : `${minTeamSize ?? 1} - ${maxTeamSize ?? "∞"}`}
           </div>
         )}
         {(disabled || isFull) && (
