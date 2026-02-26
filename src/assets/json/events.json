@@ -1,7 +1,7 @@
 [
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/BattleOfBands.webp?updatedAt=1771495656997",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/battleofBands.webp",
     "id": 1,
     "name": "Battle of Bands",
     "category": "Group",
@@ -20,7 +20,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/FashionShow.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/fashionShow.webp",
     "id": 2,
     "name": "Fashion Show",
     "category": "Group",
@@ -39,7 +39,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/Trifecta.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/trifecta.webp",
     "id": 3,
     "name": "Trifecta 4.0",
     "category": "Group",
@@ -58,7 +58,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/WhereIsMyPassPort.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/where%20is%20my%20passport.webp",
     "id": 4,
     "name": "Where is my Passport?",
     "category": "Group",
@@ -77,7 +77,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/TreasureHunt.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/Treasure%20hunt.webp",
     "id": 5,
     "name": "Treasure Hunt",
     "category": "Group",
@@ -96,7 +96,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/WesternDance.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/groupDanceWestern.webp",
     "id": 6,
     "name": "Western Dance (GROUP)",
     "category": "Group",
@@ -115,7 +115,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/EasternDance.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/groupDanceEastern.webp",
     "id": 7,
     "name": "Eastern Dance (GROUP)",
     "category": "Group",
@@ -134,7 +134,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/WesternDanceSolo.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/tr:rt-270/westerDancesolo.webp",
     "id": 14,
     "name": "Western Dance (SOLO)",
     "category": "Solo",
@@ -153,7 +153,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/EasternDanceSolo.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/easternDanceSolo.webp",
     "id": 22,
     "name": "Eastern Dance (SOLO)",
     "category": "Solo",
@@ -228,7 +228,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/FacePainting.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/Face%20Painting.webp",
     "id": 11,
     "name": "Face Painting",
     "category": "Group",
@@ -287,7 +287,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/WesternSingingSolo.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/tr:rt-270/westernSingingsolo.webp",
     "id": 15,
     "name": "Western Singing (SOLO)",
     "category": "Solo",
@@ -306,7 +306,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/EasternSingingSolo.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/easternSingingsolo.webp",
     "id": 16,
     "name": "Eastern Singing (SOLO)",
     "category": "Solo",
@@ -381,7 +381,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/SpellOQuest.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/SpellOquest.webp",
     "id": 20,
     "name": "Spell O Quest",
     "category": "Solo",
@@ -400,7 +400,7 @@
   },
   {
     "isFull": 0,
-    "img": "https://ik.imagekit.io/aursh/assets/eventsImages/MrandMrs.webp",
+    "img": "https://ik.imagekit.io/aursh/assets/eventsPage/mrmrskaalrav.webp",
     "id": 21,
     "name": "Mr & Ms Kaalrav",
     "category": "Special",
