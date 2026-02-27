@@ -16,7 +16,7 @@ const FloatingLanterns = () => {
 
     useEffect(() => {
         // Generate random lanterns
-        const count = 30;
+        const count = 12; // Decreased from 30
         const newLanterns: Lantern[] = [];
         for (let i = 0; i < count; i++) {
             newLanterns.push({

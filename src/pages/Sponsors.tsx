@@ -22,14 +22,16 @@ const printMediaPartners = [
 
 
 /**
- * Sponsors page: hero with title + scroll hint, then parallax sponsor sections
- * with smooth reveal on scroll.
+ * Sponsors page:
+ * On Mobile (< 768px): Uses the original design with parallax, scroll spy, and two sections.
+ * On Desktop (>= 768px): Uses the new unified static inline grid.
  */
 const Sponsors = () => {
   const [scrollY, setScrollY] = useState(0);
   const [firstVisible, setFirstVisible] = useState(false);
   const [printMediaVisible, setPrintMediaVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+
   const firstSectionRef = useRef<HTMLElement>(null);
   const printMediaSectionRef = useRef<HTMLElement>(null);
 
@@ -41,13 +43,15 @@ const Sponsors = () => {
   // Check for mobile device
   useEffect(() => {
     const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
+    checkMobile(); // Check on mount
     window.addEventListener("resize", checkMobile);
     return () => window.removeEventListener("resize", checkMobile);
   }, []);
 
   // Smooth parallax: update scroll position with requestAnimationFrame
   useEffect(() => {
+    if (!isMobile) return; // Only need scroll tracking on mobile
+
     let ticking = false;
     const onScroll = () => {
       if (!ticking) {
@@ -60,10 +64,12 @@ const Sponsors = () => {
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isMobile]);
 
-  // Reveal sections when they enter viewport
+  // Reveal sections when they enter viewport (mobile only)
   useEffect(() => {
+    if (!isMobile) return;
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -78,7 +84,7 @@ const Sponsors = () => {
     if (firstSectionRef.current) observer.observe(firstSectionRef.current);
     if (printMediaSectionRef.current) observer.observe(printMediaSectionRef.current);
     return () => observer.disconnect();
-  }, []);
+  }, [isMobile]);
 
   // Disable right-click on the page
   useEffect(() => {
@@ -91,145 +97,198 @@ const Sponsors = () => {
     };
   }, []);
 
-
-
-
-
-  return (
-    <div className="w-full relative overflow-hidden">
-      <TwinklingStars />
-      <FloatingLanterns />
-      {/* Hero: only title, paragraph, and scroll-down hint (first thing user sees) */}
-      <section
-        className="min-h-screen flex flex-col justify-center items-center px-4 pt-24 pb-16 transition-opacity duration-700"
-        aria-label="Sponsors introduction"
-      >
-        <div className="text-center max-w-2xl mx-auto">
-          <h1
-            className="text-3xl font-bold text-primaryText sm:text-4xl md:text-5xl tracking-tight will-change-transform"
-            style={{
-              transform: !isMobile ? `translate3d(0, ${scrollY * 0.5}px, 0)` : undefined,
-              opacity: !isMobile ? Math.max(0, 1 - scrollY / 400) : 1,
-              filter: !isMobile ? `blur(${Math.min(10, scrollY * 0.02)}px)` : undefined,
-              // Glow starts at 0 and intensifies with scroll
-              textShadow: `0 0 20px rgba(255, 215, 0, ${Math.min(0.8, scrollY * 0.01)}), 0 0 40px rgba(255, 215, 0, ${Math.min(0.6, scrollY * 0.01)})`
-            }}
-          >
-            Our Present Sponsors
-          </h1>
-          <p
-            className="mt-4 text-secondaryText text-base sm:text-lg md:text-xl leading-relaxed will-change-transform"
-            style={{
-              transform: !isMobile ? `translate3d(0, ${scrollY * 0.7}px, 0)` : undefined,
-              opacity: !isMobile ? Math.max(0, 1 - scrollY / 300) : 1,
-              filter: !isMobile ? `blur(${Math.min(10, scrollY * 0.04)}px)` : undefined
-            }}
-          >
-            We are grateful for the support of these organizations.
-          </p>
-          <p className="mt-12 sm:mt-16 text-secondaryText/90 text-sm sm:text-base tracking-wide">
-            Explore Sponsors
-          </p>
-          <div
-            className="mt-2 flex justify-center animate-scroll-hint"
-            aria-hidden
-          >
-            <svg
-              className="w-6 h-6 text-primaryText/80"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M19 14l-7 7m0 0l-7-7m7 7V3"
-              />
-            </svg>
-          </div>
-        </div>
-      </section>
-
-      {/* Media Partners section – reveal on scroll */}
-      <section
-        ref={firstSectionRef}
-        className="mx-auto max-w-5xl px-4 py-12 sm:py-16"
-        aria-label="Media partner logos"
-      >
-        <div
-          className={`transition-all duration-700 ease-out ${firstVisible
-            ? "translate-y-0 opacity-100"
-            : "translate-y-8 opacity-0"
-            }`}
+  // ==========================================
+  // MOBILE RENDER (Original Parallax Layout)
+  // ==========================================
+  if (isMobile) {
+    return (
+      <div className="w-full relative overflow-hidden">
+        <TwinklingStars />
+        <FloatingLanterns />
+        {/* Hero: only title, paragraph, and scroll-down hint */}
+        <section
+          className="min-h-screen flex flex-col justify-center items-center px-4 pt-24 pb-16 transition-opacity duration-700"
+          aria-label="Sponsors introduction"
         >
-          <h2
-            className="text-2xl font-bold text-primaryText sm:text-3xl text-center mb-12 sm:mb-16 will-change-transform"
-            style={{
-              transform: !isMobile ? `translate3d(0, ${(scrollY - 600) * 0.15}px, 0)` : undefined,
-              textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
-            }}
+          <div className="text-center max-w-2xl mx-auto">
+            <h1
+              className="text-3xl font-bold text-primaryText sm:text-4xl tracking-tight will-change-transform"
+              style={{
+                transform: `translate3d(0, ${scrollY * 0.5}px, 0)`,
+                opacity: Math.max(0, 1 - scrollY / 400),
+                filter: `blur(${Math.min(10, scrollY * 0.02)}px)`,
+                textShadow: `0 0 20px rgba(255, 215, 0, ${Math.min(0.8, scrollY * 0.01)}), 0 0 40px rgba(255, 215, 0, ${Math.min(0.6, scrollY * 0.01)})`
+              }}
+            >
+              Our Present Sponsors
+            </h1>
+            <p
+              className="mt-4 text-secondaryText text-base sm:text-lg leading-relaxed will-change-transform"
+              style={{
+                transform: `translate3d(0, ${scrollY * 0.7}px, 0)`,
+                opacity: Math.max(0, 1 - scrollY / 300),
+                filter: `blur(${Math.min(10, scrollY * 0.04)}px)`
+              }}
+            >
+              We are grateful for the support of these organizations.
+            </p>
+            <p className="mt-12 sm:mt-16 text-secondaryText/90 text-sm tracking-wide">
+              Explore Sponsors
+            </p>
+            <div
+              className="mt-2 flex justify-center animate-scroll-hint"
+              aria-hidden
+            >
+              <svg
+                className="w-6 h-6 text-primaryText/80"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                />
+              </svg>
+            </div>
+          </div>
+        </section>
+
+        {/* Media Partners section – reveal on scroll */}
+        <section
+          ref={firstSectionRef}
+          className="mx-auto max-w-5xl px-4 py-12"
+          aria-label="Media partner logos"
+        >
+          <div
+            className={`transition-all duration-700 ease-out ${firstVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+              }`}
           >
-            Media Partners
-          </h2>
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 max-w-2xl mx-auto">
-            {mediaPartners.map((sponsor, index) => {
-              const parallaxOffset = !isMobile ? -scrollY * (0.04 + index * 0.02) + 80 : 0;
-              return (
-                <div
-                  key={sponsor.id}
-                  style={{ transform: !isMobile ? `translate3d(0, ${parallaxOffset}px, 0)` : undefined }}
-                  className="will-change-transform"
-                >
+            <h2
+              className="text-2xl font-bold text-primaryText text-center mb-12 will-change-transform"
+              style={{
+                transform: `translate3d(0, ${(scrollY - 600) * 0.15}px, 0)`,
+                textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
+              }}
+            >
+              Media Partners
+            </h2>
+            <div className="grid grid-cols-1 gap-6 max-w-2xl mx-auto">
+              {mediaPartners.map((sponsor, index) => {
+                const parallaxOffset = -scrollY * (0.04 + index * 0.02) + 80;
+                return (
+                  <div
+                    key={sponsor.id}
+                    className="will-change-transform"
+                    style={{ transform: `translate3d(0, ${parallaxOffset}px, 0)` }}
+                  >
+                    <SponsorCard
+                      name={sponsor.name}
+                      logo={sponsor.logo}
+                      link={sponsor.link}
+                      className={(sponsor as any).className}
+                    />
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Print Media Partner section – reveal on scroll */}
+        <section
+          ref={printMediaSectionRef}
+          className="mx-auto max-w-5xl px-4 py-12"
+          aria-label="Print media partner logos"
+        >
+          <div
+            className={`transition-all duration-700 ease-out delay-100 ${printMediaVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+              }`}
+          >
+            <h2
+              className="text-2xl font-bold text-primaryText text-center mb-12 will-change-transform"
+              style={{
+                transform: `translate3d(0, ${(scrollY - 900) * 0.15}px, 0)`,
+                textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
+              }}
+            >
+              Print Media Partner
+            </h2>
+            <div className="flex justify-center max-w-md mx-auto">
+              {printMediaPartners.map((sponsor) => (
+                <div key={sponsor.id} className="w-full">
                   <SponsorCard
                     name={sponsor.name}
                     logo={sponsor.logo}
                     link={sponsor.link}
-                    className={(sponsor as any).className}
+                    className="!max-w-[300px]"
                   />
                 </div>
-              );
-            })}
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Print Media Partner section – reveal on scroll */}
+      </div>
+    );
+  }
+
+  // ==========================================
+  // DESKTOP RENDER (New Unified Static Grid)
+  // ==========================================
+  return (
+    <div className="w-full relative overflow-hidden">
+      <TwinklingStars />
+      <FloatingLanterns />
+
+      {/* Main Content Section */}
       <section
-        ref={printMediaSectionRef}
-        className="mx-auto max-w-5xl px-4 py-12 sm:py-16"
-        aria-label="Print media partner logos"
+        className="min-h-screen flex flex-col items-center px-4 pt-32 pb-16"
+        aria-label="Sponsors introduction and logos"
       >
-        <div
-          className={`transition-all duration-700 ease-out delay-100 ${printMediaVisible
-            ? "translate-y-0 opacity-100"
-            : "translate-y-8 opacity-0"
-            }`}
-        >
-          <h2
-            className="text-2xl font-bold text-primaryText sm:text-3xl text-center mb-12 sm:mb-16 will-change-transform"
+        {/* Title */}
+        <div className="text-center max-w-2xl mx-auto mb-16 sm:mb-20">
+          <h1
+            className="text-3xl font-bold text-primaryText sm:text-4xl md:text-5xl tracking-tight"
             style={{
-              transform: !isMobile ? `translate3d(0, ${(scrollY - 900) * 0.15}px, 0)` : undefined,
-              textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
+              textShadow: "0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2)"
             }}
           >
-            Print Media Partner
-          </h2>
-          <div className="flex justify-center max-w-md mx-auto">
-            {printMediaPartners.map((sponsor) => (
-              <div key={sponsor.id} className="w-full">
+            Our Present Sponsors
+          </h1>
+        </div>
+
+        {/* Sponsor Cards Grid */}
+        <div className="w-full mx-auto max-w-7xl">
+          <div className="flex flex-col lg:flex-row lg:justify-center lg:items-center gap-8 sm:gap-12 max-w-5xl mx-auto">
+            {[...mediaPartners, ...printMediaPartners].map((sponsor) => (
+              <div
+                key={sponsor.id}
+                className="w-full lg:w-auto transform transition-transform duration-300 hover:scale-105 hover:-translate-y-2"
+              >
                 <SponsorCard
                   name={sponsor.name}
                   logo={sponsor.logo}
                   link={sponsor.link}
-                  className="!max-w-[300px]"
+                  className={(sponsor as any).className || "!w-full lg:!w-72"}
                 />
               </div>
             ))}
           </div>
+
+          <div className="text-center mt-16 sm:mt-20">
+            <p className="text-secondaryText text-lg sm:text-xl md:text-2xl leading-relaxed">
+              We are grateful for the support of these organizations.
+            </p>
+          </div>
         </div>
       </section>
-
     </div>
   );
 };

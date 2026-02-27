@@ -7,6 +7,8 @@ import EventsPage from "./pages/EventsPage";
 import Sponsors from "./pages/Sponsors";
 import TeamPage from "./pages/TeamPage";
 import RegisterPage from "./pages/RegisterPage";
+import AdminPage from "./pages/AdminPage";
+import PaymentPage from "./pages/PaymentPage";
 import Footer from "./components/footer"
 import NotFoundPage from "./pages/NotFoundPage";
 import Loader from "./components/Loader";
@@ -57,6 +59,8 @@ function App() {
               <Route path="/sponsors" element={<Sponsors />} />
               <Route path="/team" element={<TeamPage />} />
               <Route path="/register" element={<RegisterPage />} />
+              <Route path="/payment" element={<PaymentPage />} />
+              <Route path="/admin" element={<AdminPage />} />
               <Route path="*" element={<NotFoundPage />} />
             </Routes>
           </div>
