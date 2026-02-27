@@ -11,8 +11,13 @@ import Footer from "./components/footer"
 import NotFoundPage from "./pages/NotFoundPage";
 import Loader from "./components/Loader";
 import { useState, useEffect } from "react";
+import { SITE_MAINTENANCE } from "./config/config";
+import MaintenancePage from "./pages/MaintenancePage";
 
 function App() {
+  // Site-wide maintenance mode — short-circuit everything
+  if (SITE_MAINTENANCE) return <MaintenancePage />;
+
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
