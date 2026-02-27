@@ -5,7 +5,7 @@ const path = require('path');
 // CONFIGURATION
 // ==========================================
 // Replace with your live React app URL before running in production!
-const APP_URL = "http://localhost:5173";
+const APP_URL = "https://kaalrav.in/";
 
 // Your Supabase Credentials (from .env)
 const SUPABASE_URL = "https://cxggrcheklkoesqzzhhj.supabase.co";
@@ -166,7 +166,7 @@ async function generateReminders() {
         const paymentPortalUrl = `${APP_URL}/payment?email=${encodeURIComponent(user.email)}`;
 
         // Construct the WhatsApp Message
-        const message = `Hello ${user.name},\n\nWe noticed you've registered for ${user.events.length > 1 ? 'events' : 'an event'} (*${eventNames}*) at *Kaalrav'26*, but your payment is currently pending.\n\nTo complete your registration, please clear the due amount of ₹${user.totalDue} using your custom payment link below:\n\n🔗 ${paymentPortalUrl}\n\nSlots for each event are limited. So confirm your seat by making the payment 27th February 2026 (12:00 AM).If you have already paid, please click the link to submit your UTR/Transaction Number so we can verify your ticket.\n\nThank you!\nTeam Kaalrav`;
+        const message = `Hello ${user.name},\n\nWe noticed you've registered for ${user.events.length > 1 ? 'events' : 'an event'} (*${eventNames}*) at *Kaalrav'26*, but your payment is currently pending.\n\nTo complete your registration, please clear the due amount of ₹${user.totalDue} using your custom payment link below:\n\n ${paymentPortalUrl}\n\nSlots for each event are limited. So confirm your seat by making the payment 27th February 2026 (12:00 AM).If you have already paid, please click the link to submit your UTR/Transaction Number so we can verify your ticket.\n\nThank you!\nTeam Kaalrav`;
 
         // Encode specifically for WhatsApp Web API
         const waLink = `https://wa.me/${user.phoneClean}?text=${strictURIEncode(message)}`;
