@@ -32,7 +32,7 @@ const PaymentPage = () => {
 
             try {
                 const { data, error } = await supabase
-                    .from("registrations")
+                    .from("new_registrations_")
                     .select("*")
                     .eq("leader_email", emailParam.trim())
                     .eq("payment_status", "pending");
@@ -74,7 +74,7 @@ const PaymentPage = () => {
         try {
             // 1. Global Duplication Check
             const { data: existingUtr, error: utrCheckError } = await supabase
-                .from("registrations")
+                .from("new_registrations_")
                 .select("id")
                 .eq("utr_number", trimmedUtr)
                 .limit(1);
@@ -96,7 +96,7 @@ const PaymentPage = () => {
             const pendingIds = pendingRegistrations.map((r) => r.id);
 
             const { error: updateError } = await supabase
-                .from("registrations")
+                .from("new_registrations_")
                 .update({ utr_number: trimmedUtr })
                 .in("id", pendingIds);
 

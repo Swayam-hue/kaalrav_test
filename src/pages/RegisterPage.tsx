@@ -57,6 +57,7 @@ const RegisterPage = () => {
   const [leaderPhone, setLeaderPhone] = useState("");
   const [collegeName, setCollegeName] = useState("");
   const [leaderGender, setLeaderGender] = useState<"male" | "female" | "">("");
+  const [needsAccommodation, setNeedsAccommodation] = useState(false);
 
   // Validation State & Refs
   const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
@@ -89,7 +90,7 @@ const RegisterPage = () => {
       setFetchingCounts(true);
       try {
         const { data, error } = await supabase
-          .from("registrations")
+          .from("new_registrations_")
           .select("event_id");
 
         if (error) {
@@ -247,7 +248,7 @@ const RegisterPage = () => {
       // potentially stale local state (fixes mobile race condition).
       const selectedEventIds = Array.from(selectedEvents.keys());
       const { data: liveCountsData, error: liveCountsError } = await supabase
-        .from("registrations")
+        .from("new_registrations_")
         .select("event_id")
         .in("event_id", selectedEventIds);
 
@@ -365,7 +366,7 @@ const RegisterPage = () => {
           utr_number: null,
         }));
 
-        const { error } = await supabase.from("registrations").insert(freePayloads);
+        const { error } = await supabase.from("new_registrations_").insert(freePayloads);
 
         if (error) {
           alert("Registration failed");
@@ -422,7 +423,7 @@ const RegisterPage = () => {
     try {
       // Check for duplicate UTR
       const { data: existingUtr, error: utrCheckError } = await supabase
-        .from("registrations")
+        .from("new_registrations_")
         .select("id")
         .eq("utr_number", trimmedUtr)
         .limit(1);
@@ -445,7 +446,7 @@ const RegisterPage = () => {
         utr_number: trimmedUtr,
       }));
 
-      const { error } = await supabase.from("registrations").insert(payloads);
+      const { error } = await supabase.from("new_registrations_").insert(payloads);
 
       if (error) {
         alert("Registration failed");
@@ -921,13 +922,58 @@ const RegisterPage = () => {
           Registration Fee : ₹ {isSmit ? 0 : totalPrice}
         </div>
 
+        {/* Accommodation Section */}
+        {!isSmit && (
+          <div className="mt-8 border border-purple-500/20 bg-gradient-to-r from-purple-500/5 to-transparent rounded-xl p-5">
+            <label className="flex items-center gap-3 cursor-pointer group">
+              <div className="relative flex items-center justify-center w-6 h-6 shrink-0">
+                <input
+                  type="checkbox"
+                  checked={needsAccommodation}
+                  onChange={(e) => setNeedsAccommodation(e.target.checked)}
+                  className="peer appearance-none w-6 h-6 border-2 border-purple-500/50 rounded bg-transparent checked:bg-purple-600 checked:border-purple-600 transition-all cursor-pointer"
+                />
+                <Check className="absolute w-4 h-4 text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+              </div>
+              <span className="text-white font-medium select-none group-hover:text-purple-200 transition-colors">
+                Do you want accommodation?
+              </span>
+            </label>
+
+            <AnimatePresence>
+              {needsAccommodation && (
+                <motion.div
+                  initial={{ opacity: 0, height: 0, marginTop: 0 }}
+                  animate={{ opacity: 1, height: "auto", marginTop: 16 }}
+                  exit={{ opacity: 0, height: 0, marginTop: 0 }}
+                  className="overflow-hidden"
+                >
+                  <div className="p-4 bg-black/40 border border-purple-500/30 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <p className="text-sm text-gray-300">
+                      Please fill out the accommodation form to secure your stay during Kaalrav'26.
+                    </p>
+                    <a
+                      href="https://forms.gle/iPPNYwntZn2a1cDE8"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold rounded-lg transition-colors shadow-[0_0_15px_rgba(147,51,234,0.3)] hover:shadow-[0_0_20px_rgba(147,51,234,0.5)] flex items-center justify-center gap-2"
+                    >
+                      <span>Fill Form</span>
+                      <span className="text-lg leading-none">↗</span>
+                    </a>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        )}
 
         {/* Terms & Conditions Notice */}
         {!isSmit && (
           <p className="mt-8 text-center text-sm md:text-base text-gray-200 leading-relaxed font-medium">
             Please read the{" "}
             <a
-              href="https://ik.imagekit.io/aursh/assets/rulebook/KAALRAV%202026%20RULEBOOK_5-compressed.pdf"
+              href="https://ik.imagekit.io/aursh/assets/rulebook/KAALRAV%202026%20RULEBOOK_20260227_102408_0000_compressed.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="text-pink-400 underline underline-offset-4 decoration-pink-400/50 hover:text-pink-300 hover:decoration-pink-300 transition-colors font-semibold"
@@ -983,6 +1029,29 @@ const RegisterPage = () => {
             </div>
           </div>
         )}
+
+        {/* Admin Contact Info */}
+        <div className="mt-8 mb-4 border border-purple-500/20 bg-gradient-to-r from-purple-500/10 via-purple-500/5 to-purple-500/10 rounded-xl p-5 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-purple-500/20 flex items-center justify-center border border-purple-500/30">
+              <span className="text-lg">📞</span>
+            </div>
+            <div>
+              <p className="text-white font-medium text-sm">Need Help?</p>
+              <p className="text-gray-400 text-xs">Contact our admins for registration related queries</p>
+            </div>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-6">
+            <a href="tel:+916387636285" className="flex items-center gap-2 px-4 py-2 rounded-lg bg-black/40 border border-purple-500/20 hover:border-purple-500/50 hover:bg-purple-500/10 transition-all group whitespace-nowrap">
+              <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-purple-400 group-hover:shadow-[0_0_8px_rgba(168,85,247,0.8)]"></span>
+              <span className="text-sm font-medium tracking-wide text-purple-200 whitespace-nowrap">+91 63876 36285</span>
+            </a>
+            <a href="tel:+919093480091" className="flex items-center gap-2 px-4 py-2 rounded-lg bg-black/40 border border-purple-500/20 hover:border-purple-500/50 hover:bg-purple-500/10 transition-all group whitespace-nowrap">
+              <span className="w-1.5 h-1.5 shrink-0 rounded-full bg-purple-400 group-hover:shadow-[0_0_8px_rgba(168,85,247,0.8)]"></span>
+              <span className="text-sm font-medium tracking-wide text-purple-200 whitespace-nowrap">+91 90934 80091</span>
+            </a>
+          </div>
+        </div>
       </form>
 
       {/* Payment QR Step Overlay — portaled to body to escape z-10 stacking context */}
@@ -1116,7 +1185,8 @@ const RegisterPage = () => {
                 <div className="flex items-center justify-center gap-2 mb-6 px-4 py-3 rounded-lg border border-purple-500/20 bg-purple-500/5">
                   <span className="text-lg">📞</span>
                   <p className="text-sm text-gray-300">
-                    Admin Contact: <a href="tel:8434494442" className="font-semibold text-purple-300 hover:text-purple-200 transition-colors">8434494442</a>
+                    Admin Contact 1: <a href="tel:+91 63876 36285" className="font-semibold text-purple-300 hover:text-purple-200 transition-colors">+91 63876 36285</a>
+                    Admin Contact 2: <a href="tel:+91 90934 80091" className="font-semibold text-purple-300 hover:text-purple-200 transition-colors">+91 90934 80091</a>
                   </p>
                 </div>
                 <button
