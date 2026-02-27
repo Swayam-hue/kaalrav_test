@@ -43,7 +43,8 @@ const EventRegisterCard = ({
       <img
         src={img || ""}
         alt=""
-        className="w-full h-full object-cover opacity-20 blur-sm absolute top-0 left-0 pointer-events-none"
+        loading="lazy"
+        className="w-full h-full object-cover opacity-10 absolute top-0 left-0 pointer-events-none"
       />
       <p className="text-primaryText text-lg font-semibold mb-2">{name}</p>
 

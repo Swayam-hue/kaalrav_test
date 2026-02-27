@@ -247,7 +247,9 @@ const EventsPage = () => {
                     <div className="">
                       <p>Team Size</p>
                       <p className="text-sm text-secondaryText">
-                        {selectedEvent.minTeamSize} - {selectedEvent.maxTeamSize}
+                        {selectedEvent.minTeamSize != null && selectedEvent.maxTeamSize != null && selectedEvent.minTeamSize === selectedEvent.maxTeamSize
+                          ? `Fixed Size - ${selectedEvent.minTeamSize}`
+                          : `${selectedEvent.minTeamSize ?? 1} - ${selectedEvent.maxTeamSize ?? "∞"}`}
                       </p>
                     </div>
                   </div>

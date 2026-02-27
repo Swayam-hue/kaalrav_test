@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, AlertCircle } from "lucide-react";
@@ -6,7 +7,7 @@ import eventsData from "../assets/json/events.json";
 import EventRegisterCard from "@/components/EventRegisterCard";
 import GradientText from "@/components/GradientText";
 import { supabase } from "@/lib/supabase";
-import { sendConfirmationEmail } from "../email";
+import { QRCodeSVG } from "qrcode.react";
 
 interface EventType {
   id: number;
@@ -72,6 +73,15 @@ const RegisterPage = () => {
 
   // Member validation state: Map<eventId, Map<memberIndex, errorString>>
   const [memberErrors, setMemberErrors] = useState<Record<string, string>>({});
+
+  // ─── PAYMENT STEP STATES ──────────────────────────────────────────
+  const [showPaymentStep, setShowPaymentStep] = useState(false);
+  const [utrNumber, setUtrNumber] = useState("");
+  const [utrError, setUtrError] = useState("");
+  const [paymentSubmitting, setPaymentSubmitting] = useState(false);
+  // Store validated payloads between form-validation and final submission
+  const validatedPayloadsRef = useRef<any[] | null>(null);
+  const UPI_ID = import.meta.env.VITE_UPI_ID || "CHANGE_ME@upi";
 
   // Fetch ALL registration counts on mount
   useEffect(() => {
@@ -330,8 +340,7 @@ const RegisterPage = () => {
 
       setMemberErrors({}); // Clear errors if passed
 
-      setLoading(true);
-
+      // ── Build payloads (without payment fields — those are added at final submit) ──
       const payloads = Array.from(selectedEvents.values()).map(
         ({ event, members }) => ({
           leader_name: leaderName,
@@ -340,72 +349,132 @@ const RegisterPage = () => {
           college_name: isSmit ? "SMIT" : collegeName,
           event_id: event.id,
           event_name: event.name,
-          team_members: members, // Now verified to be array of objects
-          total_fees: totalPrice,
+          team_members: members,
+          total_fees: event.price || 0,
           is_male: event.id === 21 ? leaderGender === "male" : false,
           is_female: event.id === 21 ? leaderGender === "female" : false,
         }),
       );
 
-      const { error } = await supabase.from("registrations").insert(payloads);
+      // ── FREE EVENTS: Skip payment step entirely ──
+      if (totalPrice === 0) {
+        setLoading(true);
+        const freePayloads = payloads.map((p) => ({
+          ...p,
+          payment_status: "verified",
+          utr_number: null,
+        }));
 
-      if (error) {
-        alert("Registration failed");
-      } else {
-        // Send confirmation email
-        try {
-          await sendConfirmationEmail({
-            name: leaderName,
-            email: leaderEmail,
-            phone: leaderPhone,
-            college: isSmit ? "SMIT" : collegeName,
-            events: Array.from(selectedEvents.values()).map(
-              ({ event, members }) => ({
-                eventName: event.name,
-                members: members
-                  .map((m) => `${m.name.trim()} (${m.phone.trim()})`)
-                  .filter(str => str.length > 3)
-                  .join(", "),
-                memberCount:
-                  members.filter((m) => m.name.trim()).length + 1,
-                // Pass gender for Mr & Ms Kaalrav
-                ...(event.id === 21 && leaderGender ? { gender: leaderGender as "male" | "female" } : {}),
-              }),
-            ),
+        const { error } = await supabase.from("registrations").insert(freePayloads);
+
+        if (error) {
+          alert("Registration failed");
+        } else {
+          setLoading(false);
+          setAllEventCounts((prev) => {
+            const newCounts = { ...prev };
+            selectedEvents.forEach((_, eventId) => {
+              newCounts[eventId] = (newCounts[eventId] || 0) + 1;
+            });
+            return newCounts;
           });
-        } catch (emailErr) {
-          console.error("❌ Confirmation email failed:", emailErr);
-          // Registration is already saved in Supabase — email failure
-          // should not block the success flow.
+
+          setShowSuccessModal(true);
+          setLeaderGender("");
+          setLeaderName("");
+          setLeaderEmail("");
+          setLeaderPhone("");
+          setCollegeName("");
+          setSelectedEvents(new Map());
+          setErrors({});
         }
-
-
-        setLoading(false);
-        // Update local state for remaining slots before clearing selected events
-        setAllEventCounts((prev) => {
-          const newCounts = { ...prev };
-          selectedEvents.forEach((_, eventId) => {
-            newCounts[eventId] = (newCounts[eventId] || 0) + 1;
-          });
-          return newCounts;
-        });
-
-
-
-        // alert("Registered Successfully"); // Replaced by modal
-        setShowSuccessModal(true);
-        setLeaderGender("");
-        setLeaderName("");
-        setLeaderEmail("");
-        setLeaderPhone("");
-        setCollegeName("");
-        setSelectedEvents(new Map());
-        setErrors({});
+        return;
       }
+
+      // ── PAID EVENTS: Show QR payment step ──
+      validatedPayloadsRef.current = payloads;
+      setUtrNumber("");
+      setUtrError("");
+      setShowPaymentStep(true);
 
     } finally {
       // ── Release submission lock ──
       isSubmittingRef.current = false;
+    }
+  };
+
+  // ── FINAL SUBMIT: Called after user enters UTR ────────────────────
+  const handleFinalSubmit = async () => {
+    // Validate UTR
+    const trimmedUtr = utrNumber.trim();
+    if (!trimmedUtr) {
+      setUtrError("Please enter your UTR/transaction reference number.");
+      return;
+    }
+    if (trimmedUtr.length < 10) {
+      setUtrError("UTR number should be at least 10 characters.");
+      return;
+    }
+
+    setPaymentSubmitting(true);
+    setUtrError("");
+
+    try {
+      // Check for duplicate UTR
+      const { data: existingUtr, error: utrCheckError } = await supabase
+        .from("registrations")
+        .select("id")
+        .eq("utr_number", trimmedUtr)
+        .limit(1);
+
+      if (utrCheckError) {
+        console.error("Error checking UTR:", utrCheckError);
+        setUtrError("Could not verify UTR. Please try again.");
+        return;
+      }
+
+      if (existingUtr && existingUtr.length > 0) {
+        setUtrError("This UTR number has already been used. Please enter a different one.");
+        return;
+      }
+
+      // Insert with payment fields
+      const payloads = (validatedPayloadsRef.current || []).map((p) => ({
+        ...p,
+        payment_status: "pending",
+        utr_number: trimmedUtr,
+      }));
+
+      const { error } = await supabase.from("registrations").insert(payloads);
+
+      if (error) {
+        alert("Registration failed");
+        return;
+      }
+
+      // Success — update UI
+      setAllEventCounts((prev) => {
+        const newCounts = { ...prev };
+        selectedEvents.forEach((_, eventId) => {
+          newCounts[eventId] = (newCounts[eventId] || 0) + 1;
+        });
+        return newCounts;
+      });
+
+      setShowPaymentStep(false);
+      setShowSuccessModal(true);
+      setLeaderGender("");
+      setLeaderName("");
+      setLeaderEmail("");
+      setLeaderPhone("");
+      setCollegeName("");
+      setSelectedEvents(new Map());
+      setErrors({});
+      setUtrNumber("");
+      validatedPayloadsRef.current = null;
+
+    } finally {
+      setPaymentSubmitting(false);
     }
   };
 
@@ -434,9 +503,9 @@ const RegisterPage = () => {
         />
 
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.4 }}
           className="z-10 max-w-2xl"
         >
 
@@ -498,7 +567,7 @@ const RegisterPage = () => {
           {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
         </div>
         <div className="mb-4">
-          <p className="mb-1">Phone Number <span className="text-red-500">*</span></p>
+          <p className="mb-1">WhatsApp Number <span className="text-red-500">*</span></p>
           <input
             ref={phoneRef}
             value={leaderPhone}
@@ -650,8 +719,9 @@ const RegisterPage = () => {
         {/* SMIT Specific: Show Google Form Links for Selected Events */}
         {isSmit && selectedEvents.size > 0 && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.2 }}
             className="mt-8 space-y-4"
           >
             <p className="text-lg font-semibold mb-3">Complete Registration</p>
@@ -678,9 +748,10 @@ const RegisterPage = () => {
         <AnimatePresence>
           {!isSmit && (
             <motion.div
-              initial={{ opacity: 0, height: 0, overflow: "hidden" }}
-              animate={{ opacity: 1, height: "auto", overflow: "visible" }}
-              exit={{ opacity: 0, height: 0, overflow: "hidden" }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
             >
 
 
@@ -876,7 +947,7 @@ const RegisterPage = () => {
                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -20, scale: 0.95 }}
-                transition={{ duration: 0.3, ease: [0.04, 0.62, 0.23, 0.98] }}
+                transition={{ duration: 0.15 }}
               >
                 <button
                   type="submit"
@@ -901,111 +972,210 @@ const RegisterPage = () => {
             <div className="flex items-start gap-3 px-4 py-3 rounded-lg border border-amber-500/20 bg-amber-500/5">
               <span className="text-amber-400 text-lg leading-none mt-0.5">💳</span>
               <p className="text-sm text-amber-200/90 leading-relaxed">
-                Final payment to be done at the <span className="font-semibold text-amber-300">reception desk</span> before the event.
+                Payment via <span className="font-semibold text-amber-300">UPI QR code</span> will be shown after form submission.
               </p>
             </div>
             <div className="flex items-start gap-3 px-4 py-3 rounded-lg border border-blue-500/20 bg-blue-500/5">
               <span className="text-blue-400 text-lg leading-none mt-0.5">✉️</span>
               <p className="text-sm text-blue-200/90 leading-relaxed">
-                Email confirmation will <span className="font-semibold text-blue-300">finalise the registration</span> only.
+                Your registration will be <span className="font-semibold text-blue-300">confirmed after payment verification</span>.
               </p>
             </div>
           </div>
         )}
       </form>
 
-      {/* Success Modal */}
-      <AnimatePresence>
-        {showSuccessModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-              onClick={() => setShowSuccessModal(false)}
-            />
+      {/* Payment QR Step Overlay — portaled to body to escape z-10 stacking context */}
+      {createPortal(
+        <AnimatePresence>
+          {showPaymentStep && (
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+              {/* Backdrop */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 bg-black/80 backdrop-blur-md"
+              />
 
-            {/* Modal Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative bg-[#1a1a1a] border border-gray-700 p-8 rounded-2xl shadow-2xl max-w-md w-full text-center z-10 overflow-hidden"
-            >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500" />
+              {/* Payment Card */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                className="relative bg-[#141414] border border-gray-700/50 p-5 sm:p-8 rounded-2xl shadow-[0_0_60px_rgba(0,0,0,0.5)] max-w-sm sm:max-w-md w-full z-10 max-h-[90vh] overflow-y-auto"
+              >
+                {/* Top accent */}
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500" />
 
-              <div className="mx-auto w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mb-6">
-                <Check className="text-green-500 w-8 h-8" />
-              </div>
+                <h3 className="text-lg sm:text-xl font-bold text-white mb-1 text-center mt-2">
+                  Complete Payment
+                </h3>
+                <p className="text-gray-400 text-xs sm:text-sm text-center mb-5">
+                  Scan the QR code to pay <span className="font-bold text-amber-300">₹{totalPrice}</span> via UPI
+                </p>
 
-              <h3 className="text-2xl font-bold text-white mb-4">
-                Registration Successful!
-              </h3>
+                {/* QR Code */}
+                <div className="flex justify-center mb-4">
+                  <div className="bg-white p-3 sm:p-4 rounded-xl shadow-lg">
+                    <QRCodeSVG
+                      value={`upi://pay?pa=${UPI_ID}&pn=Kaalrav2026&am=${totalPrice}&cu=INR&tn=Kaalrav26-Registration`}
+                      size={160}
+                      level="H"
+                    />
+                  </div>
+                </div>
 
-              <p className="text-gray-300 mb-8 leading-relaxed">
-                Thank you for registering in the event, please check the email sent on your registered mail id for further process.
-              </p>
+                <p className="text-center text-gray-500 text-[11px] mb-5">UPI ID: <span className="text-gray-300 font-mono">{UPI_ID}</span></p>
 
-              <button
+                {/* UTR Input */}
+                <div className="mb-3">
+                  <label className="block text-xs sm:text-sm text-gray-300 mb-1.5">
+                    UTR / Transaction Reference Number <span className="text-red-500">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    value={utrNumber}
+                    onChange={(e) => {
+                      setUtrNumber(e.target.value);
+                      if (utrError) setUtrError("");
+                    }}
+                    placeholder="Enter 12-digit UTR number"
+                    className={`w-full h-11 px-4 bg-[#0a0a0a] border rounded-lg text-white placeholder-gray-500 focus:outline-none transition-colors font-mono tracking-wider text-sm ${utrError ? "border-red-500 shadow-[0_0_15px_rgba(255,0,0,0.3)]" : "border-gray-700 focus:border-amber-500"
+                      }`}
+                  />
+                  {utrError && <p className="text-red-400 text-xs mt-1.5">{utrError}</p>}
+                </div>
+
+                <div className="flex items-start gap-2 mb-5 px-1">
+                  <AlertCircle className="w-3.5 h-3.5 text-amber-400 mt-0.5 shrink-0" />
+                  <p className="text-[11px] text-gray-500 leading-relaxed">
+                    Enter the UTR number from your UPI app's transaction details after payment.
+                  </p>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setShowPaymentStep(false);
+                      validatedPayloadsRef.current = null;
+                    }}
+                    className="flex-1 py-2.5 border border-gray-700 text-gray-300 rounded-xl hover:bg-white/5 transition-colors font-medium text-sm"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleFinalSubmit}
+                    disabled={paymentSubmitting}
+                    className={`flex-1 py-2.5 rounded-xl text-white font-semibold transition-all shadow-lg text-sm ${paymentSubmitting
+                      ? "bg-gray-600 cursor-not-allowed"
+                      : "bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 hover:shadow-amber-500/25"
+                      }`}
+                  >
+                    {paymentSubmitting ? "Submitting..." : "Submit Registration"}
+                  </button>
+                </div>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
+
+      {/* Success Modal — portaled */}
+      {createPortal(
+        <AnimatePresence>
+          {showSuccessModal && (
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 bg-black/60 backdrop-blur-sm"
                 onClick={() => setShowSuccessModal(false)}
-                className="w-full py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-blue-500/25"
+              />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                className="relative bg-[#1a1a1a] border border-gray-700 p-8 rounded-2xl shadow-2xl max-w-md w-full text-center z-10 overflow-hidden"
               >
-                Close
-              </button>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500" />
+                <div className="mx-auto w-16 h-16 bg-green-500/20 rounded-full flex items-center justify-center mb-6">
+                  <Check className="text-green-500 w-8 h-8" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  Registration Received!
+                </h3>
+                <p className="text-gray-300 mb-6 leading-relaxed">
+                  Your registration will be confirmed once the admin verifies and accepts your payment. A <span className="font-semibold text-blue-300">confirmation email</span> will be sent to you thereafter.
+                </p>
+                <div className="flex items-center justify-center gap-2 mb-6 px-4 py-3 rounded-lg border border-purple-500/20 bg-purple-500/5">
+                  <span className="text-lg">📞</span>
+                  <p className="text-sm text-gray-300">
+                    Admin Contact: <a href="tel:8434494442" className="font-semibold text-purple-300 hover:text-purple-200 transition-colors">8434494442</a>
+                  </p>
+                </div>
+                <button
+                  onClick={() => setShowSuccessModal(false)}
+                  className="w-full py-3 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-500 hover:to-blue-600 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-blue-500/25"
+                >
+                  Close
+                </button>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
 
-      {/* Error Modal */}
-      <AnimatePresence>
-        {showErrorModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              className="absolute inset-0 bg-black/60 backdrop-blur-sm"
-              onClick={() => setShowErrorModal(false)}
-            />
-
-            {/* Modal Card */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 20 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="relative bg-[#1a1a1a] border border-red-500/50 p-8 rounded-2xl shadow-2xl max-w-md w-full text-center z-10 overflow-hidden"
-            >
-              <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-orange-500 to-red-500" />
-
-              <div className="mx-auto w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mb-6">
-                <AlertCircle className="text-red-500 w-8 h-8" />
-              </div>
-
-              <h3 className="text-2xl font-bold text-white mb-4">
-                Registration Failed
-              </h3>
-
-              <p className="text-gray-300 mb-8 leading-relaxed">
-                This email is already registered for the event(s): <br />
-                <span className="text-red-400 font-semibold">{duplicateEventNames}</span>
-              </p>
-
-              <button
+      {/* Error Modal — portaled */}
+      {createPortal(
+        <AnimatePresence>
+          {showErrorModal && (
+            <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4">
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                className="absolute inset-0 bg-black/60 backdrop-blur-sm"
                 onClick={() => setShowErrorModal(false)}
-                className="w-full py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-red-500/25"
+              />
+              <motion.div
+                initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                animate={{ opacity: 1, scale: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                className="relative bg-[#1a1a1a] border border-red-500/50 p-8 rounded-2xl shadow-2xl max-w-md w-full text-center z-10 overflow-hidden"
               >
-                Close
-              </button>
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-orange-500 to-red-500" />
+                <div className="mx-auto w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mb-6">
+                  <AlertCircle className="text-red-500 w-8 h-8" />
+                </div>
+                <h3 className="text-2xl font-bold text-white mb-4">
+                  Registration Failed
+                </h3>
+                <p className="text-gray-300 mb-8 leading-relaxed">
+                  This email is already registered for the event(s): <br />
+                  <span className="text-red-400 font-semibold">{duplicateEventNames}</span>
+                </p>
+                <button
+                  onClick={() => setShowErrorModal(false)}
+                  className="w-full py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-red-500/25"
+                >
+                  Close
+                </button>
+              </motion.div>
+            </div>
+          )}
+        </AnimatePresence>,
+        document.body
+      )}
     </div >
   );
 };
 
 export default RegisterPage;
+
