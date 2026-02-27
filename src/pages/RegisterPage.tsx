@@ -154,7 +154,7 @@ const RegisterPage = () => {
       const { data, error } = await supabase
         .from("registrations")
         .select("event_id")
-        .ilike("college_name", effectiveCollege);
+        .ilike("college_name", `%${effectiveCollege}%`);
 
       if (cancelled) return;
       if (error) {
@@ -361,7 +361,7 @@ const RegisterPage = () => {
         const { data: collegeRegs, error: collegeRegsError } = await supabase
           .from("registrations")
           .select("event_id, event_name")
-          .ilike("college_name", selectedCollegeName)
+          .ilike("college_name", `%${selectedCollegeName}%`)
           .in("event_id", Array.from(selectedEvents.keys()));
 
         if (collegeRegsError) {

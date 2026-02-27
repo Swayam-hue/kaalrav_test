@@ -233,17 +233,35 @@ const PaymentPage = () => {
                         />
                     </div>
 
-                    {/* Mobile UPI Deep Link Button */}
-                    <div className="w-full max-w-md sm:hidden mb-2 relative">
-                        <a
-                            href={upiLink}
-                            className="flex items-center justify-center gap-3 w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white text-lg font-bold rounded-xl shadow-[0_0_30px_rgba(79,70,229,0.4)] transition-all active:scale-95"
-                        >
-                            Tap to Pay via UPI App
-                            <svg className="size-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                            </svg>
-                        </a>
+                    {/* Mobile UPI Deep Link Buttons */}
+                    <div className="w-full max-w-md sm:hidden mb-4 mt-2">
+                        <p className="text-sm font-medium text-gray-400 mb-3 text-center">Tap to Pay via UPI App</p>
+                        <div className="grid grid-cols-2 gap-3">
+                            <a
+                                href={`tez://upi/pay?pa=${UPI_ID}&pn=Kaalrav26&am=${totalDue}&cu=INR`}
+                                className="flex items-center justify-center py-3.5 bg-[#1e2329] border border-white/10 rounded-xl hover:bg-[#2a3038] transition-colors shadow-lg active:scale-95 font-bold text-white text-base"
+                            >
+                                GPay
+                            </a>
+                            <a
+                                href={`phonepe://pay?pa=${UPI_ID}&pn=Kaalrav26&am=${totalDue}&cu=INR`}
+                                className="flex items-center justify-center py-3.5 bg-[#1e2329] border border-white/10 rounded-xl hover:bg-[#2a3038] transition-colors shadow-lg active:scale-95 font-bold text-white text-base"
+                            >
+                                PhonePe
+                            </a>
+                            <a
+                                href={`paytmmp://pay?pa=${UPI_ID}&pn=Kaalrav26&am=${totalDue}&cu=INR`}
+                                className="flex items-center justify-center py-3.5 bg-[#1e2329] border border-white/10 rounded-xl hover:bg-[#2a3038] transition-colors shadow-lg active:scale-95 font-bold text-white text-base"
+                            >
+                                Paytm
+                            </a>
+                            <a
+                                href={upiLink}
+                                className="flex items-center justify-center py-3.5 bg-gradient-to-br from-blue-600/40 to-purple-600/40 border border-purple-500/30 rounded-xl hover:from-blue-600/60 hover:to-purple-600/60 transition-colors shadow-[0_0_15px_rgba(79,70,229,0.2)] active:scale-95 font-bold text-white text-base"
+                            >
+                                Other Apps
+                            </a>
+                        </div>
                     </div>
 
                     <p className="text-gray-400 text-sm text-center max-w-sm mt-2">
