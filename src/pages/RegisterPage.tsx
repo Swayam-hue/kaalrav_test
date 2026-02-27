@@ -854,7 +854,7 @@ const RegisterPage = () => {
         {/* Terms & Conditions Notice */}
         {!isSmit && (
           <p className="mt-8 text-center text-sm md:text-base text-gray-200 leading-relaxed font-medium">
-            📋 Please read the{" "}
+            Please read the{" "}
             <a
               href="https://ik.imagekit.io/aursh/assets/rulebook/KAALRAV%202026%20RULEBOOK_5-compressed.pdf"
               target="_blank"
