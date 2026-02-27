@@ -2,12 +2,15 @@ import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { Link, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, AlertCircle } from "lucide-react";
+import { Check, AlertCircle, ChevronDown, Search } from "lucide-react";
 import eventsData from "../assets/json/events.json";
 import EventRegisterCard from "@/components/EventRegisterCard";
 import GradientText from "@/components/GradientText";
 import { supabase } from "@/lib/supabase";
 import { QRCodeSVG } from "qrcode.react";
+import { getAllCollegeNames, getCollegeEventLimit } from "@/utils/eventNameMapping";
+
+const ALL_COLLEGE_NAMES = getAllCollegeNames();
 
 interface EventType {
   id: number;
@@ -50,6 +53,9 @@ const RegisterPage = () => {
     {},
   ); // Map of eventId -> count
 
+  // Per-college-per-event counts (fetched live when college changes)
+  const [collegeEventCounts, setCollegeEventCounts] = useState<Record<number, number>>({});
+
 
   // Form states
   const [leaderName, setLeaderName] = useState("");
@@ -58,6 +64,29 @@ const RegisterPage = () => {
   const [collegeName, setCollegeName] = useState("");
   const [leaderGender, setLeaderGender] = useState<"male" | "female" | "">("");
   const [needsAccommodation, setNeedsAccommodation] = useState(false);
+
+  // ─── COLLEGE DROPDOWN STATES ───────────────────────────────────────
+  const [collegeSearch, setCollegeSearch] = useState("");
+  const [showCollegeDropdown, setShowCollegeDropdown] = useState(false);
+  const [isOtherCollege, setIsOtherCollege] = useState(false);
+  const [collegeError, setCollegeError] = useState("");
+  const [collegeLimitError, setCollegeLimitError] = useState("");
+  const collegeDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (collegeDropdownRef.current && !collegeDropdownRef.current.contains(e.target as Node)) {
+        setShowCollegeDropdown(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
+
+  const filteredColleges = collegeSearch.trim()
+    ? ALL_COLLEGE_NAMES.filter((c) => c.toLowerCase().includes(collegeSearch.toLowerCase()))
+    : ALL_COLLEGE_NAMES;
 
   // Validation State & Refs
   const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
@@ -90,7 +119,7 @@ const RegisterPage = () => {
       setFetchingCounts(true);
       try {
         const { data, error } = await supabase
-          .from("new_registrations_")
+          .from("registrations")
           .select("event_id");
 
         if (error) {
@@ -111,6 +140,39 @@ const RegisterPage = () => {
 
     fetchAllCounts();
   }, []);
+
+  // ── Fetch per-college-per-event counts when college name changes ──
+  useEffect(() => {
+    const effectiveCollege = isSmit ? "SMIT" : collegeName.trim();
+    if (!effectiveCollege) {
+      setCollegeEventCounts({});
+      return;
+    }
+
+    let cancelled = false;
+    const fetchCollegeCounts = async () => {
+      const { data, error } = await supabase
+        .from("registrations")
+        .select("event_id")
+        .ilike("college_name", effectiveCollege);
+
+      if (cancelled) return;
+      if (error) {
+        console.error("Error fetching college counts:", error);
+        return;
+      }
+
+      const counts: Record<number, number> = {};
+      (data || []).forEach((r) => {
+        counts[r.event_id] = (counts[r.event_id] || 0) + 1;
+      });
+      setCollegeEventCounts(counts);
+    };
+
+    // Small debounce so we don't spam Supabase while typing an "Other" college name
+    const timer = setTimeout(fetchCollegeCounts, 300);
+    return () => { cancelled = true; clearTimeout(timer); };
+  }, [collegeName, isSmit]);
 
   useEffect(() => {
     if (eventIdFromUrl) {
@@ -248,7 +310,7 @@ const RegisterPage = () => {
       // potentially stale local state (fixes mobile race condition).
       const selectedEventIds = Array.from(selectedEvents.keys());
       const { data: liveCountsData, error: liveCountsError } = await supabase
-        .from("new_registrations_")
+        .from("registrations")
         .select("event_id")
         .in("event_id", selectedEventIds);
 
@@ -286,6 +348,48 @@ const RegisterPage = () => {
         }
       }
 
+
+      // ── College validation ──
+      if (!isSmit && !collegeName.trim()) {
+        setCollegeError("Please select or enter your college name.");
+        return;
+      }
+
+      // ── Per-college per-event limit check ──
+      if (!isSmit) {
+        const selectedCollegeName = collegeName.trim();
+        const { data: collegeRegs, error: collegeRegsError } = await supabase
+          .from("registrations")
+          .select("event_id, event_name")
+          .ilike("college_name", selectedCollegeName)
+          .in("event_id", Array.from(selectedEvents.keys()));
+
+        if (collegeRegsError) {
+          console.error("Error checking college limits:", collegeRegsError);
+          alert("Could not verify college slot availability. Please try again.");
+          return;
+        }
+
+        // Count registrations per event for this college
+        const collegeEventCounts: Record<number, number> = {};
+        (collegeRegs || []).forEach((r) => {
+          collegeEventCounts[r.event_id] = (collegeEventCounts[r.event_id] || 0) + 1;
+        });
+
+        // Check each selected event against the college limit
+        for (const [id, { event }] of selectedEvents.entries()) {
+          const limit = getCollegeEventLimit(selectedCollegeName, event.name);
+          const currentCollegeCount = collegeEventCounts[id] || 0;
+
+          if (currentCollegeCount >= limit) {
+            setCollegeLimitError(
+              `Your college "${selectedCollegeName}" has reached the maximum of ${limit} team(s) for "${event.name}". Please deselect this event.`
+            );
+            return;
+          }
+        }
+        setCollegeLimitError("");
+      }
 
       // Check for duplicate registrations
       const { data: existingRegistrations, error: checkError } = await supabase
@@ -366,7 +470,7 @@ const RegisterPage = () => {
           utr_number: null,
         }));
 
-        const { error } = await supabase.from("new_registrations_").insert(freePayloads);
+        const { error } = await supabase.from("registrations").insert(freePayloads);
 
         if (error) {
           alert("Registration failed");
@@ -386,6 +490,9 @@ const RegisterPage = () => {
           setLeaderEmail("");
           setLeaderPhone("");
           setCollegeName("");
+          setCollegeSearch("");
+          setIsOtherCollege(false);
+          setCollegeLimitError("");
           setSelectedEvents(new Map());
           setErrors({});
         }
@@ -423,7 +530,7 @@ const RegisterPage = () => {
     try {
       // Check for duplicate UTR
       const { data: existingUtr, error: utrCheckError } = await supabase
-        .from("new_registrations_")
+        .from("registrations")
         .select("id")
         .eq("utr_number", trimmedUtr)
         .limit(1);
@@ -446,7 +553,7 @@ const RegisterPage = () => {
         utr_number: trimmedUtr,
       }));
 
-      const { error } = await supabase.from("new_registrations_").insert(payloads);
+      const { error } = await supabase.from("registrations").insert(payloads);
 
       if (error) {
         alert("Registration failed");
@@ -469,6 +576,10 @@ const RegisterPage = () => {
       setLeaderEmail("");
       setLeaderPhone("");
       setCollegeName("");
+      setCollegeSearch("");
+      setIsOtherCollege(false);
+      setCollegeLimitError("");
+      setCollegeEventCounts({});
       setSelectedEvents(new Map());
       setErrors({});
       setUtrNumber("");
@@ -486,7 +597,7 @@ const RegisterPage = () => {
   );
 
   // Toggle to control registration availability
-  const REGISTRATION_OPEN = true;
+  const REGISTRATION_OPEN = false;
 
   if (!REGISTRATION_OPEN) {
     return (
@@ -638,18 +749,116 @@ const RegisterPage = () => {
             >
               <div className="mb-6">
                 <p className="mb-1">College Name <span className="text-red-500">*</span></p>
-                <input
-                  value={collegeName}
-                  onChange={(e) => setCollegeName(e.target.value)}
-                  className="border w-full h-12 rounded-lg px-5 bg-transparent"
-                  required
-                />
+                <div className="relative" ref={collegeDropdownRef}>
+                  <div className="relative">
+                    <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 pointer-events-none" />
+                    <input
+                      value={isOtherCollege ? "Other College (Not Listed)" : collegeSearch}
+                      onChange={(e) => {
+                        if (isOtherCollege) {
+                          setIsOtherCollege(false);
+                          setCollegeName("");
+                        }
+                        setCollegeSearch(e.target.value);
+                        setShowCollegeDropdown(true);
+                        setCollegeError("");
+                      }}
+                      onFocus={() => { if (!isOtherCollege) setShowCollegeDropdown(true); }}
+                      placeholder="Search for your college..."
+                      className={`border w-full h-12 rounded-lg pl-10 pr-10 bg-transparent outline-none transition-all ${collegeError ? "!border-red-500 !shadow-[0_0_15px_rgba(255,0,0,0.7)]" : ""
+                        } ${isOtherCollege ? "text-purple-300" : ""}`}
+                      required
+                      autoComplete="off"
+                    />
+                    <ChevronDown
+                      className={`absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500 transition-transform ${showCollegeDropdown ? "rotate-180" : ""
+                        }`}
+                    />
+                  </div>
+
+                  {/* Dropdown */}
+                  <AnimatePresence>
+                    {showCollegeDropdown && (
+                      <motion.div
+                        initial={{ opacity: 0, y: -5 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -5 }}
+                        className="absolute z-50 w-full mt-1 max-h-52 overflow-y-auto bg-[#1a1a1a] border border-gray-700 rounded-lg shadow-xl"
+                      >
+                        {filteredColleges.map((name) => (
+                          <button
+                            key={name}
+                            type="button"
+                            onClick={() => {
+                              setCollegeName(name);
+                              setCollegeSearch(name);
+                              setIsOtherCollege(false);
+                              setShowCollegeDropdown(false);
+                              setCollegeError("");
+                            }}
+                            className={`w-full text-left px-4 py-2.5 text-sm hover:bg-purple-500/20 transition-colors ${collegeName === name ? "bg-purple-500/10 text-purple-300" : "text-gray-300"
+                              }`}
+                          >
+                            {name}
+                          </button>
+                        ))}
+
+                        {/* Other College option */}
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setIsOtherCollege(true);
+                            setCollegeName("");
+                            setCollegeSearch("");
+                            setShowCollegeDropdown(false);
+                            setCollegeError("");
+                          }}
+                          className="w-full text-left px-4 py-2.5 text-sm border-t border-gray-700 text-amber-300 hover:bg-amber-500/10 transition-colors font-medium"
+                        >
+                          ✏️ Other College (Not Listed)
+                        </button>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+                {collegeError && <p className="text-red-500 text-sm mt-1">{collegeError}</p>}
+
+                {/* Other College text input */}
+                <AnimatePresence>
+                  {isOtherCollege && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="overflow-hidden"
+                    >
+                      <div className="mt-3">
+                        <p className="mb-1 text-sm text-amber-300">Write the full name of your college <span className="text-red-500">*</span></p>
+                        <input
+                          value={collegeName}
+                          onChange={(e) => {
+                            setCollegeName(e.target.value);
+                            if (collegeError) setCollegeError("");
+                          }}
+                          placeholder="e.g. Delhi University"
+                          className="border border-amber-500/30 w-full h-12 rounded-lg px-5 bg-transparent text-amber-100 placeholder-amber-500/40"
+                          required
+                        />
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
         {/* Event Grid - Visible to ALL */}
+        {collegeLimitError && (
+          <div className="mb-4 px-4 py-3 rounded-lg border border-red-500/30 bg-red-500/10">
+            <p className="text-sm text-red-300 font-medium">⚠️ {collegeLimitError}</p>
+          </div>
+        )}
         {!eventIdFromUrl && (
           <>
             <p className="text-lg mb-3">Choose Events <span className="text-red-500">*</span></p>
@@ -687,7 +896,29 @@ const RegisterPage = () => {
                         : "∞")
                     : null;
 
+                  // ── College-specific slot info ──
                   let customStats: React.ReactNode = undefined;
+                  const effectiveCollege = isSmit ? "" : collegeName.trim();
+                  if (effectiveCollege && !isEventFull) {
+                    const collegeCount = collegeEventCounts[item.id] || 0;
+                    const collegeLimit = getCollegeEventLimit(effectiveCollege, item.name);
+                    if (collegeLimit !== Infinity) {
+                      const collegeRemaining = Math.max(0, collegeLimit - collegeCount);
+                      const isCollegeFull = collegeRemaining === 0;
+                      customStats = (
+                        <div className="flex flex-col gap-0.5 text-xs">
+                          {typeof remainingSlots === "number" && (
+                            <span className={remainingSlots <= 3 ? "text-orange-400" : "text-green-400"}>
+                              {remainingSlots} global slots
+                            </span>
+                          )}
+                          <span className={isCollegeFull ? "text-red-400 font-bold" : "text-cyan-400"}>
+                            {isCollegeFull ? "College slots full" : `${collegeRemaining}/${collegeLimit} college slots`}
+                          </span>
+                        </div>
+                      );
+                    }
+                  }
 
                   // isEventFull is now only evaluated AFTER fetchingCounts is false,
                   // so these guards are always based on confirmed server data.

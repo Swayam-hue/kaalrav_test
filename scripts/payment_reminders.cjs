@@ -88,7 +88,7 @@ function strictURIEncode(str) {
 // Fetch data from Supabase REST API securely
 async function fetchPendingRegistrations() {
     try {
-        const response = await fetch(`${SUPABASE_URL}/rest/v1/new_registrations_?payment_status=eq.pending&select=*`, {
+        const response = await fetch(`${SUPABASE_URL}/rest/v1/registrations?payment_status=eq.pending&select=*`, {
             method: 'GET',
             headers: {
                 'apikey': SUPABASE_KEY,
