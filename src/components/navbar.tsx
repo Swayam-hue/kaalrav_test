@@ -411,7 +411,7 @@ const Navbar = () => {
                     background: "rgba(30, 30, 35, 0.6)",
                   }}
                 >
-                Kaalrav 2026 Registrations are open!
+                  Kaalrav 2026 registrations will open shortly!
                 </motion.div>
               )}
             </AnimatePresence>
