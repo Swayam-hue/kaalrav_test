@@ -71,6 +71,7 @@ const RegisterPage = () => {
   const [isOtherCollege, setIsOtherCollege] = useState(false);
   const [collegeError, setCollegeError] = useState("");
   const [collegeLimitError, setCollegeLimitError] = useState("");
+  const [customColleges, setCustomColleges] = useState<string[]>([]);
   const collegeDropdownRef = useRef<HTMLDivElement>(null);
 
   // Close dropdown when clicking outside
@@ -84,9 +85,14 @@ const RegisterPage = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const normalizeCollegeName = (name: string) =>
+    name.toLowerCase().replace(/[^a-z0-9]/g, " ").replace(/\s+/g, " ").trim();
+
+  const combinedColleges = Array.from(new Set([...ALL_COLLEGE_NAMES, ...customColleges])).sort();
+  const searchNormalized = normalizeCollegeName(collegeSearch);
   const filteredColleges = collegeSearch.trim()
-    ? ALL_COLLEGE_NAMES.filter((c) => c.toLowerCase().includes(collegeSearch.toLowerCase()))
-    : ALL_COLLEGE_NAMES;
+    ? combinedColleges.filter((c) => normalizeCollegeName(c).includes(searchNormalized))
+    : combinedColleges;
 
   // Validation State & Refs
   const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
@@ -120,7 +126,7 @@ const RegisterPage = () => {
       try {
         const { data, error } = await supabase
           .from("registrations")
-          .select("event_id");
+          .select("event_id, college_name, created_at");
 
         if (error) {
           console.error("Error fetching all registrations:", error);
@@ -130,8 +136,31 @@ const RegisterPage = () => {
             counts[r.event_id] = (counts[r.event_id] || 0) + 1;
           });
           setAllEventCounts(counts);
-        }
 
+          // Extract unique custom colleges (ignoring legacy entries before the cutoff)
+          const DROPDOWN_CUTOFF_DATE = new Date("2026-02-28T12:30:00+05:30").getTime();
+          const uniqueCollegesMap = new Map<string, string>(); // normalized -> original
+          data.forEach(r => {
+            const createdAtTime = new Date(r.created_at).getTime();
+            if (createdAtTime < DROPDOWN_CUTOFF_DATE) return; // Skip legacy test data for dropdown
+
+            const cName = (r.college_name || "").trim();
+            if (cName && cName.toLowerCase() !== "smit") {
+              const normalized = normalizeCollegeName(cName);
+              // Keep the first original casing we see
+              if (!uniqueCollegesMap.has(normalized)) {
+                uniqueCollegesMap.set(normalized, cName);
+              }
+            }
+          });
+
+          const existingNormalized = new Set(ALL_COLLEGE_NAMES.map(normalizeCollegeName));
+          const newCustomColleges = Array.from(uniqueCollegesMap.entries())
+            .filter(([norm, _]) => !existingNormalized.has(norm))
+            .map(([_, orig]) => orig);
+
+          setCustomColleges(newCustomColleges);
+        }
 
       } finally {
         setFetchingCounts(false);
@@ -489,6 +518,9 @@ const RegisterPage = () => {
           setLeaderName("");
           setLeaderEmail("");
           setLeaderPhone("");
+          if (!isSmit && isOtherCollege && collegeName.trim()) {
+            setCustomColleges((prev) => Array.from(new Set([...prev, collegeName.trim()])));
+          }
           setCollegeName("");
           setCollegeSearch("");
           setIsOtherCollege(false);
@@ -575,6 +607,9 @@ const RegisterPage = () => {
       setLeaderName("");
       setLeaderEmail("");
       setLeaderPhone("");
+      if (!isSmit && isOtherCollege && collegeName.trim()) {
+        setCustomColleges((prev) => Array.from(new Set([...prev, collegeName.trim()])));
+      }
       setCollegeName("");
       setCollegeSearch("");
       setIsOtherCollege(false);
@@ -1204,7 +1239,7 @@ const RegisterPage = () => {
           <p className="mt-8 text-center text-sm md:text-base text-gray-200 leading-relaxed font-medium">
             Please read the{" "}
             <a
-              href="https://ik.imagekit.io/aursh/assets/rulebook/KAALRAV%202026%20RULEBOOK_20260227_102408_0000_compressed.pdf"
+              href="https://ik.imagekit.io/aursh/assets/rulebook/KAALRAV%202026%20RULEBOOK_20260227_133019_0000_compressed.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="text-pink-400 underline underline-offset-4 decoration-pink-400/50 hover:text-pink-300 hover:decoration-pink-300 transition-colors font-semibold"
