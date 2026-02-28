@@ -1,5 +1,5 @@
 {
-  "total_unique_institutes": 96,
+  "total_unique_institutes": 97,
   "institutes": [
     {
       "name": "Sikkim University",
@@ -379,7 +379,7 @@
       }
     },
     {
-      "name": "Sikkim Government B.Ed College",
+      "name": "Sikkim Government B.Ed College Soreng",
       "location": "Soreng, West Sikkim",
       "type": "Teacher Training College",
       "eventTeamLimits": {
@@ -2557,6 +2557,35 @@
       "name": "Regional College of Management",
       "location": "Siliguri, West Bengal",
       "type": "Management College",
+      "eventTeamLimits": {
+        "BATTLE OF BANDS": 1,
+        "MR. & MS. KAALRAV": 4,
+        "FASHION SHOW": 2,
+        "COSPLAY": 5,
+        "TRIFECTA 4.0": 4,
+        "WHERE IS MY PASSPORT?": 3,
+        "TREASURE HUNT": 3,
+        "WESTERN DANCE (GROUP)": 2,
+        "EASTERN DANCE (GROUP)": 2,
+        "WESTERN DANCE (SOLO)": 2,
+        "EASTERN DANCE (SOLO)": 2,
+        "WESTERN SINGING (SOLO)": 2,
+        "EASTERN SINGING (SOLO)": 2,
+        "RAP BATTLE": 2,
+        "ROLLING FRAMES": 5,
+        "BLOCKBUSTER BONANZA": 4,
+        "PHOTOGRAPHY": 5,
+        "SPELL-O-QUEST": 4,
+        "DEBORATE": 2,
+        "FACE PAINTING": 5,
+        "BGMI": "UNLIMITED",
+        "RC": "UNLIMITED"
+      }
+    },
+    {
+      "name": "Kirori Mal College",
+      "location": "New Delhi, Delhi",
+      "type": "University College",
       "eventTeamLimits": {
         "BATTLE OF BANDS": 1,
         "MR. & MS. KAALRAV": 4,
