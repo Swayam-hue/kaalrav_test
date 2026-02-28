@@ -187,7 +187,7 @@ async function generateReminders() {
     }
 
     // 3. Save Output
-    const outputPath = path.join(__dirname, 'reminders.csv');
+    const outputPath = path.join(__dirname, 'reminders_1.csv');
     try {
         fs.writeFileSync(outputPath, csvRows.join('\n'));
         console.log(`✅ Success! Generated ${uniqueUsersCount} reminder links.`);

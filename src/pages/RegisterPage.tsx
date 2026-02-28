@@ -110,6 +110,9 @@ const RegisterPage = () => {
   // Member validation state: Map<eventId, Map<memberIndex, errorString>>
   const [memberErrors, setMemberErrors] = useState<Record<string, string>>({});
 
+  // ─── BONAFIDE UPLOAD STATE ────────────────────────────────────────
+  const [hasUploadedBonafide, setHasUploadedBonafide] = useState(false);
+
   // ─── PAYMENT STEP STATES ──────────────────────────────────────────
   const [showPaymentStep, setShowPaymentStep] = useState(false);
   const [utrNumber, setUtrNumber] = useState("");
@@ -1251,6 +1254,48 @@ const RegisterPage = () => {
         )}
 
         {/* Submit Button - Only for non-SMIT */}
+        {!isSmit && (
+          <div className="mt-8 mb-6 border border-amber-500/20 bg-gradient-to-r from-amber-500/5 to-transparent rounded-xl p-5">
+            <label className="flex items-start gap-3 cursor-pointer group">
+              <div className="relative flex items-center justify-center w-6 h-6 shrink-0 mt-0.5">
+                <input
+                  type="checkbox"
+                  checked={hasUploadedBonafide}
+                  onChange={(e) => setHasUploadedBonafide(e.target.checked)}
+                  required
+                  className="peer appearance-none w-6 h-6 border-2 border-amber-500/50 rounded bg-transparent checked:bg-amber-600 checked:border-amber-600 transition-all cursor-pointer"
+                />
+                <Check className="absolute w-4 h-4 text-white opacity-0 peer-checked:opacity-100 transition-opacity pointer-events-none" />
+              </div>
+              <div className="flex-1">
+                <span className="text-gray-200 text-sm md:text-base font-medium select-none group-hover:text-amber-100 transition-colors block mb-3">
+                  Upload a signed bonafide from your institution to confirm your slot in the given format <span className="text-red-500">*</span>
+                </span>
+                <div className="flex flex-col sm:flex-row gap-3 text-sm">
+                  <a
+                    href="https://drive.google.com/file/d/1wBGit6zu1KEmyfpf-VZIybLNyrGK3TKn/view?usp=drive_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-600 rounded-lg text-gray-300 transition-colors w-fit flex items-center gap-2"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    📄 Format Link
+                  </a>
+                  <a
+                    href="https://drive.google.com/drive/folders/1btk3cRECwqzNoxGKh1edcDZGseL_NKy1?usp=drive_link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-4 py-2 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 rounded-lg text-amber-300 transition-colors w-fit flex items-center gap-2"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    ⬆️ Upload Here
+                  </a>
+                </div>
+              </div>
+            </label>
+          </div>
+        )}
+
         <div className="mt-6 h-14 relative">
           <AnimatePresence mode="wait">
             {!isSmit && (
@@ -1263,8 +1308,8 @@ const RegisterPage = () => {
               >
                 <button
                   type="submit"
-                  disabled={loading || selectedEvents.size === 0}
-                  className={`w-full py-3 rounded-lg text-white font-semibold shadow-lg transition-shadow outline-none ${loading || selectedEvents.size === 0
+                  disabled={loading || selectedEvents.size === 0 || !hasUploadedBonafide}
+                  className={`w-full py-3 rounded-lg text-white font-semibold shadow-lg transition-shadow outline-none ${loading || selectedEvents.size === 0 || !hasUploadedBonafide
                     ? "bg-gray-500 cursor-not-allowed"
                     : "bg-blue-600 hover:shadow-blue-500/30"
                     }`}
