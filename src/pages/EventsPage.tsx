@@ -40,10 +40,7 @@ const EventsPage = () => {
   const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>(
     {},
   );
-  const [mrMsKaalravCounts, setMrMsKaalravCounts] = useState<{
-    male: number;
-    female: number;
-  }>({ male: 0, female: 0 });
+  // Removed mrMsKaalravCounts as it's no longer used
 
   // Fetch ALL registration counts on mount
   useEffect(() => {
@@ -65,19 +62,7 @@ const EventsPage = () => {
           setAllEventCounts(counts);
         }
 
-        const { data: mrMsData, error: mrMsError } = await supabase
-          .from("registrations")
-          .select("is_male, is_female")
-          .eq("event_id", 21) // ID 21 is Mr & Ms Kaalrav
-          .eq("payment_status", "verified");
-
-        if (mrMsError) {
-          console.error("Error fetching Mr & Ms Kaalrav counts:", mrMsError);
-        } else if (mrMsData) {
-          const maleCount = mrMsData.filter((r) => r.is_male).length;
-          const femaleCount = mrMsData.filter((r) => r.is_female).length;
-          setMrMsKaalravCounts({ male: maleCount, female: femaleCount });
-        }
+        // Removed mrMsKaalravCounts fetch logic
       } finally {
         setFetchingCounts(false);
       }
@@ -125,12 +110,7 @@ const EventsPage = () => {
             isEventFull = currentCount >= item.maxParticipants;
           }
 
-          // Special check for Mr & Ms Kaalrav
-          if (!isEventFull && item.id === 21 && item.genderLimits) {
-            isEventFull =
-              mrMsKaalravCounts.male >= item.genderLimits.boys &&
-              mrMsKaalravCounts.female >= item.genderLimits.girls;
-          }
+          // Removed special check for Mr & Ms Kaalrav as it now uses maxParticipants directly
 
           return (
             <AnimatedContent
@@ -340,12 +320,7 @@ const EventsPage = () => {
                     isEventFull = currentCount >= selectedEvent.maxParticipants;
                   }
 
-                  // Special check for Mr & Ms Kaalrav
-                  if (!isEventFull && selectedEvent.id === 21 && (selectedEvent as any).genderLimits) {
-                    isEventFull =
-                      mrMsKaalravCounts.male >= (selectedEvent as any).genderLimits.boys &&
-                      mrMsKaalravCounts.female >= (selectedEvent as any).genderLimits.girls;
-                  }
+                  // Removed special check for Mr & Ms Kaalrav as it now uses maxParticipants directly
 
                   return (
                     <Link
