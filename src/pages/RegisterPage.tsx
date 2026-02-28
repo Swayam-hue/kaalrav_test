@@ -1389,6 +1389,15 @@ const RegisterPage = () => {
                   </p>
                 </div>
 
+                <div className="flex flex-col items-center gap-1 mb-5 border-t border-gray-800 pt-4">
+                  <p className="text-xs text-gray-400">Facing issues with payment?</p>
+                  <p className="text-xs text-amber-300 font-medium tracking-wide">
+                    Admin Contacts:
+                    <a href="tel:+916387636285" className="hover:text-amber-200 transition-colors ml-1">+91 63876 36285</a> |
+                    <a href="tel:+919093480091" className="hover:text-amber-200 transition-colors ml-1">+91 90934 80091</a>
+                  </p>
+                </div>
+
                 {/* Action Buttons */}
                 <div className="flex gap-3">
                   <button
