@@ -52,7 +52,8 @@ const EventsPage = () => {
       try {
         const { data, error } = await supabase
           .from("registrations")
-          .select("event_id");
+          .select("event_id")
+          .eq("payment_status", "verified");
 
         if (error) {
           console.error("Error fetching all registrations:", error);
@@ -67,7 +68,8 @@ const EventsPage = () => {
         const { data: mrMsData, error: mrMsError } = await supabase
           .from("registrations")
           .select("is_male, is_female")
-          .eq("event_id", 21); // ID 21 is Mr & Ms Kaalrav
+          .eq("event_id", 21) // ID 21 is Mr & Ms Kaalrav
+          .eq("payment_status", "verified");
 
         if (mrMsError) {
           console.error("Error fetching Mr & Ms Kaalrav counts:", mrMsError);

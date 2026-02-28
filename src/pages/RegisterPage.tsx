@@ -129,7 +129,8 @@ const RegisterPage = () => {
       try {
         const { data, error } = await supabase
           .from("registrations")
-          .select("event_id, college_name, created_at");
+          .select("event_id, college_name, created_at")
+          .eq("payment_status", "verified");
 
         if (error) {
           console.error("Error fetching all registrations:", error);
@@ -186,7 +187,8 @@ const RegisterPage = () => {
       const { data, error } = await supabase
         .from("registrations")
         .select("event_id")
-        .ilike("college_name", `%${effectiveCollege}%`);
+        .ilike("college_name", `%${effectiveCollege}%`)
+        .eq("payment_status", "verified");
 
       if (cancelled) return;
       if (error) {
@@ -394,7 +396,8 @@ const RegisterPage = () => {
           .from("registrations")
           .select("event_id, event_name")
           .ilike("college_name", `%${selectedCollegeName}%`)
-          .in("event_id", Array.from(selectedEvents.keys()));
+          .in("event_id", Array.from(selectedEvents.keys()))
+          .eq("payment_status", "verified");
 
         if (collegeRegsError) {
           console.error("Error checking college limits:", collegeRegsError);
@@ -428,7 +431,8 @@ const RegisterPage = () => {
         .from("registrations")
         .select("event_name")
         .eq("leader_email", leaderEmail)
-        .in("event_id", Array.from(selectedEvents.keys()));
+        .in("event_id", Array.from(selectedEvents.keys()))
+        .neq("payment_status", "rejected");
 
       if (checkError) {
         console.error("Error checking for duplicate registrations:", checkError);
