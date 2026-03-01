@@ -1526,7 +1526,7 @@ const RegisterPage = () => {
         document.body
       )}
 
-      {/* Error Modal — portaled */}
+      {/* Already Registered Modal — portaled */}
       {createPortal(
         <AnimatePresence>
           {showErrorModal && (
@@ -1542,25 +1542,39 @@ const RegisterPage = () => {
                 initial={{ opacity: 0, scale: 0.9, y: 20 }}
                 animate={{ opacity: 1, scale: 1, y: 0 }}
                 exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                className="relative bg-[#1a1a1a] border border-red-500/50 p-8 rounded-2xl shadow-2xl max-w-md w-full text-center z-10 overflow-hidden"
+                className="relative bg-[#1a1a1a] border border-amber-500/50 p-8 rounded-2xl shadow-2xl max-w-md w-full text-center z-10 overflow-hidden"
               >
-                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-red-500 via-orange-500 to-red-500" />
-                <div className="mx-auto w-16 h-16 bg-red-500/20 rounded-full flex items-center justify-center mb-6">
-                  <AlertCircle className="text-red-500 w-8 h-8" />
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-500" />
+                <div className="mx-auto w-16 h-16 bg-amber-500/20 rounded-full flex items-center justify-center mb-6">
+                  <AlertCircle className="text-amber-500 w-8 h-8" />
                 </div>
-                <h3 className="text-2xl font-bold text-white mb-4">
-                  Registration Failed
+                <h3 className="text-2xl font-bold text-white mb-3">
+                  You have already registered!
                 </h3>
-                <p className="text-gray-300 mb-8 leading-relaxed">
-                  This email is already registered for the event(s): <br />
-                  <span className="text-red-400 font-semibold">{duplicateEventNames}</span>
+                <p className="text-gray-300 mb-4 leading-relaxed">
+                  You are already registered for: <br />
+                  <span className="text-amber-400 font-semibold">{duplicateEventNames}</span>
                 </p>
-                <button
-                  onClick={() => setShowErrorModal(false)}
-                  className="w-full py-3 bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-red-500/25"
-                >
-                  Close
-                </button>
+                <div className="bg-amber-500/10 border border-amber-500/20 rounded-lg px-4 py-3 mb-6">
+                  <p className="text-amber-200 text-sm leading-relaxed">
+                    ⚠️ Make sure you have uploaded your <span className="font-semibold">bonafide</span> before continuing with the payment.
+                  </p>
+                </div>
+                <div className="flex flex-col gap-3">
+                  <Link
+                    to={`/payment?email=${encodeURIComponent(leaderEmail)}`}
+                    onClick={() => setShowErrorModal(false)}
+                    className="w-full py-3 bg-gradient-to-r from-amber-600 to-amber-700 hover:from-amber-500 hover:to-amber-600 text-white font-semibold rounded-xl transition-all shadow-lg hover:shadow-amber-500/25 block"
+                  >
+                    Continue to Payment →
+                  </Link>
+                  <button
+                    onClick={() => setShowErrorModal(false)}
+                    className="w-full py-2.5 border border-gray-700 text-gray-400 rounded-xl hover:bg-white/5 transition-colors font-medium text-sm"
+                  >
+                    Close
+                  </button>
+                </div>
               </motion.div>
             </div>
           )}

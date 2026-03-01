@@ -4,6 +4,10 @@ import FloatingLanterns from "../components/FloatingLanterns";
 const IK = "https://ik.imagekit.io/aursh/assets";
 const IK_SPONSORS = `${IK}/sponsors/currentSponsors`;
 
+// New sponsor logos
+const zebronicsLogo = `${IK_SPONSORS}/Zeb_HORIZONTAL_PNG_White.webp`;
+const eventomLogo = `${IK_SPONSORS}/1000290245-removebg-preview.webp`;
+
 // Current sponsor logos
 const eastmojoLogo = new URL("../assets/currentSponsors/webp/LONG LOGO TRANSPARENCY.webp", import.meta.url).href;
 const sikkimChronicleLogo = `${IK_SPONSORS}/IMG_0423.webp`;
@@ -19,6 +23,14 @@ const printMediaPartners = [
   { id: 201, name: "Sikkim Express", logo: sikkimExpressLogo, link: "https://www.sikkimexpress.com" },
 ];
 
+const titleSponsors = [
+  { id: 301, name: "Zebronics", logo: zebronicsLogo, link: "https://zebronics.com/" },
+];
+
+const entertainmentPartners = [
+  { id: 401, name: "Eventom", logo: eventomLogo, link: "https://www.instagram.com/eventom.live/?hl=en" },
+];
+
 
 
 /**
@@ -30,10 +42,14 @@ const Sponsors = () => {
   const [scrollY, setScrollY] = useState(0);
   const [firstVisible, setFirstVisible] = useState(false);
   const [printMediaVisible, setPrintMediaVisible] = useState(false);
+  const [titleSponsorVisible, setTitleSponsorVisible] = useState(false);
+  const [entertainmentVisible, setEntertainmentVisible] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
 
   const firstSectionRef = useRef<HTMLElement>(null);
   const printMediaSectionRef = useRef<HTMLElement>(null);
+  const titleSponsorSectionRef = useRef<HTMLElement>(null);
+  const entertainmentSectionRef = useRef<HTMLElement>(null);
 
   // Start at top when opening Sponsors (e.g. from navbar)
   useEffect(() => {
@@ -77,12 +93,18 @@ const Sponsors = () => {
             setFirstVisible(true);
           if (entry.target === printMediaSectionRef.current && entry.isIntersecting)
             setPrintMediaVisible(true);
+          if (entry.target === titleSponsorSectionRef.current && entry.isIntersecting)
+            setTitleSponsorVisible(true);
+          if (entry.target === entertainmentSectionRef.current && entry.isIntersecting)
+            setEntertainmentVisible(true);
         });
       },
       { threshold: 0.15, rootMargin: "0px 0px -5% 0px" }
     );
     if (firstSectionRef.current) observer.observe(firstSectionRef.current);
     if (printMediaSectionRef.current) observer.observe(printMediaSectionRef.current);
+    if (titleSponsorSectionRef.current) observer.observe(titleSponsorSectionRef.current);
+    if (entertainmentSectionRef.current) observer.observe(entertainmentSectionRef.current);
     return () => observer.disconnect();
   }, [isMobile]);
 
@@ -156,6 +178,41 @@ const Sponsors = () => {
           </div>
         </section>
 
+        {/* Title Sponsor section – reveal on scroll */}
+        <section
+          ref={titleSponsorSectionRef}
+          className="mx-auto max-w-5xl px-4 py-12"
+          aria-label="Title sponsor logos"
+        >
+          <div
+            className={`transition-all duration-700 ease-out ${titleSponsorVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+              }`}
+          >
+            <h2
+              className="text-2xl font-bold text-primaryText text-center mb-12"
+              style={{
+                textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
+              }}
+            >
+              Title Sponsor
+            </h2>
+            <div className="flex justify-center max-w-md mx-auto">
+              {titleSponsors.map((sponsor) => (
+                <div key={sponsor.id} className="w-full">
+                  <SponsorCard
+                    name={sponsor.name}
+                    logo={sponsor.logo}
+                    link={sponsor.link}
+                    className="!max-w-[300px]"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
         {/* Media Partners section – reveal on scroll */}
         <section
           ref={firstSectionRef}
@@ -169,9 +226,8 @@ const Sponsors = () => {
               }`}
           >
             <h2
-              className="text-2xl font-bold text-primaryText text-center mb-12 will-change-transform"
+              className="text-2xl font-bold text-primaryText text-center mb-12"
               style={{
-                transform: `translate3d(0, ${(scrollY - 600) * 0.15}px, 0)`,
                 textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
               }}
             >
@@ -212,9 +268,8 @@ const Sponsors = () => {
               }`}
           >
             <h2
-              className="text-2xl font-bold text-primaryText text-center mb-12 will-change-transform"
+              className="text-2xl font-bold text-primaryText text-center mb-12"
               style={{
-                transform: `translate3d(0, ${(scrollY - 900) * 0.15}px, 0)`,
                 textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
               }}
             >
@@ -222,6 +277,41 @@ const Sponsors = () => {
             </h2>
             <div className="flex justify-center max-w-md mx-auto">
               {printMediaPartners.map((sponsor) => (
+                <div key={sponsor.id} className="w-full">
+                  <SponsorCard
+                    name={sponsor.name}
+                    logo={sponsor.logo}
+                    link={sponsor.link}
+                    className="!max-w-[300px]"
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Entertainment Partner section – reveal on scroll */}
+        <section
+          ref={entertainmentSectionRef}
+          className="mx-auto max-w-5xl px-4 py-12"
+          aria-label="Entertainment partner logos"
+        >
+          <div
+            className={`transition-all duration-700 ease-out delay-100 ${entertainmentVisible
+              ? "translate-y-0 opacity-100"
+              : "translate-y-8 opacity-0"
+              }`}
+          >
+            <h2
+              className="text-2xl font-bold text-primaryText text-center mb-12"
+              style={{
+                textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
+              }}
+            >
+              Entertainment Partner
+            </h2>
+            <div className="flex justify-center max-w-md mx-auto">
+              {entertainmentPartners.map((sponsor) => (
                 <div key={sponsor.id} className="w-full">
                   <SponsorCard
                     name={sponsor.name}
@@ -267,7 +357,7 @@ const Sponsors = () => {
         {/* Sponsor Cards Grid */}
         <div className="w-full mx-auto max-w-7xl">
           <div className="flex flex-col lg:flex-row lg:justify-center lg:items-center gap-8 sm:gap-12 max-w-5xl mx-auto">
-            {[...mediaPartners, ...printMediaPartners].map((sponsor) => (
+            {[...titleSponsors, ...mediaPartners, ...entertainmentPartners, ...printMediaPartners].map((sponsor) => (
               <div
                 key={sponsor.id}
                 className="w-full lg:w-auto transform transition-transform duration-300 hover:scale-105 hover:-translate-y-2"
