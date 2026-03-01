@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import SponsorCard from "../components/SponsorCard";
 import FloatingLanterns from "../components/FloatingLanterns";
+import TwinklingStars from "../components/TwinklingStars";
+
+import eastmojoLogo from "../assets/currentSponsors/webp/LONG LOGO TRANSPARENCY.webp";
+
 const IK = "https://ik.imagekit.io/aursh/assets";
 const IK_SPONSORS = `${IK}/sponsors/currentSponsors`;
 
@@ -9,10 +13,8 @@ const zebronicsLogo = `${IK_SPONSORS}/Zeb_HORIZONTAL_PNG_White.webp`;
 const eventomLogo = `${IK_SPONSORS}/1000290245-removebg-preview.webp`;
 
 // Current sponsor logos
-const eastmojoLogo = new URL("../assets/currentSponsors/webp/LONG LOGO TRANSPARENCY.webp", import.meta.url).href;
 const sikkimChronicleLogo = `${IK_SPONSORS}/IMG_0423.webp`;
 const sikkimExpressLogo = `${IK_SPONSORS}/logo%20+%20SIKKIM%20EXPRESS.webp`;
-import TwinklingStars from "../components/TwinklingStars";
 
 const mediaPartners = [
   { id: 101, name: "EastMojo", logo: eastmojoLogo, link: "https://www.eastmojo.com", className: "!max-w-[280px]" },
@@ -356,17 +358,17 @@ const Sponsors = () => {
 
         {/* Sponsor Cards Grid */}
         <div className="w-full mx-auto max-w-7xl">
-          <div className="flex flex-col lg:flex-row lg:justify-center lg:items-center gap-8 sm:gap-12 max-w-5xl mx-auto">
+          <div className="flex flex-wrap justify-center items-center gap-8 sm:gap-12 max-w-5xl mx-auto">
             {[...titleSponsors, ...mediaPartners, ...entertainmentPartners, ...printMediaPartners].map((sponsor) => (
               <div
                 key={sponsor.id}
-                className="w-full lg:w-auto transform transition-transform duration-300 hover:scale-105 hover:-translate-y-2"
+                className="w-full lg:w-auto transform transition-transform duration-300 hover:scale-105 hover:-translate-y-2 flex justify-center basis-full lg:basis-auto"
               >
                 <SponsorCard
                   name={sponsor.name}
                   logo={sponsor.logo}
                   link={sponsor.link}
-                  className={(sponsor as any).className || "!w-full lg:!w-72"}
+                  className={`${(sponsor as any).className || ""} !w-full lg:!w-72`}
                 />
               </div>
             ))}
