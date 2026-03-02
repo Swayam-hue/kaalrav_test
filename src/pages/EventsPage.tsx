@@ -42,10 +42,10 @@ const EventsPage = () => {
   );
   // Removed mrMsKaalravCounts as it's no longer used
 
-  // Fetch ALL registration counts on mount
+  // Fetch ALL registration counts on mount + auto-refresh every 30s
   useEffect(() => {
-    const fetchAllCounts = async () => {
-      setFetchingCounts(true);
+    const fetchAllCounts = async (isBackground = false) => {
+      if (!isBackground) setFetchingCounts(true);
       try {
         const { data, error } = await supabase
           .from("registrations")
@@ -61,14 +61,17 @@ const EventsPage = () => {
           });
           setAllEventCounts(counts);
         }
-
-        // Removed mrMsKaalravCounts fetch logic
       } finally {
-        setFetchingCounts(false);
+        if (!isBackground) setFetchingCounts(false);
       }
     };
 
-    fetchAllCounts();
+    // Initial fetch (shows loading state)
+    fetchAllCounts(false);
+
+    // Auto-refresh every 30 seconds (silent background update)
+    const intervalId = setInterval(() => fetchAllCounts(true), 30_000);
+    return () => clearInterval(intervalId);
   }, []);
 
   const openModal = (event: EventType) => {
