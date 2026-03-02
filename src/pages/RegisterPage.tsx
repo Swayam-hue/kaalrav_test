@@ -1279,7 +1279,7 @@ const RegisterPage = () => {
               </div>
               <div className="flex-1">
                 <span className="text-gray-200 text-sm md:text-base font-medium select-none group-hover:text-amber-100 transition-colors block mb-3">
-                  Upload a signed bonafide from your institution to confirm your slot in the given format <span className="text-red-500">*</span>
+                  Upload a signed bonafide certificate from your institution in the given format to confirm your slot <span className="text-red-500">*</span>
                 </span>
                 <div className="flex flex-col sm:flex-row gap-3 text-sm">
                   <a
