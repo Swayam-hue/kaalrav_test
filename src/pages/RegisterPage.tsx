@@ -124,8 +124,8 @@ const RegisterPage = () => {
 
   // Fetch ALL registration counts on mount
   useEffect(() => {
-    const fetchAllCounts = async () => {
-      setFetchingCounts(true);
+    const fetchAllCounts = async (isBackground = false) => {
+      if (!isBackground) setFetchingCounts(true);
       try {
         const { data, error } = await supabase
           .from("registrations")
@@ -167,11 +167,16 @@ const RegisterPage = () => {
         }
 
       } finally {
-        setFetchingCounts(false);
+        if (!isBackground) setFetchingCounts(false);
       }
     };
 
-    fetchAllCounts();
+    // Initial fetch (shows loading skeleton)
+    fetchAllCounts(false);
+
+    // Auto-refresh every 30 seconds (silent background update)
+    const intervalId = setInterval(() => fetchAllCounts(true), 30_000);
+    return () => clearInterval(intervalId);
   }, []);
 
   // ── Fetch per-college-per-event counts when college name changes ──
