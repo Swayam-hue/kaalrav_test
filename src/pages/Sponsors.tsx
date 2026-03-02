@@ -18,7 +18,7 @@ const sikkimExpressLogo = `${IK_SPONSORS}/logo%20+%20SIKKIM%20EXPRESS.webp`;
 
 const mediaPartners = [
   { id: 101, name: "EastMojo", logo: eastmojoLogo, link: "https://www.eastmojo.com", className: "!max-w-[280px]" },
-  { id: 102, name: "Sikkim Chronicle", logo: sikkimChronicleLogo, link: "https://www.thesikkimchronicle.com/" },
+  { id: 102, name: "Sikkim Chronicle", logo: sikkimChronicleLogo, link: "https://www.thesikkimchronicle.com/", className: "!max-w-[140px] !md:max-w-[180px]" },
 ];
 
 const printMediaPartners = [
@@ -30,7 +30,57 @@ const titleSponsors = [
 ];
 
 const entertainmentPartners = [
-  { id: 401, name: "Eventom", logo: eventomLogo, link: "https://www.instagram.com/eventom.live/?hl=en" },
+  { id: 401, name: "Eventom", logo: eventomLogo, link: "https://www.instagram.com/eventom.live/?hl=en", className: "!max-w-[180px] !md:max-w-[220px]" },
+];
+
+// Partner category sponsors
+const gamingPartner = [
+  { id: 508, name: "Krafton India", logo: `${IK_SPONSORS}/27.webp`, link: "https://krafton.in/" },
+];
+const strategicPartner = [
+  { id: 504, name: "Chess.com", logo: `${IK_SPONSORS}/26.webp`, link: "https://www.chess.com" },
+];
+const merchandisePartner = [
+  { id: 509, name: "RihaanSo Trends", logo: `${IK_SPONSORS}/17.webp`, link: "https://www.instagram.com/rihaansotrends/?hl=en" },
+];
+const educationPartner = [
+  { id: 510, name: "Doctor's Zone", logo: `${IK_SPONSORS}/21.webp`, link: "https://www.doctorszone.in/" },
+];
+const evPartner = [
+  { id: 506, name: "Green Auto", logo: `${IK_SPONSORS}/18.webp` },
+];
+const beveragePartner = [
+  { id: 502, name: "Coca-Cola", logo: `${IK_SPONSORS}/19.webp`, link: "https://www.coca-cola.com/in/en" },
+];
+const fashionPartners = [
+  { id: 505, name: "NewMe", logo: `${IK_SPONSORS}/20.webp`, link: "https://www.instagram.com/newme.asia/?hl=en" },
+  { id: 501, name: "Yousta", logo: `${IK_SPONSORS}/23.webp`, link: "https://www.instagram.com/youstafashion/?hl=en" },
+];
+const digitalSupportPartner = [
+  { id: 507, name: "Rahul Trader", logo: `${IK_SPONSORS}/22.webp` },
+];
+const sustainabilityPartner = [
+  { id: 503, name: "Indian Oil", logo: `${IK_SPONSORS}/24.webp`, link: "https://iocl.com/" },
+];
+
+// All new sponsors combined (for desktop grid)
+const allNewSponsors = [
+  ...gamingPartner, ...strategicPartner, ...merchandisePartner,
+  ...educationPartner, ...evPartner, ...beveragePartner,
+  ...fashionPartners, ...digitalSupportPartner, ...sustainabilityPartner,
+];
+
+// Partner categories for mobile sections
+const partnerCategories = [
+  { title: "Gaming Partner", sponsors: gamingPartner },
+  { title: "Strategic Partner", sponsors: strategicPartner },
+  { title: "Beverage Partner", sponsors: beveragePartner },
+  { title: "Fashion Partners", sponsors: fashionPartners },
+  { title: "EV Partner", sponsors: evPartner },
+  { title: "Sustainability Partner", sponsors: sustainabilityPartner },
+  { title: "Education Partner", sponsors: educationPartner },
+  { title: "Merchandise Partner", sponsors: merchandisePartner },
+  { title: "Digital Support Partner", sponsors: digitalSupportPartner },
 ];
 
 
@@ -46,12 +96,14 @@ const Sponsors = () => {
   const [printMediaVisible, setPrintMediaVisible] = useState(false);
   const [titleSponsorVisible, setTitleSponsorVisible] = useState(false);
   const [entertainmentVisible, setEntertainmentVisible] = useState(false);
+  const [partnerVisibility, setPartnerVisibility] = useState<Record<string, boolean>>({});
   const [isMobile, setIsMobile] = useState(false);
 
   const firstSectionRef = useRef<HTMLElement>(null);
   const printMediaSectionRef = useRef<HTMLElement>(null);
   const titleSponsorSectionRef = useRef<HTMLElement>(null);
   const entertainmentSectionRef = useRef<HTMLElement>(null);
+  const partnerSectionRefs = useRef<Map<string, HTMLElement>>(new Map());
 
   // Start at top when opening Sponsors (e.g. from navbar)
   useEffect(() => {
@@ -68,8 +120,6 @@ const Sponsors = () => {
 
   // Smooth parallax: update scroll position with requestAnimationFrame
   useEffect(() => {
-    if (!isMobile) return; // Only need scroll tracking on mobile
-
     let ticking = false;
     const onScroll = () => {
       if (!ticking) {
@@ -99,6 +149,12 @@ const Sponsors = () => {
             setTitleSponsorVisible(true);
           if (entry.target === entertainmentSectionRef.current && entry.isIntersecting)
             setEntertainmentVisible(true);
+          // Check partner category sections
+          partnerSectionRefs.current.forEach((el, title) => {
+            if (entry.target === el && entry.isIntersecting) {
+              setPartnerVisibility((prev) => ({ ...prev, [title]: true }));
+            }
+          });
         });
       },
       { threshold: 0.15, rootMargin: "0px 0px -5% 0px" }
@@ -107,6 +163,7 @@ const Sponsors = () => {
     if (printMediaSectionRef.current) observer.observe(printMediaSectionRef.current);
     if (titleSponsorSectionRef.current) observer.observe(titleSponsorSectionRef.current);
     if (entertainmentSectionRef.current) observer.observe(entertainmentSectionRef.current);
+    partnerSectionRefs.current.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, [isMobile]);
 
@@ -327,6 +384,44 @@ const Sponsors = () => {
           </div>
         </section>
 
+        {/* Partner Category sections – reveal on scroll */}
+        {partnerCategories.map((category) => (
+          <section
+            key={category.title}
+            ref={(el) => { if (el) partnerSectionRefs.current.set(category.title, el); }}
+            className="mx-auto max-w-5xl px-4 py-12"
+            aria-label={`${category.title} logos`}
+          >
+            <div
+              className={`transition-all duration-700 ease-out ${partnerVisibility[category.title]
+                ? "translate-y-0 opacity-100"
+                : "translate-y-8 opacity-0"
+                }`}
+            >
+              <h2
+                className="text-2xl font-bold text-primaryText text-center mb-12"
+                style={{
+                  textShadow: '0 0 10px rgba(255, 215, 0, 0.6), 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 215, 0, 0.2), 0 0 60px rgba(255, 180, 0, 0.1)',
+                }}
+              >
+                {category.title}
+              </h2>
+              <div className={`flex flex-wrap justify-center gap-6 max-w-md mx-auto`}>
+                {category.sponsors.map((sponsor) => (
+                  <div key={sponsor.id} className="w-full">
+                    <SponsorCard
+                      name={sponsor.name}
+                      logo={sponsor.logo}
+                      link={(sponsor as any).link}
+                      className="!max-w-[300px]"
+                    />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+        ))}
+
       </div>
     );
   }
@@ -359,19 +454,26 @@ const Sponsors = () => {
         {/* Sponsor Cards Grid */}
         <div className="w-full mx-auto max-w-7xl">
           <div className="flex flex-wrap justify-center items-center gap-8 sm:gap-12 max-w-5xl mx-auto">
-            {[...titleSponsors, ...mediaPartners, ...entertainmentPartners, ...printMediaPartners].map((sponsor) => (
-              <div
-                key={sponsor.id}
-                className="w-full lg:w-auto transform transition-transform duration-300 hover:scale-105 hover:-translate-y-2 flex justify-center basis-full lg:basis-auto"
-              >
-                <SponsorCard
-                  name={sponsor.name}
-                  logo={sponsor.logo}
-                  link={sponsor.link}
-                  className={`${(sponsor as any).className || ""} !w-full lg:!w-72`}
-                />
-              </div>
-            ))}
+            {[...titleSponsors, ...mediaPartners, ...entertainmentPartners, ...printMediaPartners, ...allNewSponsors].map((sponsor, index) => {
+              const speed = 0.035 + (index % 5) * 0.012;
+              const direction = index % 2 === 0 ? -1 : 1;
+              const rawOffset = (scrollY - 200) * speed * direction;
+              const parallaxOffset = Math.max(-60, Math.min(60, rawOffset));
+              return (
+                <div
+                  key={sponsor.id}
+                  className="w-full lg:w-auto flex justify-center basis-full lg:basis-auto will-change-transform hover:scale-105 hover:-translate-y-2 transition-[scale] duration-300"
+                  style={{ transform: `translate3d(0, ${parallaxOffset}px, 0)` }}
+                >
+                  <SponsorCard
+                    name={sponsor.name}
+                    logo={sponsor.logo}
+                    link={(sponsor as any).link}
+                    className={`${(sponsor as any).className || ""} !w-full lg:!w-96`}
+                  />
+                </div>
+              );
+            })}
           </div>
 
           <div className="text-center mt-16 sm:mt-20">
