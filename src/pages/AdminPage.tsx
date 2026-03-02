@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { supabase } from "@/lib/supabase";
 import { sendConfirmationEmail } from "../email";
-import { Search, ShieldCheck, ShieldX, LogOut, RefreshCw, Pencil, Check, X } from "lucide-react";
+import { Search, ShieldCheck, ShieldX, LogOut, RefreshCw, Pencil, Check, X, Download } from "lucide-react";
 
 interface Registration {
     id: number;
@@ -170,6 +170,37 @@ const AdminPage = () => {
         }
     };
 
+    // ─── CSV Download ──────────────────────────────────────────────
+    const downloadCsv = () => {
+        const headers = ["Name", "Email", "Phone", "College", "Event", "Fees", "UTR", "Status", "Team Members", "Date"];
+        const rows = filteredRegistrations.map((r) => [
+            r.leader_name,
+            r.leader_email,
+            r.leader_phone,
+            r.college_name || "",
+            r.event_name,
+            r.total_fees || 0,
+            r.utr_number || "",
+            (r.payment_status || "pending").charAt(0).toUpperCase() + (r.payment_status || "pending").slice(1),
+            Array.isArray(r.team_members) ? r.team_members.map((m) => `${m.name} (${m.phone})`).join("; ") : "",
+            new Date(r.created_at).toLocaleString(),
+        ]);
+
+        const escape = (val: any) => {
+            const str = String(val).replace(/"/g, '""');
+            return `"${str}"`;
+        };
+
+        const csv = [headers.map(escape).join(","), ...rows.map((row) => row.map(escape).join(","))].join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `kaalrav26_registrations_${filter}.csv`;
+        a.click();
+        URL.revokeObjectURL(url);
+    };
+
     // ─── Filtering & Search ───────────────────────────────────────
     const filteredRegistrations = registrations.filter((r) => {
         // Filter by status
@@ -274,6 +305,14 @@ const AdminPage = () => {
                     </div>
                     <div className="flex gap-3">
                         <button
+                            onClick={downloadCsv}
+                            disabled={filteredRegistrations.length === 0}
+                            className="flex items-center gap-2 px-4 py-2 bg-emerald-500/10 border border-emerald-500/20 rounded-lg text-emerald-400 hover:bg-emerald-500/20 disabled:opacity-30 disabled:cursor-not-allowed transition-colors text-sm"
+                        >
+                            <Download className="w-4 h-4" />
+                            CSV
+                        </button>
+                        <button
                             onClick={fetchRegistrations}
                             disabled={loading}
                             className="flex items-center gap-2 px-4 py-2 bg-[#1a1a1a] border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:border-gray-600 transition-colors text-sm"
@@ -344,6 +383,7 @@ const AdminPage = () => {
                                     <th className="text-left px-4 py-3 text-gray-400 font-medium">Name</th>
                                     <th className="text-left px-4 py-3 text-gray-400 font-medium">Email</th>
                                     <th className="text-left px-4 py-3 text-gray-400 font-medium hidden md:table-cell">Phone</th>
+                                    <th className="text-left px-4 py-3 text-gray-400 font-medium hidden lg:table-cell">College</th>
                                     <th className="text-left px-4 py-3 text-gray-400 font-medium">Event</th>
                                     <th className="text-left px-4 py-3 text-gray-400 font-medium hidden sm:table-cell">Fees</th>
                                     <th className="text-left px-4 py-3 text-gray-400 font-medium">UTR</th>
@@ -354,14 +394,14 @@ const AdminPage = () => {
                             <tbody>
                                 {loading && registrations.length === 0 ? (
                                     <tr>
-                                        <td colSpan={8} className="text-center py-12 text-gray-500">
+                                        <td colSpan={9} className="text-center py-12 text-gray-500">
                                             <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2" />
                                             Loading registrations...
                                         </td>
                                     </tr>
                                 ) : filteredRegistrations.length === 0 ? (
                                     <tr>
-                                        <td colSpan={8} className="text-center py-12 text-gray-500">
+                                        <td colSpan={9} className="text-center py-12 text-gray-500">
                                             No registrations found.
                                         </td>
                                     </tr>
@@ -371,6 +411,7 @@ const AdminPage = () => {
                                             <td className="px-4 py-3 text-white font-medium">{r.leader_name}</td>
                                             <td className="px-4 py-3 text-gray-300 max-w-[200px] truncate">{r.leader_email}</td>
                                             <td className="px-4 py-3 text-gray-300 hidden md:table-cell">{r.leader_phone}</td>
+                                            <td className="px-4 py-3 text-gray-300 hidden lg:table-cell max-w-[160px] truncate" title={r.college_name}>{r.college_name || "—"}</td>
                                             <td className="px-4 py-3 text-gray-300">{r.event_name}</td>
                                             <td className="px-4 py-3 text-gray-300 hidden sm:table-cell">₹{r.total_fees || 0}</td>
                                             <td className="px-4 py-3 font-mono text-xs">
