@@ -639,7 +639,7 @@ const RegisterPage = () => {
   );
 
   // Toggle to control registration availability
-  const REGISTRATION_OPEN = false;
+  const REGISTRATION_OPEN = true;
 
   if (!REGISTRATION_OPEN) {
     return (
