@@ -351,7 +351,8 @@ const RegisterPage = () => {
       const { data: liveCountsData, error: liveCountsError } = await supabase
         .from("registrations")
         .select("event_id")
-        .in("event_id", selectedEventIds);
+        .in("event_id", selectedEventIds)
+        .eq("payment_status", "verified");
 
       if (liveCountsError) {
         console.error("Error fetching live slot counts:", liveCountsError);
