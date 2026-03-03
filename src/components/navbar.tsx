@@ -25,7 +25,6 @@ const mobileNavItems = [
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 const Navbar = () => {
-  const [compressed, setCompressed] = useState(false);
   const location = useLocation();
   const navRef = useRef<HTMLUListElement>(null);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -62,7 +61,7 @@ const Navbar = () => {
     const idx = desiredIndex.current;
     const container = navRef.current;
     const c = currentPill.current;
-    const smoothing = 0.13;
+    const smoothing = 0.09;
 
 
     if (idx >= 0 && container) {
@@ -77,14 +76,14 @@ const Navbar = () => {
         let targetWidth = eRect.width + padX * 2;
         const targetHeight = eRect.height + padY * 2;
 
-        // If hovering, apply subtle cursor pull
+        // If hovering, apply liquid cursor pull
         if (isHovering.current && mouseX.current !== null) {
           const itemCenter = eRect.left - cRect.left + eRect.width / 2;
-          const offset = (mouseX.current - itemCenter) * 0.25;
+          const offset = (mouseX.current - itemCenter) * 0.4;
           targetLeft += offset;
           const distRatio =
             Math.abs(mouseX.current - itemCenter) / (eRect.width / 2 + 40);
-          targetWidth += distRatio * 8;
+          targetWidth += distRatio * 16;
         }
 
         c.left = lerp(c.left, targetLeft, smoothing);
@@ -138,12 +137,6 @@ const Navbar = () => {
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
-
-  useEffect(() => {
-    const handleScroll = () => setCompressed(window.scrollY > 80);
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   // Track mouse X position — the rAF loop uses this directly
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
@@ -215,21 +208,15 @@ const Navbar = () => {
     <>
       <nav className="hidden lg:flex fixed top-0 left-0 w-full z-50 justify-center transition-all duration-300">
         <div
-          className={`flex items-center justify-center border border-white/10 shadow-lg transition-all duration-800 ${compressed
-            ? "h-14 w-auto mt-3 px-6 md:px-8"
-            : "h-14 w-[90%] lg:w-[60%] xl:w-[50%] max-w-4xl mt-6 px-6 md:px-10 lg:px-14"
-            }`}
+          className="flex items-center justify-center border border-white/10 shadow-lg transition-all duration-800 h-14 w-auto mt-3 px-6 md:px-8"
           style={{
-            background: compressed
-              ? "linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%), rgba(9, 10, 17, 0.3)"
-              : "linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 100%), rgba(9, 10, 17, 0.1)",
-            borderRadius: compressed ? "24px" : "12px",
-            backdropFilter: compressed
-              ? "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)"
-              : "blur(25px) saturate(107%)",
-            WebkitBackdropFilter: compressed
-              ? "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)"
-              : "blur(25px) saturate(107%)",
+            background:
+              "linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%), rgba(9, 10, 17, 0.3)",
+            borderRadius: "24px",
+            backdropFilter:
+              "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)",
+            WebkitBackdropFilter:
+              "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)",
             transitionTimingFunction: "cubic-bezier(0.25, 0.8, 0.25, 1)",
             willChange: "width, height, background-color, backdrop-filter, border-radius",
           }}
@@ -240,7 +227,7 @@ const Navbar = () => {
             className={`
             relative flex gap-8 tracking-wide text-white items-center
             transition-all duration-500
-            ${compressed ? "text-sm" : "text-base"}
+            text-sm
           `}
             style={{ transitionTimingFunction: "cubic-bezier(0.25, 0.8, 0.25, 1)", willChange: "transform, font-size" }}
             onMouseMove={handleMouseMove}
@@ -253,16 +240,18 @@ const Navbar = () => {
               className="pointer-events-none absolute top-1/2 will-change-transform"
               style={{
                 background:
-                  "linear-gradient(135deg, rgba(255,255,255,0.13) 0%, rgba(255,255,255,0.06) 100%)",
+                  "linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.03) 100%)",
                 borderRadius: "20px",
                 transition: "border-radius 0.15s ease-out",
-                border: "1px solid rgba(255,255,255,0.2)",
+                border: "1px solid rgba(255,255,255,0.15)",
+                backdropFilter: "blur(12px) saturate(140%) brightness(1.1)",
+                WebkitBackdropFilter: "blur(12px) saturate(140%) brightness(1.1)",
                 boxShadow: [
-                  "0 8px 32px 0 rgba(0,0,0,0.22)",
-                  "inset 0 1px 0 0 rgba(255,255,255,0.15)",
-                  "inset 0 -1px 0 0 rgba(255,255,255,0.05)",
-                  "0 0 0 0.5px rgba(255,255,255,0.08)",
-                  "0 0 20px rgba(255,255,255,0.03)",
+                  "0 8px 32px 0 rgba(0,0,0,0.18)",
+                  "inset 0 1px 0 0 rgba(255,255,255,0.12)",
+                  "inset 0 -1px 0 0 rgba(255,255,255,0.04)",
+                  "0 0 0 0.5px rgba(255,255,255,0.06)",
+                  "0 0 24px rgba(255,255,255,0.04)",
                 ].join(", "),
               }}
             />
@@ -352,9 +341,9 @@ const Navbar = () => {
                 transition={{ type: "spring", stiffness: 300, damping: 20, mass: 0.8 }}
                 className="absolute top-17 right-4 pointer-events-auto flex flex-col gap-1 p-3 min-w-[10rem] rounded-2xl border border-white/10 shadow-2xl lg:hidden origin-top-right overflow-hidden"
                 style={{
-                  background: "linear-gradient(135deg, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0.1) 50%, rgba(255, 255, 255, 0) 100%), rgba(30, 30, 35, 0.2)",
-                  backdropFilter: "blur(20px) saturate(180%)",
-                  WebkitBackdropFilter: "blur(20px) saturate(180%)",
+                  background: "linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%), rgba(9, 10, 17, 0.3)",
+                  backdropFilter: "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)",
+                  WebkitBackdropFilter: "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)",
                 }}
               >
                 {mobileNavItems.map(({ label, path }) => (

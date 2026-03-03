@@ -655,11 +655,13 @@ const RegisterPage = () => {
           src="https://ik.imagekit.io/aursh/assets/images/CornerAsset.webp"
           className="absolute size-80 rotate-90 bottom-0 left-0 pointer-events-none opacity-50"
           alt="decoration"
+          loading="lazy"
         />
         <img
           src="https://ik.imagekit.io/aursh/assets/images/CornerAsset.webp"
           className="absolute size-80 rotate-270 top-0 right-0 pointer-events-none opacity-50"
           alt="decoration"
+          loading="lazy"
         />
 
         <motion.div
@@ -686,10 +688,12 @@ const RegisterPage = () => {
       <img
         src="https://ik.imagekit.io/aursh/assets/images/CornerAsset.webp"
         className="absolute size-80 rotate-90 bottom-0 left-0 pointer-events-none opacity-50"
+        loading="lazy"
       />
       <img
         src="https://ik.imagekit.io/aursh/assets/images/CornerAsset.webp"
         className="absolute size-80 rotate-270 top-0 right-0 pointer-events-none opacity-50"
+        loading="lazy"
       />
 
       <form
