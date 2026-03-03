@@ -25,6 +25,7 @@ const mobileNavItems = [
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 const Navbar = () => {
+  const [compressed, setCompressed] = useState(false);
   const location = useLocation();
   const navRef = useRef<HTMLUListElement>(null);
   const itemRefs = useRef<(HTMLLIElement | null)[]>([]);
@@ -138,6 +139,12 @@ const Navbar = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [location.pathname]);
 
+  useEffect(() => {
+    const handleScroll = () => setCompressed(window.scrollY > 80);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
   // Track mouse X position — the rAF loop uses this directly
   const handleMouseMove = useCallback((e: React.MouseEvent) => {
     const container = navRef.current;
@@ -208,11 +215,14 @@ const Navbar = () => {
     <>
       <nav className="hidden lg:flex fixed top-0 left-0 w-full z-50 justify-center transition-all duration-300">
         <div
-          className="flex items-center justify-center border border-white/10 shadow-lg transition-all duration-800 h-14 w-auto mt-3 px-6 md:px-8"
+          className={`flex items-center justify-center border border-white/10 shadow-lg transition-all duration-800 ${compressed
+            ? "h-14 w-auto mt-3 px-6 md:px-8"
+            : "h-14 w-[90%] lg:w-[60%] xl:w-[50%] max-w-4xl mt-6 px-6 md:px-10 lg:px-14"
+            }`}
           style={{
             background:
               "linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 100%), rgba(9, 10, 17, 0.3)",
-            borderRadius: "24px",
+            borderRadius: compressed ? "24px" : "12px",
             backdropFilter:
               "blur(56px) saturate(200%) brightness(1.15) contrast(1.05)",
             WebkitBackdropFilter:
@@ -227,7 +237,7 @@ const Navbar = () => {
             className={`
             relative flex gap-8 tracking-wide text-white items-center
             transition-all duration-500
-            text-sm
+            ${compressed ? "text-sm" : "text-base"}
           `}
             style={{ transitionTimingFunction: "cubic-bezier(0.25, 0.8, 0.25, 1)", willChange: "transform, font-size" }}
             onMouseMove={handleMouseMove}
