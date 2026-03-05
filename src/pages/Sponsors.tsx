@@ -62,11 +62,14 @@ const digitalSupportPartner = [
 const sustainabilityPartner = [
   { id: 503, name: "Indian Oil", logo: `${IK_SPONSORS}/24.webp`, link: "https://iocl.com/" },
 ];
+const refreshmentPartner = [
+  { id: 511, name: "4X4", logo: `${IK_SPONSORS}/4X4%20SPONSOR%20BANNER.webp` },
+];
 
 // All new sponsors combined (for desktop grid)
 const allNewSponsors = [
   ...gamingPartner, ...strategicPartner, ...merchandisePartner,
-  ...educationPartner, ...evPartner, ...beveragePartner,
+  ...educationPartner, ...evPartner, ...beveragePartner, ...refreshmentPartner,
   ...fashionPartners, ...digitalSupportPartner, ...sustainabilityPartner,
 ];
 
@@ -75,6 +78,7 @@ const partnerCategories = [
   { title: "Gaming Partner", sponsors: gamingPartner },
   { title: "Strategic Partner", sponsors: strategicPartner },
   { title: "Beverage Partner", sponsors: beveragePartner },
+  { title: "Refreshment Partner", sponsors: refreshmentPartner },
   { title: "Fashion Partners", sponsors: fashionPartners },
   { title: "EV Partner", sponsors: evPartner },
   { title: "Sustainability Partner", sponsors: sustainabilityPartner },
