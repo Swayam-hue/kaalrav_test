@@ -65,7 +65,7 @@ function App() {
                 <Route path="/team" element={<TeamPage />} />
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/payment" element={<PaymentPage />} />
-                <Route path="/admin" element={<AdminPage />} />
+                <Route path="/yojna" element={<AdminPage />} />
                 <Route path="*" element={<NotFoundPage />} />
               </Routes>
             </Suspense>
