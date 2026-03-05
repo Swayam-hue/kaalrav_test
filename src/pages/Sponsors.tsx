@@ -63,7 +63,7 @@ const sustainabilityPartner = [
   { id: 503, name: "Indian Oil", logo: `${IK_SPONSORS}/24.webp`, link: "https://iocl.com/" },
 ];
 const refreshmentPartner = [
-  { id: 511, name: "4X4", logo: `${IK_SPONSORS}/4X4%20SPONSOR%20BANNER.webp` },
+  { id: 511, name: "4X4", logo: `${IK_SPONSORS}/4X4%20SPONSOR%20BANNER.webp`, link: "https://www.facebook.com/SumnimaDepartmentl/" },
 ];
 
 // All new sponsors combined (for desktop grid)
