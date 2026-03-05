@@ -96,6 +96,8 @@ const RegisterPage = () => {
 
   // Validation State & Refs
   const [errors, setErrors] = useState<{ email?: string; phone?: string }>({});
+  const [emailValidating, setEmailValidating] = useState(false);
+  const [emailValid, setEmailValid] = useState<boolean | null>(null); // null = unchecked
   const [showSuccessModal, setShowSuccessModal] = useState(false);
   const [showErrorModal, setShowErrorModal] = useState(false);
   const [duplicateEventNames, setDuplicateEventNames] = useState("");
@@ -311,18 +313,39 @@ const RegisterPage = () => {
       }
 
       // Input Validation
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      // Strict regex: local@domain.tld — TLD must be 2-6 alpha chars only
+      const emailRegex = /^[^\s@]+@[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,6}$/;
       const phoneRegex = /^\d{10}$/;
       let newErrors: { email?: string; phone?: string } = {};
       let hasError = false;
+
+      // Disposable / obviously fake domain blocklist
+      const BLOCKED_DOMAINS = new Set([
+        "mailinator.com", "guerrillamail.com", "guerrillamail.net", "guerrillamail.org",
+        "trashmail.com", "trashmail.net", "trashmail.me", "tempmail.com", "temp-mail.org",
+        "throwam.com", "dispostable.com", "yopmail.com", "sharklasers.com", "guerrillamailblock.com",
+        "grr.la", "guerrillamail.info", "spam4.me", "fakeinbox.com", "mailnull.com",
+        "spamgourmet.com", "spamgourmet.net", "spamgourmet.org", "e4ward.com",
+        "meltmail.com", "incognitomail.com", "mailexpire.com", "filzmail.com",
+        "throwam.com", "deadaddress.com", "spamex.com", "getairmail.com",
+        "filzmail.de", "abcd.com", "test.com", "example.com", "foo.com", "bar.com",
+        "asdf.com", "qwer.com", "zxcv.com", "abc.com", "xyz.com", "aaaa.com",
+        "fake.com", "noemail.com", "noreply.com", "notreal.com", "domain.com",
+        "email.com", "nomail.com", "invalid.com", "nowhere.com",
+      ]);
+
+      const emailDomain = leaderEmail.split("@")[1]?.toLowerCase() || "";
+      const isBlockedDomain = BLOCKED_DOMAINS.has(emailDomain);
 
       if (!isSmit) {
         if (!leaderName.trim()) {
           alert("Please enter your full name.");
           hasError = true;
         }
-        if (!emailRegex.test(leaderEmail)) {
-          newErrors.email = "Please enter a valid email address.";
+        if (!emailRegex.test(leaderEmail) || isBlockedDomain) {
+          newErrors.email = isBlockedDomain
+            ? "Please use a real email address. Disposable or fake domains are not allowed."
+            : "Please enter a valid email address.";
           hasError = true;
         }
         if (!phoneRegex.test(leaderPhone)) {
@@ -717,17 +740,86 @@ const RegisterPage = () => {
         </div>
         <div className="mb-4">
           <p className="mb-1">Email <span className="text-red-500">*</span></p>
-          <input
-            ref={emailRef}
-            type="email"
-            value={leaderEmail}
-            onChange={(e) => {
-              setLeaderEmail(e.target.value);
-              if (errors.email) setErrors(prev => ({ ...prev, email: undefined }));
-            }}
-            className={`border w-full h-12 rounded-lg px-5 bg-transparent outline-none transition-all ${errors.email ? "!border-red-500 !shadow-[0_0_15px_rgba(255,0,0,0.7)]" : ""}`}
-            required={!isSmit}
-          />
+          <div className="relative">
+            <input
+              ref={emailRef}
+              type="email"
+              value={leaderEmail}
+              onChange={(e) => {
+                setLeaderEmail(e.target.value);
+                setEmailValid(null); // reset validation state on change
+                if (errors.email) setErrors(prev => ({ ...prev, email: undefined }));
+              }}
+              onBlur={async () => {
+                const email = leaderEmail.trim();
+                if (!email) return;
+                // Strict regex check first
+                const strictRegex = /^[^\s@]+@[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?(\.[a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*\.[a-zA-Z]{2,6}$/;
+                const BLOCKED = new Set(["mailinator.com", "guerrillamail.com", "guerrillamail.net", "trashmail.com", "tempmail.com", "temp-mail.org", "yopmail.com", "fakeinbox.com", "abcd.com", "test.com", "example.com", "foo.com", "bar.com", "asdf.com", "abc.com", "xyz.com", "fake.com", "noemail.com", "notreal.com", "domain.com", "nomail.com", "invalid.com", "nowhere.com"]);
+                const domain = email.split("@")[1]?.toLowerCase() || "";
+                if (!strictRegex.test(email) || BLOCKED.has(domain)) {
+                  setEmailValid(false);
+                  setErrors(prev => ({ ...prev, email: BLOCKED.has(domain) ? "Please use a real email address. Fake or disposable domains are not allowed." : "Please enter a valid email address." }));
+                  return;
+                }
+                setEmailValidating(true);
+                setEmailValid(null);
+                try {
+                  // Use disify.com — free, no API key, CORS-friendly
+                  const res = await fetch(`https://disify.com/api/email/${encodeURIComponent(email)}`);
+                  if (res.ok) {
+                    const data = await res.json();
+                    // data.disposable = true means it's a throwaway address
+                    // data.format = true means valid format
+                    if (data.disposable) {
+                      setEmailValid(false);
+                      setErrors(prev => ({ ...prev, email: "Disposable email addresses are not allowed. Please use your real email." }));
+                    } else if (!data.format) {
+                      setEmailValid(false);
+                      setErrors(prev => ({ ...prev, email: "Please enter a valid email address." }));
+                    } else {
+                      setEmailValid(true);
+                      setErrors(prev => ({ ...prev, email: undefined }));
+                    }
+                  } else {
+                    // API failed — fall back to regex only, treat as valid
+                    setEmailValid(true);
+                  }
+                } catch {
+                  // Network error — fall back to regex, treat as valid
+                  setEmailValid(true);
+                } finally {
+                  setEmailValidating(false);
+                }
+              }}
+              className={`border w-full h-12 rounded-lg px-5 pr-12 bg-transparent outline-none transition-all ${errors.email
+                ? "!border-red-500 !shadow-[0_0_15px_rgba(255,0,0,0.7)]"
+                : emailValid === true
+                  ? "!border-green-500"
+                  : ""
+                }`}
+              required={!isSmit}
+            />
+            {/* Inline status icon */}
+            <div className="absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none">
+              {emailValidating && (
+                <svg className="w-5 h-5 animate-spin text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                </svg>
+              )}
+              {!emailValidating && emailValid === true && (
+                <svg className="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M5 13l4 4L19 7" />
+                </svg>
+              )}
+              {!emailValidating && emailValid === false && (
+                <svg className="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              )}
+            </div>
+          </div>
           {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
         </div>
         <div className="mb-4">

@@ -17,6 +17,7 @@ interface Registration {
     team_members: { name: string; phone: string }[] | null;
     is_male: boolean;
     is_female: boolean;
+    verified_at: string | null;
 }
 
 type FilterStatus = "all" | "pending" | "verified" | "rejected";
@@ -52,7 +53,7 @@ const AdminPage = () => {
         try {
             const { data, error } = await supabase
                 .from("registrations")
-                .select("id, leader_name, leader_email, leader_phone, event_name, total_fees, utr_number, payment_status, created_at, college_name, team_members, is_male, is_female")
+                .select("id, leader_name, leader_email, leader_phone, event_name, total_fees, utr_number, payment_status, created_at, college_name, team_members, is_male, is_female, verified_at")
                 .order("created_at", { ascending: false });
 
             if (error) {
@@ -93,17 +94,23 @@ const AdminPage = () => {
     const updatePaymentStatus = async (id: number, status: "verified" | "rejected") => {
         setUpdatingId(id);
         try {
+            const now = new Date().toISOString();
+            const updateData = status === "verified"
+                ? { payment_status: status, verified_at: now }
+                : { payment_status: status, verified_at: null };
+
             const { error } = await supabase
                 .from("registrations")
-                .update({ payment_status: status })
+                .update(updateData)
                 .eq("id", id);
 
             if (error) {
                 console.error("Error updating payment status:", error);
                 alert(`Failed to update status: ${error.message}`);
             } else {
+                const verifiedAt = status === "verified" ? now : null;
                 setRegistrations((prev) =>
-                    prev.map((r) => (r.id === id ? { ...r, payment_status: status } : r))
+                    prev.map((r) => (r.id === id ? { ...r, payment_status: status, verified_at: verifiedAt } : r))
                 );
 
                 // Send confirmation email only on verify
@@ -172,7 +179,7 @@ const AdminPage = () => {
 
     // ─── CSV Download ──────────────────────────────────────────────
     const downloadCsv = () => {
-        const headers = ["Name", "Email", "Phone", "College", "Event", "Fees", "UTR", "Status", "Team Members", "Date"];
+        const headers = ["Name", "Email", "Phone", "College", "Event", "Fees", "UTR", "Status", "Verified At", "Team Members", "Date"];
         const rows = filteredRegistrations.map((r) => [
             r.leader_name,
             r.leader_email,
@@ -182,6 +189,7 @@ const AdminPage = () => {
             r.total_fees || 0,
             r.utr_number || "",
             (r.payment_status || "pending").charAt(0).toUpperCase() + (r.payment_status || "pending").slice(1),
+            r.verified_at ? new Date(r.verified_at).toLocaleString() : "—",
             Array.isArray(r.team_members) ? r.team_members.map((m) => `${m.name} (${m.phone})`).join("; ") : "",
             new Date(r.created_at).toLocaleString(),
         ]);
@@ -388,20 +396,21 @@ const AdminPage = () => {
                                     <th className="text-left px-4 py-3 text-gray-400 font-medium hidden sm:table-cell">Fees</th>
                                     <th className="text-left px-4 py-3 text-gray-400 font-medium">UTR</th>
                                     <th className="text-left px-4 py-3 text-gray-400 font-medium">Status</th>
+                                    <th className="text-left px-4 py-3 text-gray-400 font-medium hidden lg:table-cell">Verified At</th>
                                     <th className="text-left px-4 py-3 text-gray-400 font-medium">Actions</th>
                                 </tr>
                             </thead>
                             <tbody>
                                 {loading && registrations.length === 0 ? (
                                     <tr>
-                                        <td colSpan={9} className="text-center py-12 text-gray-500">
+                                        <td colSpan={10} className="text-center py-12 text-gray-500">
                                             <RefreshCw className="w-6 h-6 animate-spin mx-auto mb-2" />
                                             Loading registrations...
                                         </td>
                                     </tr>
                                 ) : filteredRegistrations.length === 0 ? (
                                     <tr>
-                                        <td colSpan={9} className="text-center py-12 text-gray-500">
+                                        <td colSpan={10} className="text-center py-12 text-gray-500">
                                             No registrations found.
                                         </td>
                                     </tr>
@@ -459,6 +468,9 @@ const AdminPage = () => {
                                                 )}
                                             </td>
                                             <td className="px-4 py-3">{getStatusBadge(r.payment_status)}</td>
+                                            <td className="px-4 py-3 text-gray-400 text-xs hidden lg:table-cell">
+                                                {r.verified_at ? new Date(r.verified_at).toLocaleString() : "—"}
+                                            </td>
                                             <td className="px-4 py-3">
                                                 <div className="flex gap-2">
                                                     <button
