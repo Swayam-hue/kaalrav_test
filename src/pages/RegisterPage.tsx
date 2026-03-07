@@ -12,6 +12,33 @@ import { getAllCollegeNames, getCollegeEventLimit } from "@/utils/eventNameMappi
 
 const ALL_COLLEGE_NAMES = getAllCollegeNames();
 
+/**
+ * Check if an event has started based on its date and time.
+ * Parses the start time from formats like "2:00 PM - 4:30 PM" or "All Day".
+ */
+function isEventStarted(eventDate: string, eventTime: string): boolean {
+  try {
+    if (eventTime === "All Day") {
+      const eventDay = new Date(eventDate + "T00:00:00+05:30");
+      return new Date() >= eventDay;
+    }
+    const startTimeStr = eventTime.split("-")[0].trim();
+    const match = startTimeStr.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    if (!match) return false;
+    let hours = parseInt(match[1], 10);
+    const minutes = parseInt(match[2], 10);
+    const ampm = match[3].toUpperCase();
+    if (ampm === "PM" && hours !== 12) hours += 12;
+    if (ampm === "AM" && hours === 12) hours = 0;
+    const eventStart = new Date(
+      `${eventDate}T${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:00+05:30`
+    );
+    return new Date() >= eventStart;
+  } catch {
+    return false;
+  }
+}
+
 interface EventType {
   id: number;
   name: string;
@@ -219,14 +246,15 @@ const RegisterPage = () => {
         (e) => e.id === Number(eventIdFromUrl),
       );
       if (found) {
-        // Check if event is full before auto-selecting
+        // Check if event is full or registration closed before auto-selecting
         const currentCount = allEventCounts[found.id] || 0;
         let isEventFull = (found as any).isFull === 1;
         if (!isEventFull && found.maxParticipants) {
           isEventFull = currentCount >= found.maxParticipants;
         }
+        const eventStarted = isEventStarted((found as any).date, (found as any).time);
 
-        if (!fetchingCounts && !isEventFull) {
+        if (!fetchingCounts && !isEventFull && !eventStarted) {
           const minMembers = Math.max((found.minTeamSize ?? 1) - 1, 0);
           setSelectedEvents(
             new Map([
@@ -972,9 +1000,11 @@ const RegisterPage = () => {
                     }
                   }
 
+                  const registrationClosed = isEventStarted((item as any).date, (item as any).time);
+
                   // isEventFull is now only evaluated AFTER fetchingCounts is false,
                   // so these guards are always based on confirmed server data.
-                  const cardDisabled = !isSmit && (item.isFull === 1 || isEventFull);
+                  const cardDisabled = !isSmit && (item.isFull === 1 || isEventFull || registrationClosed);
 
                   return (
                     <EventRegisterCard
@@ -984,7 +1014,8 @@ const RegisterPage = () => {
                       maxTeamSize={item.maxTeamSize ?? null}
                       selected={selectedEvents.has(item.id)}
                       disabled={cardDisabled}
-                      isFull={cardDisabled}
+                      isFull={!registrationClosed && cardDisabled}
+                      registrationClosed={registrationClosed}
                       remainingSlots={remainingSlots}
                       customStats={customStats}
                       onClick={() => {

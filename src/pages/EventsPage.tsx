@@ -16,6 +16,35 @@ import { useEffect } from "react";
 import { supabase } from "@/lib/supabase";
 import AnimatedContent from "@/components/AnimatedContent";
 
+/**
+ * Check if an event has started based on its date and time.
+ * Parses the start time from formats like "2:00 PM - 4:30 PM" or "All Day".
+ */
+function isEventStarted(eventDate: string, eventTime: string): boolean {
+  try {
+    if (eventTime === "All Day") {
+      // For all-day events, consider them started at the start of that day
+      const eventDay = new Date(eventDate + "T00:00:00+05:30");
+      return new Date() >= eventDay;
+    }
+    // Extract start time, e.g. "2:00 PM" from "2:00 PM - 4:30 PM"
+    const startTimeStr = eventTime.split("-")[0].trim();
+    const match = startTimeStr.match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+    if (!match) return false;
+    let hours = parseInt(match[1], 10);
+    const minutes = parseInt(match[2], 10);
+    const ampm = match[3].toUpperCase();
+    if (ampm === "PM" && hours !== 12) hours += 12;
+    if (ampm === "AM" && hours === 12) hours = 0;
+    const eventStart = new Date(
+      `${eventDate}T${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}:00+05:30`
+    );
+    return new Date() >= eventStart;
+  } catch {
+    return false;
+  }
+}
+
 interface EventType {
   id: number;
   name: string;
@@ -108,6 +137,7 @@ const EventsPage = () => {
         {(eventsData as any[]).map((item, index) => {
           const currentCount = allEventCounts[item.id] || 0;
           let isEventFull = (item as any).isFull === 1;
+          const registrationClosed = isEventStarted(item.date, item.time);
 
           if (!isEventFull && item.maxParticipants) {
             isEventFull = currentCount >= item.maxParticipants;
@@ -132,6 +162,7 @@ const EventsPage = () => {
               <EventCard
                 {...item}
                 isFull={!fetchingCounts ? isEventFull : (item as any).isFull === 1}
+                registrationClosed={registrationClosed}
                 onOpen={() => openModal(item)}
               />
             </AnimatedContent>
@@ -318,28 +349,29 @@ const EventsPage = () => {
                 {(() => {
                   const currentCount = allEventCounts[selectedEvent.id] || 0;
                   let isEventFull = (selectedEvent as any).isFull === 1;
+                  const modalRegistrationClosed = isEventStarted(selectedEvent.date, selectedEvent.time);
 
                   if (!isEventFull && selectedEvent.maxParticipants) {
                     isEventFull = currentCount >= selectedEvent.maxParticipants;
                   }
 
-                  // Removed special check for Mr & Ms Kaalrav as it now uses maxParticipants directly
+                  const isDisabled = isEventFull || modalRegistrationClosed;
 
                   return (
                     <Link
                       to={
-                        !isEventFull ? `/register?eventId=${selectedEvent.id}` : "#"
+                        !isDisabled ? `/register?eventId=${selectedEvent.id}` : "#"
                       }
                       className={`text-sm font-bold block w-full text-center px-5 py-3 rounded-full transition-all
-                    ${isEventFull
+                    ${isDisabled
                           ? "bg-red-500/20 text-red-500 cursor-not-allowed border border-red-500/50"
                           : "bg-[#3B82F6] hover:bg-[#2563EB] text-white shadow-lg shadow-blue-500/30 hover:shadow-blue-600/40"
                         }`}
                       onClick={(e) => {
-                        if (isEventFull) e.preventDefault();
+                        if (isDisabled) e.preventDefault();
                       }}
                     >
-                      {isEventFull ? "Slots Full" : "Register Now"}
+                      {modalRegistrationClosed ? "Event Registration Closed" : isEventFull ? "Slots Full" : "Register Now"}
                     </Link>
                   );
                 })()}
