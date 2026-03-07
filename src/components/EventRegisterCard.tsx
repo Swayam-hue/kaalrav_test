@@ -7,6 +7,7 @@ type EventRegisterCardProp = {
   maxTeamSize: number | null;
   selected?: boolean;
   isFull?: boolean;
+  registrationClosed?: boolean;
   remainingSlots?: number | string | null;
   disabled?: boolean;
   img: string;
@@ -21,6 +22,7 @@ const EventRegisterCard = ({
   maxTeamSize,
   selected,
   isFull,
+  registrationClosed,
   remainingSlots,
   disabled,
   img,
@@ -63,11 +65,15 @@ const EventRegisterCard = ({
               : `${minTeamSize ?? 1} - ${maxTeamSize ?? "∞"}`}
           </div>
         )}
-        {(disabled || isFull) && (
+        {registrationClosed ? (
+          <p className="text-red-500 font-bold text-xs bg-red-500/10 px-2 py-1 rounded-md animate-pulse">
+            Registration Closed
+          </p>
+        ) : (disabled || isFull) ? (
           <p className="text-red-500 font-bold text-xs bg-red-500/10 px-2 py-1 rounded-md animate-pulse">
             Slot Full
           </p>
-        )}
+        ) : null}
         {!disabled &&
           !isFull &&
           remainingSlots !== null &&
