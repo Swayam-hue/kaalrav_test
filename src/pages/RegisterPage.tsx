@@ -1000,7 +1000,7 @@ const RegisterPage = () => {
                     }
                   }
 
-                  const registrationClosed = isEventStarted((item as any).date, (item as any).time);
+                  const registrationClosed = isEventStarted((item as any).date, (item as any).time) || !!(item as any).registrationClosed;
 
                   // isEventFull is now only evaluated AFTER fetchingCounts is false,
                   // so these guards are always based on confirmed server data.

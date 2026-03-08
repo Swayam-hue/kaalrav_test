@@ -137,7 +137,7 @@ const EventsPage = () => {
         {(eventsData as any[]).map((item, index) => {
           const currentCount = allEventCounts[item.id] || 0;
           let isEventFull = (item as any).isFull === 1;
-          const registrationClosed = isEventStarted(item.date, item.time);
+          const registrationClosed = isEventStarted(item.date, item.time) || !!(item as any).registrationClosed;
 
           if (!isEventFull && item.maxParticipants) {
             isEventFull = currentCount >= item.maxParticipants;
@@ -349,7 +349,7 @@ const EventsPage = () => {
                 {(() => {
                   const currentCount = allEventCounts[selectedEvent.id] || 0;
                   let isEventFull = (selectedEvent as any).isFull === 1;
-                  const modalRegistrationClosed = isEventStarted(selectedEvent.date, selectedEvent.time);
+                  const modalRegistrationClosed = isEventStarted(selectedEvent.date, selectedEvent.time) || !!(selectedEvent as any).registrationClosed;
 
                   if (!isEventFull && selectedEvent.maxParticipants) {
                     isEventFull = currentCount >= selectedEvent.maxParticipants;

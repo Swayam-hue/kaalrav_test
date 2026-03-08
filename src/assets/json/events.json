@@ -345,6 +345,7 @@
   },
   {
     "isFull": 0,
+    "registrationClosed": true,
     "img": "https://ik.imagekit.io/aursh/assets/eventsImages/Cosplay.webp",
     "id": 18,
     "name": "Cosplay",
