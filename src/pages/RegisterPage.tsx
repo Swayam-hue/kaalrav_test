@@ -74,7 +74,7 @@ const RegisterPage = () => {
     Map<number, SelectedEventData>
   >(new Map());
   const [fetchingCounts, setFetchingCounts] = useState(true);
-  const [loading, setLoading] = useState(false);
+
 
   const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>(
     {},
