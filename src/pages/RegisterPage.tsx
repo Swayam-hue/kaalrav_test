@@ -1031,7 +1031,7 @@ const RegisterPage = () => {
           </>
         )}
 
-        {/* SMIT Specific: Show Google Form Links for Selected Events */}
+        {/* SMIT Specific: Google Form Links — DISABLED */}
         {isSmit && selectedEvents.size > 0 && (
           <motion.div
             initial={{ opacity: 0 }}
@@ -1039,22 +1039,20 @@ const RegisterPage = () => {
             transition={{ duration: 0.2 }}
             className="mt-8 space-y-4"
           >
-            <p className="text-lg font-semibold mb-3">Complete Registration</p>
-            <p className="text-sm text-gray-400 mb-4">Please submit the Google Form for each event you selected.</p>
+            <p className="text-lg font-semibold mb-3">Registration Closed</p>
+            <p className="text-sm text-gray-400 mb-4">Google Form registration has been closed for all events.</p>
 
             {Array.from(selectedEvents.values()).map(({ event }) => (
-              <div key={event.id} className="border border-blue-500/30 bg-blue-500/10 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+              <div key={event.id} className="border border-gray-500/30 bg-gray-500/10 rounded-xl p-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 opacity-60">
                 <div>
                   <p className="font-semibold text-lg">{event.name}</p>
-                  <p className="text-sm text-gray-400">Registration for SMIT Students</p>
+                  <p className="text-sm text-gray-400">Registration Closed</p>
                 </div>
-                <Link
-                  to={event.googleFormLink || "#"}
-                  target="_blank"
-                  className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition-colors whitespace-nowrap"
+                <span
+                  className="px-6 py-2 bg-gray-600 text-gray-300 rounded-lg font-medium cursor-not-allowed whitespace-nowrap"
                 >
-                  Go to Google Form →
-                </Link>
+                  Form Closed
+                </span>
               </div>
             ))}
           </motion.div>
@@ -1262,19 +1260,15 @@ const RegisterPage = () => {
                   exit={{ opacity: 0, height: 0, marginTop: 0 }}
                   className="overflow-hidden"
                 >
-                  <div className="p-4 bg-black/40 border border-purple-500/30 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <p className="text-sm text-gray-300">
-                      Please fill out the accommodation form to secure your stay during Kaalrav'26.
+                  <div className="p-4 bg-black/40 border border-gray-500/30 rounded-lg flex flex-col sm:flex-row sm:items-center justify-between gap-4 opacity-60">
+                    <p className="text-sm text-gray-400">
+                      Accommodation form has been closed.
                     </p>
-                    <a
-                      href="https://forms.gle/iPPNYwntZn2a1cDE8"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="shrink-0 px-5 py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm font-semibold rounded-lg transition-colors shadow-[0_0_15px_rgba(147,51,234,0.3)] hover:shadow-[0_0_20px_rgba(147,51,234,0.5)] flex items-center justify-center gap-2"
+                    <span
+                      className="shrink-0 px-5 py-2.5 bg-gray-600 text-gray-300 text-sm font-semibold rounded-lg cursor-not-allowed flex items-center justify-center gap-2"
                     >
-                      <span>Fill Form</span>
-                      <span className="text-lg leading-none">↗</span>
-                    </a>
+                      <span>Form Closed</span>
+                    </span>
                   </div>
                 </motion.div>
               )}
@@ -1318,7 +1312,7 @@ const RegisterPage = () => {
                 </span>
                 <div className="flex flex-col sm:flex-row gap-3 text-sm">
                   <a
-                    href="https://drive.google.com/file/d/1wBGit6zu1KEmyfpf-VZIybLNyrGK3TKn/view?usp=drive_link"
+                    href="https://www.youtube.com/watch?v=D3xFNWn9wBo"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-4 py-2 bg-gray-800 hover:bg-gray-700 border border-gray-600 rounded-lg text-gray-300 transition-colors w-fit flex items-center gap-2"
@@ -1327,7 +1321,7 @@ const RegisterPage = () => {
                     📄 Format Link
                   </a>
                   <a
-                    href="https://drive.google.com/drive/folders/1btk3cRECwqzNoxGKh1edcDZGseL_NKy1?usp=drive_link"
+                    href="https://www.youtube.com/shorts/HttgDAmzRRQ"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-4 py-2 bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/30 rounded-lg text-amber-300 transition-colors w-fit flex items-center gap-2"
