@@ -74,7 +74,7 @@ const RegisterPage = () => {
     Map<number, SelectedEventData>
   >(new Map());
   const [fetchingCounts, setFetchingCounts] = useState(true);
-  const [loading, setLoading] = useState(false);
+
 
   const [allEventCounts, setAllEventCounts] = useState<Record<number, number>>(
     {},
@@ -533,7 +533,6 @@ const RegisterPage = () => {
 
       // ── FREE EVENTS: Skip payment step entirely ──
       if (totalPrice === 0) {
-        setLoading(true);
         const freePayloads = payloads.map((p) => ({
           ...p,
           payment_status: "verified",
@@ -545,7 +544,6 @@ const RegisterPage = () => {
         if (error) {
           alert("Registration failed");
         } else {
-          setLoading(false);
           setAllEventCounts((prev) => {
             const newCounts = { ...prev };
             selectedEvents.forEach((_, eventId) => {
