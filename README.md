@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="public/random/kaalrav2026_final.png" alt="Kaalrav 2026 Logo" width="500" />
+  <img src="https://ik.imagekit.io/aursh/assets/random/kaalrav2026_final.webp?updatedAt=1772011793733" alt="Kaalrav 2026 Logo" width="500" />
 
   # 🏮 Kaalrav 2026: Echoes of Asia 🏮
   ### The Annual Cultural Fest of Sikkim Manipal Institute of Technology (SMIT)
