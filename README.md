@@ -72,7 +72,7 @@ frontend/
 │   ├── components/       # Reusable UI components (Nav, Footer, Cards)
 │   │   ├── ui/           # High-level interactive UI elements (Galleries, Scramble text)
 │   │   └── ...           # Specialized components (Lanterns, Stars, Ambient Light)
-│   ├── config/           # Application configuration (Supabase, API keys)
+│   ├── config/           # Application configuration
 │   ├── hooks/            # Custom React hooks
 │   ├── lib/              # Library initializations (Supabase client)
 │   ├── pages/            # Page-level components (Home, Events, Register, Admin)
