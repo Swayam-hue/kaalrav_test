@@ -128,8 +128,8 @@ frontend/
 <div align="center">
   <table>
     <tr>
-      <td><img src="public/random/website_card_1.webp" width="200" alt="Home Screen" /><br /><sub>Home Screen</sub></td>
-      <td><img src="public/random/website_card_2.webp" width="200" alt="Events Page" /><br /><sub>Events Page</sub></td>
+      <td><img src="https://ik.imagekit.io/aursh/assets/random/home.webp" width="200" alt="Home Screen" /><br /><sub>Home Screen</sub></td>
+      <td><img src="https://ik.imagekit.io/aursh/assets/random/events.webp" width="200" alt="Events Page" /><br /><sub>Events Page</sub></td>
     </tr>
   </table>
 </div>
