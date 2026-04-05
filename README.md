@@ -146,6 +146,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 <div align="center">
   <br />
-  <p>Made with ❤️ by the <b>SMIT Dev Team</b></p>
+  <p>Made with ❤️ by the <b>SMIT Kaalrav Dev Team</b></p>
   <p>🏮 See you at Kaalrav '26! 🏮</p>
 </div>
