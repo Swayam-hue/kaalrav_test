@@ -17,7 +17,7 @@
     Explore the vibrant cultures of Asia through a cinematic digital interface.
   </p>
 
-  [🌐 Live Demo](https://kaalrav.in) • [🎨 Design Vibe](https://kaalrav.in/gallery) • [📅 Events](https://kaalrav.in/events)
+  [🌐 Live Demo](https://kaalrav.in) • [📅 Events](https://kaalrav.in/events)
 
 </div>
 
