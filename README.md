@@ -1,73 +1,151 @@
-# React + TypeScript + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+  <img src="public/random/kaalrav2026_final.png" alt="Kaalrav 2026 Logo" width="500" />
 
-Currently, two official plugins are available:
+  # 🏮 Kaalrav 2026: Echoes of Asia 🏮
+  ### The Annual Cultural Fest of Sikkim Manipal Institute of Technology (SMIT)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+  [![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
+  [![Vite](https://img.shields.io/badge/Vite-7.x-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
+  [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-38B2AC?style=for-the-badge&logo=tailwind-css)](https://tailwindcss.com/)
+  [![Supabase](https://img.shields.io/badge/Supabase-DB-3ECF8E?style=for-the-badge&logo=supabase)](https://supabase.com/)
 
-## React Compiler
+  <p align="center">
+    <b>A premium, high-performance web experience for Northeast India's most awaited cultural extravaganza.</b>
+    <br />
+    Explore the vibrant cultures of Asia through a cinematic digital interface.
+  </p>
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+  [🌐 Live Demo](https://kaalrav.in) • [🎨 Design Vibe](https://kaalrav.in/gallery) • [📅 Events](https://kaalrav.in/events)
 
-## Expanding the ESLint configuration
+</div>
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🏛️ About The Theme: "Echoes of Asia"
+**Kaalrav 2026** invites you to a journey across the diverse landscapes of Asia. From the serene traditions of the East to the pulsating energy of modern metropolitan hubs, we celebrate the threads that bind the continent together—art, music, and shared heritage.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## ✨ Key Features
+
+- **🎬 Cinematic Hero Experience**: Immersive parallax video background with dynamic ambient light leakage synchronized with video edges.
+- **🎨 Interactive Artist Reveal**: A skeuomorphic "Move the Cards" interaction built with GSAP and Motion to build hype for headliners.
+- **🖼️ Premium Galleries**: Choose between a high-performance **Circular Gallery** for mobile or a smooth **Parallax Scroll Gallery** for desktop.
+- **🎫 Robust Registration System**: 
+  - Dynamic event slotting with live Supabase synchronization.
+  - Multi-event registration in a single flow.
+  - Team member management with real-time validation.
+  - College-specific registration limits and verification.
+- **💳 Integrated Payment Gateway**: 
+  - On-site UPI QR generation via `qrcode.react`.
+  - UTR-based transaction tracking and verification.
+  - Manual admin verification dashboard for payment approvals.
+- **🛡️ Admin Suite**: A full-featured internal dashboard to manage registrations, verify payments, and monitor event footfall.
+- **🚀 Ultra Fast**: Built on Vite 7 and React 19 for instantaneous page transitions and sub-second load times.
+
+---
+
+## 🛠️ Tech Stack
+
+### Frontend
+- **Framework**: React 19 (Functional Components, Hooks)
+- **Styling**: Tailwind CSS 4.x, CSS Modules, Styled Components
+- **Animations**: Framer Motion (Motion), GSAP (GreenSock)
+- **Icons**: Lucide React
+- **Routing**: React Router 7
+
+### Backend & Infrastructure
+- **Database/Auth**: Supabase (PostgreSQL)
+- **State/Data**: Live JSON-based event configuration
+- **Deployment**: Vercel
+
+---
+
+## 📂 Project Structure
+
+```bash
+frontend/
+├── src/
+│   ├── assets/           # Static assets, fonts, and global JSON data
+│   ├── components/       # Reusable UI components (Nav, Footer, Cards)
+│   │   ├── ui/           # High-level interactive UI elements (Galleries, Scramble text)
+│   │   └── ...           # Specialized components (Lanterns, Stars, Ambient Light)
+│   ├── config/           # Application configuration (Supabase, API keys)
+│   ├── hooks/            # Custom React hooks
+│   ├── lib/              # Library initializations (Supabase client)
+│   ├── pages/            # Page-level components (Home, Events, Register, Admin)
+│   ├── utils/            # Helper functions and business logic
+│   └── main.tsx          # Application entry point
+├── public/               # Static public assets (Videos, Logos)
+└── tailwind.config.js    # Tailwind CSS configuration
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🚀 Getting Started
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+### Prerequisites
+- Node.js (v18 or higher)
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/aursh24/kaalrav26.git
+   cd kaalrav26/frontend
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Set up Environment Variables**
+   Create a `.env` file in the root directory:
+   ```env
+   VITE_SUPABASE_URL=your_supabase_url
+   VITE_SUPABASE_ANON_KEY=your_supabase_anon_key
+   VITE_UPI_ID=your_festival_upi_id
+   ```
+
+4. **Run development server**
+   ```bash
+   npm run dev
+   ```
+
+5. **Build for production**
+   ```bash
+   npm run build
+   ```
+
+---
+
+## 📸 Screenshots
+
+<div align="center">
+  <table>
+    <tr>
+      <td><img src="public/random/website_card_1.webp" width="200" alt="Home Screen" /><br /><sub>Home Screen</sub></td>
+      <td><img src="public/random/website_card_2.webp" width="200" alt="Events Page" /><br /><sub>Events Page</sub></td>
+    </tr>
+  </table>
+</div>
+
+---
+
+## 🤝 Contributing
+Kaalrav is a community-driven festival. If you're an SMIT student looking to contribute to the tech team, feel free to reach out to the Cultural Committee.
+
+---
+
+## 📄 License
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+<div align="center">
+  <br />
+  <p>Made with ❤️ by the <b>SMIT Dev Team</b></p>
+  <p>🏮 See you at Kaalrav '26! 🏮</p>
+</div>
