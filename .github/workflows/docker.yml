@@ -1,0 +1,63 @@
+name: Build and Push Docker Image
+
+# Trigger: only when code is pushed to main
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build-and-push:
+    name: Build and Push to Docker Hub
+    runs-on: ubuntu-latest  # GitHub spins up a fresh Ubuntu VM for this job
+
+    steps:
+
+      # Step 1: Check out your source code onto the VM
+      # Without this, the VM has no idea what your project looks like
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Step 2: Set up Docker Buildx
+      # Buildx is an extended Docker build engine — supports multi-platform
+      # builds, better caching, and is required for the cache steps below
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # Step 3: Log in to Docker Hub using your secrets
+      # This is why we stored credentials as GitHub Secrets — never hardcode them
+      - name: Log in to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      # Step 4: Build the image and push to Docker Hub
+      # This replicates exactly what you ran locally with docker compose up --build
+      # but now it runs on GitHub's servers automatically on every push to main
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          # Tags the image — latest always points to the most recent build
+          # The second tag uses the Git commit SHA for traceability
+          # e.g. swayamg2005/kaalrav26:a3f92c1 — you can roll back to any commit
+          tags: |
+            swayamg2005/kaalrav26:latest
+            swayamg2005/kaalrav26:${{ github.sha }}
+
+          # Pass all VITE_ variables as build args
+          # Reads from GitHub Secrets — same as your local .env
+          build-args: |
+            VITE_SUPABASE_URL=${{ secrets.VITE_SUPABASE_URL }}
+            VITE_SUPABASE_ANON_KEY=${{ secrets.VITE_SUPABASE_ANON_KEY }}
+            VITE_IMAGEKIT_URL_ENDPOINT=${{ secrets.VITE_IMAGEKIT_URL_ENDPOINT }}
+            VITE_EMAILJS_SERVICE_ID=${{ secrets.VITE_EMAILJS_SERVICE_ID }}
+            VITE_EMAILJS_TEMPLATE_ID=${{ secrets.VITE_EMAILJS_TEMPLATE_ID }}
+            VITE_EMAILJS_PUBLIC_KEY=${{ secrets.VITE_EMAILJS_PUBLIC_KEY }}
+
+          # Cache layers between builds — significantly speeds up subsequent runs
+          # First build: slow (no cache). Second build onwards: much faster
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

@@ -5,6 +5,9 @@ node_modules
 .env.local
 .env.production
 
+public/videos/homepage_1_backup.mp4
+public/videos/homepage_vid_2_backup.mp4
+
 .git
 .gitignore
 
